@@ -1528,6 +1528,20 @@
       }
     }
   </style>
+  <style>
+    .passport-setting-disabled {
+      opacity: .38 !important;
+      filter: blur(1.2px) grayscale(.35);
+      pointer-events: none !important;
+      user-select: none;
+      transition: opacity .2s ease, filter .2s ease;
+    }
+
+    .passport-setting-active {
+      border-color: rgba(33, 27, 143, .45) !important;
+      box-shadow: 0 8px 24px rgba(33, 27, 143, .08);
+    }
+  </style>
 </head>
 
 <body>
@@ -1837,15 +1851,15 @@
                 </button>
               </div>
 
-              <a href="https://drive.google.com/file/d/1mp1YSmn998MWGRFdkYTan0TYphXR1CfY/view?usp=drive_link"
+              <a href="./download/Quick2Print Agent Setup 1.3.0.exe"
                 download="Quick2Print-Agent.exe"
+                download
                 class="q-btn q-btn-yellow w-full py-4 sm:py-5 text-base sm:text-lg gap-3">
                 <span class="text-xl">⬇️</span> Download &amp; Install
               </a>
 
               <p class="text-center text-[#17135F]/60 font-semibold text-xs sm:text-sm">
-                Click Download &amp; Install → Open the Google Drive link →
-                Download the file → Open it and install.
+                Click Download &amp; Download the file → Open it and install.
               </p>
             </div>
           </div>
@@ -3110,6 +3124,92 @@
                   use hoga. Customer payment ke time selected print type ke
                   according correct price automatically calculate hoga.
                 </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Passport photo settings -->
+          <div class="q-card q-static overflow-hidden" id="passport-photo-settings">
+            <div
+              class="px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-[#F5F0FF] to-white flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#211B8F]/10 text-[#211B8F] flex items-center justify-center">
+                <i data-lucide="contact" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-heading font-bold text-lg sm:text-xl text-[#17135F]">Passport Photo Settings</h3>
+                <p class="text-xs sm:text-sm text-gray-500 font-semibold mt-0.5">Enable the service, choose available
+                  sheet sizes and set your price per sheet.</p>
+              </div>
+            </div>
+            <div class="p-5 sm:p-6 space-y-5">
+              <div
+                class="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <p class="font-extrabold text-sm text-[#17135F]">Passport Photo Service</p>
+                  <p class="text-xs text-slate-600 mt-1">Master switch. Turn this ON to show passport photo ordering to
+                    customers.</p>
+                </div>
+                <select id="settings-passport-enabled" class="q-input sm:max-w-[180px] font-extrabold"
+                  aria-label="Passport photo service status">
+                  <option value="false">OFF</option>
+                  <option value="true">ON</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="passport-sheet-options">
+                <div id="passport-4x6-card"
+                  class="rounded-2xl border-2 border-slate-100 bg-white p-5 space-y-3 transition-all duration-200">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-extrabold text-[#17135F]">Small · 4 × 6 inch</p>
+                      <p class="text-xs text-slate-500 mt-1">Compact passport photo sheet</p>
+                    </div>
+                    <span class="rounded-full bg-amber-50 text-amber-700 px-3 py-1 text-[10px] font-black">SMALL</span>
+                  </div>
+                  <label for="settings-passport-4x6-enabled"
+                    class="block text-xs font-bold text-slate-600">Availability</label>
+                  <select id="settings-passport-4x6-enabled" class="q-input w-full font-bold">
+                    <option value="false">OFF — Not available</option>
+                    <option value="true">ON — Available</option>
+                  </select>
+                  <label for="settings-passport-4x6-price" class="block text-xs font-bold text-slate-600">Price per
+                    sheet</label>
+                  <div class="relative"><span
+                      class="absolute left-4 top-1/2 -translate-y-1/2 font-black text-[#17135F]">₹</span>
+                    <input id="settings-passport-4x6-price" type="number" min="0" step="1" inputmode="decimal"
+                      class="q-input w-full pl-9 font-extrabold text-lg" placeholder="30" value="30" />
+                  </div>
+                  <p class="text-[11px] text-slate-500">Default price: ₹30 per 4 × 6 inch sheet.</p>
+                </div>
+                <div id="passport-a4-card"
+                  class="rounded-2xl border-2 border-slate-100 bg-white p-5 space-y-3 transition-all duration-200">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-extrabold text-[#17135F]">A4 Sheet</p>
+                      <p class="text-xs text-slate-500 mt-1">Full-size passport photo sheet</p>
+                    </div>
+                    <span class="rounded-full bg-sky-50 text-sky-700 px-3 py-1 text-[10px] font-black">A4</span>
+                  </div>
+                  <label for="settings-passport-a4-enabled"
+                    class="block text-xs font-bold text-slate-600">Availability</label>
+                  <select id="settings-passport-a4-enabled" class="q-input w-full font-bold">
+                    <option value="false">OFF — Not available</option>
+                    <option value="true">ON — Available</option>
+                  </select>
+                  <label for="settings-passport-a4-price" class="block text-xs font-bold text-slate-600">Price per
+                    sheet</label>
+                  <div class="relative"><span
+                      class="absolute left-4 top-1/2 -translate-y-1/2 font-black text-[#17135F]">₹</span>
+                    <input id="settings-passport-a4-price" type="number" min="0" step="1" inputmode="decimal"
+                      class="q-input w-full pl-9 font-extrabold text-lg" placeholder="Enter A4 price" />
+                  </div>
+                  <p class="text-[11px] text-slate-500">Set the price when you enable A4.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 rounded-2xl border border-cyan-100 bg-cyan-50/70 p-4">
+                <i data-lucide="info" class="w-5 h-5 text-cyan-700 shrink-0 mt-0.5"></i>
+                <p class="text-xs leading-relaxed text-slate-600">Customers can order passport photos only when the
+                  master service and at least one sheet size are ON. Prices are charged per sheet. Save your settings to
+                  publish the changes.</p>
               </div>
             </div>
           </div>
@@ -6419,7 +6519,12 @@
               shop_status,
               print_agent,
               agent_last_seen,
-              qr_token
+              qr_token,
+              passport_photo_enabled,
+              passport_photo_4x6_enabled,
+              passport_photo_4x6_price,
+              passport_photo_a4_enabled,
+              passport_photo_a4_price
             `,
             )
             .eq("shop_id", shopId)
@@ -6502,6 +6607,19 @@
           document.getElementById("settings-color-price").value =
             data.color_price ?? 10;
 
+          // Passport photo settings
+          document.getElementById("settings-passport-enabled").value =
+            String(data.passport_photo_enabled ?? false);
+          document.getElementById("settings-passport-4x6-enabled").value =
+            String(data.passport_photo_4x6_enabled ?? true);
+          document.getElementById("settings-passport-4x6-price").value =
+            data.passport_photo_4x6_price ?? 30;
+          document.getElementById("settings-passport-a4-enabled").value =
+            String(data.passport_photo_a4_enabled ?? false);
+          document.getElementById("settings-passport-a4-price").value =
+            data.passport_photo_a4_price ?? "";
+          applyPassportPhotoSettingsState();
+
           /* Printer and payment preferences */
           const printerType = ["BW", "BW_COLOR"].includes(data.printer_type)
             ? data.printer_type
@@ -6547,6 +6665,63 @@
      SAVE SHOP PROFILE
   ----------------------------------------- */
 
+      // Passport Photo settings: master switch + mutually exclusive sheet sizes.
+      function applyPassportPhotoSettingsState() {
+        const master = document.getElementById("settings-passport-enabled");
+        const smallSelect = document.getElementById("settings-passport-4x6-enabled");
+        const a4Select = document.getElementById("settings-passport-a4-enabled");
+        const smallPrice = document.getElementById("settings-passport-4x6-price");
+        const a4Price = document.getElementById("settings-passport-a4-price");
+        const options = document.getElementById("passport-sheet-options");
+        const smallCard = document.getElementById("passport-4x6-card");
+        const a4Card = document.getElementById("passport-a4-card");
+        if (!master || !smallSelect || !a4Select || !options) return;
+
+        const serviceOn = master.value === "true";
+        const smallOn = serviceOn && smallSelect.value === "true";
+        const a4On = serviceOn && a4Select.value === "true";
+
+        options.classList.toggle("passport-setting-disabled", !serviceOn);
+        smallSelect.disabled = !serviceOn || a4On;
+        a4Select.disabled = !serviceOn || smallOn;
+        if (smallCard) {
+          smallCard.classList.toggle("passport-setting-disabled", !serviceOn || a4On);
+          smallCard.classList.toggle("passport-setting-active", smallOn);
+        }
+        if (a4Card) {
+          a4Card.classList.toggle("passport-setting-disabled", !serviceOn || smallOn);
+          a4Card.classList.toggle("passport-setting-active", a4On);
+        }
+        if (smallPrice) smallPrice.disabled = !smallOn;
+        if (a4Price) a4Price.disabled = !a4On;
+      }
+
+      document.getElementById("settings-passport-enabled")?.addEventListener("change", () => {
+        const master = document.getElementById("settings-passport-enabled");
+        if (master.value !== "true") {
+          // Turning the service OFF clears the active sheet selection.
+          document.getElementById("settings-passport-4x6-enabled").value = "false";
+          document.getElementById("settings-passport-a4-enabled").value = "false";
+        }
+        applyPassportPhotoSettingsState();
+      });
+
+      document.getElementById("settings-passport-4x6-enabled")?.addEventListener("change", (event) => {
+        if (event.target.value === "true") {
+          document.getElementById("settings-passport-a4-enabled").value = "false";
+        }
+        applyPassportPhotoSettingsState();
+      });
+
+      document.getElementById("settings-passport-a4-enabled")?.addEventListener("change", (event) => {
+        if (event.target.value === "true") {
+          document.getElementById("settings-passport-4x6-enabled").value = "false";
+        }
+        applyPassportPhotoSettingsState();
+      });
+
+      applyPassportPhotoSettingsState();
+
       saveBtn.addEventListener("click", async () => {
         const shopName = document
           .getElementById("settings-shop-name")
@@ -6573,6 +6748,12 @@
         const colorPrice = Number(
           document.getElementById("settings-color-price").value,
         );
+        const passportEnabled = document.getElementById("settings-passport-enabled").value === "true";
+        const passport4x6Enabled = document.getElementById("settings-passport-4x6-enabled").value === "true";
+        const passport4x6Price = Number(document.getElementById("settings-passport-4x6-price").value);
+        const passportA4Enabled = document.getElementById("settings-passport-a4-enabled").value === "true";
+        const passportA4PriceRaw = document.getElementById("settings-passport-a4-price").value.trim();
+        const passportA4Price = passportA4PriceRaw === "" ? null : Number(passportA4PriceRaw);
         const printerType = document.querySelector(
           'input[name="settings-printer-type"]:checked',
         )?.value;
@@ -6606,6 +6787,22 @@
 
         if (!Number.isFinite(colorPrice) || colorPrice < 0) {
           showMessage("Valid Color Print Cost enter karein.", "error");
+          return;
+        }
+        if (passportEnabled && passport4x6Enabled && (!Number.isFinite(passport4x6Price) || passport4x6Price < 0)) {
+          showMessage("Please enter a valid 4 × 6 sheet price.", "error");
+          return;
+        }
+        if (passportA4Price !== null && (!Number.isFinite(passportA4Price) || passportA4Price < 0)) {
+          showMessage("Please enter a valid A4 sheet price.", "error");
+          return;
+        }
+        if (passportEnabled && passport4x6Enabled === passportA4Enabled) {
+          showMessage("Select exactly one sheet size: Small (4 × 6) or A4.", "error");
+          return;
+        }
+        if (passportEnabled && passportA4Enabled && passportA4Price === null) {
+          showMessage("Please set the A4 price before enabling the A4 sheet.", "error");
           return;
         }
         if (!["BW", "BW_COLOR"].includes(printerType)) {
@@ -6659,6 +6856,11 @@
               /* Shop capabilities */
               printer_type: printerType,
               payment_method: paymentMethod,
+              passport_photo_enabled: passportEnabled,
+              passport_photo_4x6_enabled: passport4x6Enabled,
+              passport_photo_4x6_price: passport4x6Price,
+              passport_photo_a4_enabled: passportA4Enabled,
+              passport_photo_a4_price: passportA4Price,
 
               updated_at: new Date().toISOString(),
             })
@@ -6676,7 +6878,12 @@
                   printer_type,
                   payment_method,
                   shop_status,
-                  qr_token
+                  qr_token,
+                  passport_photo_enabled,
+                  passport_photo_4x6_enabled,
+                  passport_photo_4x6_price,
+                  passport_photo_a4_enabled,
+                  passport_photo_a4_price
                 `,
             )
             .single();
@@ -6705,6 +6912,11 @@
             color_price: data.color_price,
             printer_type: data.printer_type,
             payment_method: data.payment_method,
+            passport_photo_enabled: data.passport_photo_enabled,
+            passport_photo_4x6_enabled: data.passport_photo_4x6_enabled,
+            passport_photo_4x6_price: data.passport_photo_4x6_price,
+            passport_photo_a4_enabled: data.passport_photo_a4_enabled,
+            passport_photo_a4_price: data.passport_photo_a4_price,
           };
           if (typeof window.q2pUpdateQrPreferencePreview === "function") {
             window.q2pUpdateQrPreferencePreview(
