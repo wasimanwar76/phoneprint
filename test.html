@@ -278,340 +278,544 @@
       z-index: 20;
     }
 
-    /* ===== ID Card A4 builder (from test.html) ===== */
-    .idb-paper {
-      aspect-ratio: 210 / 297;
+    /* ID Card Print — mobile-first, single-step wizard */
+    #idBuilder {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: #eef1f8;
+      color: #172033;
+      overflow: hidden;
+      font-family: Inter, system-ui, sans-serif
     }
 
-    .idb-slot {
-      aspect-ratio: 85.6 / 54;
-      width: 40.76%;
-      top: 9%;
+    #idBuilder.hidden,
+    #idBuilder [hidden] {
+      display: none !important
     }
 
-    .idb-img {
-      position: absolute;
-      display: none;
-      max-width: none;
-      transform-origin: center;
-      user-select: none;
-      -webkit-user-drag: none;
-      touch-action: none;
-      cursor: grab;
+    #idBuilder * {
+      box-sizing: border-box
     }
 
-    .idb-img:active {
-      cursor: grabbing;
+    #idBuilder .idb-shell {
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      max-width: 590px;
+      margin: auto;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      box-shadow: 0 0 40px #211b8f14
     }
 
-    #idBuilder input[type="range"] {
-      accent-color: #211b8f;
-      height: 28px;
+    #idBuilder .idb-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid #e5e7ef;
+      flex: none;
+      padding-top: max(10px, env(safe-area-inset-top))
     }
 
-    .idb-drop {
-      transition:
-        border-color 0.15s ease,
-        background-color 0.15s ease,
-        box-shadow 0.15s ease;
+    #idBuilder .idb-header h2 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #211b8f;
+      margin: 0;
+      flex: 1
     }
 
-    .idb-drop.drag-over {
-      border-color: #211b8f !important;
-      background: #eef2ff !important;
-      box-shadow: inset 0 0 0 2px #211b8f33;
+    #idBuilder .idb-icon-btn {
+      border: 1px solid #e0e3eb;
+      border-radius: 10px;
+      background: white;
+      width: 42px;
+      height: 42px;
+      flex: none;
+      font-size: 23px;
+      line-height: 1;
+      color: #211b8f
     }
 
-    .idb-paper.pan-mode #idb-slot-front {
-      left: 29.62% !important;
+    #idBuilder button,
+    #idBuilder label.idb-file-btn {
+      cursor: pointer;
+      touch-action: manipulation
     }
 
-    .idb-paper.pan-mode #idb-slot-back {
-      display: none !important;
+    #idBuilder button:focus-visible,
+    #idBuilder input:focus-visible,
+    #idBuilder select:focus-visible {
+      outline: 2px solid #4b46b0;
+      outline-offset: 2px
     }
 
-    .idb-paper.portrait-mode .idb-slot {
-      width: 25.6%;
-      aspect-ratio: 54 / 85.6;
-      top: 9%;
+    #idBuilder button:disabled {
+      opacity: .46;
+      cursor: not-allowed
     }
 
-    .idb-paper.portrait-mode #idb-slot-front {
-      left: 20% !important;
+    #idBuilder .idb-progress {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 10px 16px 4px;
+      flex: none
     }
 
-    .idb-paper.portrait-mode #idb-slot-back {
-      right: 20% !important;
+    #idBuilder .idb-progress[hidden] {
+      display: none !important
     }
 
-    .idb-paper.portrait-mode.pan-mode #idb-slot-front {
-      left: 37.2% !important;
+    #idBuilder .idb-progress span {
+      font-size: 12px;
+      font-weight: 750;
+      color: #677085;
+      border-bottom: 3px solid #e5e7ef;
+      text-align: center;
+      padding: 0 0 7px
     }
 
-    .idb-doc[aria-pressed="true"] {
+    #idBuilder .idb-progress span.active {
+      color: #211b8f;
+      border-color: #211b8f
+    }
+
+    #idBuilder .idb-progress span.done {
+      color: #166534;
+      border-color: #22a06b
+    }
+
+    #idBuilder .idb-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 16px;
+      gap: 10px;
+      overflow: auto;
+      overscroll-behavior: contain
+    }
+
+    #idBuilder .idb-step {
+      min-height: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    #idBuilder .idb-heading {
+      flex: none
+    }
+
+    #idBuilder h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
+      color: #211b8f;
+      font-weight: 800
+    }
+
+    #idBuilder p {
+      margin: 0
+    }
+
+    #idBuilder .idb-sub {
+      font-size: 12px;
+      color: #647084;
+      line-height: 1.45;
+      margin-top: 3px
+    }
+
+    #idBuilder .idb-docs {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: none
+    }
+
+    #idBuilder .idb-doc {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid #dfe3ed;
+      background: #fff;
+      border-radius: 12px;
+      padding: 9px 12px;
+      min-height: 57px
+    }
+
+    #idBuilder .idb-doc[aria-pressed=true] {
       border-color: #211b8f;
-      background: #eef2ff;
-      box-shadow: 0 0 0 2px #211b8f20;
+      background: #f1f0ff;
+      box-shadow: 0 0 0 1px #211b8f
     }
 
-    /* ID builder: document choices at top, preview and settings side by side on desktop */
-    @media (min-width: 1024px) {
-      #idBuilder .idb-paper {
-        max-width: 560px;
+    #idBuilder .idb-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 31px;
+      flex: none;
+      border: 1.5px solid #a6a9d4;
+      border-radius: 6px;
+      background: #fff;
+      color: #211b8f;
+      font-size: 9px;
+      font-weight: 800
+    }
+
+    #idBuilder .idb-doc-copy {
+      flex: 1;
+      min-width: 0
+    }
+
+    #idBuilder .idb-doc-copy b {
+      font-size: 13px;
+      display: block;
+      color: #211b8f;
+      font-weight: 800
+    }
+
+    #idBuilder .idb-doc-copy small {
+      font-size: 11px;
+      display: block;
+      color: #647084;
+      margin-top: 2px
+    }
+
+    #idBuilder .idb-radio {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid #9da7b9;
+      border-radius: 50%;
+      flex: none
+    }
+
+    #idBuilder .idb-doc[aria-pressed=true] .idb-radio {
+      border: 5px solid #211b8f;
+      background: #fff
+    }
+
+    #idBuilder .idb-footer {
+      padding: 8px 16px max(12px, env(safe-area-inset-bottom));
+      border-top: 1px solid #e5e7ef;
+      background: #fff;
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    #idBuilder .idb-primary {
+      border: 0;
+      border-radius: 12px;
+      background: #211b8f;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 10px
+    }
+
+    #idBuilder .idb-message {
+      font-size: 11px;
+      line-height: 1.35;
+      text-align: center;
+      color: #647084;
+      min-height: 15px
+    }
+
+    #idBuilder .idb-message.error {
+      color: #b91c1c;
+      font-weight: 700
+    }
+
+    #idBuilder .idb-uploads {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: none
+    }
+
+    #idBuilder .idb-upload-card {
+      border: 1.5px dashed #b5bed0;
+      border-radius: 13px;
+      padding: 11px;
+      background: #f8f9fd;
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    #idBuilder .idb-upload-card.ready {
+      border-style: solid;
+      border-color: #a8d1b7;
+      background: #f7fcf8
+    }
+
+    #idBuilder .idb-upload-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px
+    }
+
+    #idBuilder .idb-thumb {
+      width: 51px;
+      height: 38px;
+      object-fit: contain;
+      background: #e9eaf7;
+      border-radius: 5px;
+      flex: none
+    }
+
+    #idBuilder .idb-upload-copy {
+      flex: 1;
+      min-width: 0
+    }
+
+    #idBuilder .idb-upload-copy b {
+      display: block;
+      color: #211b8f;
+      font-size: 14px;
+      font-weight: 800
+    }
+
+    #idBuilder .idb-upload-copy small {
+      font-size: 11px;
+      color: #647084;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    #idBuilder .idb-upload-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    #idBuilder .idb-secondary,
+    #idBuilder .idb-file-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 39px;
+      text-align: center;
+      border: 1px solid #d6d9e7;
+      border-radius: 9px;
+      background: #fff;
+      color: #211b8f;
+      font-size: 12px;
+      font-weight: 750;
+      padding: 7px 8px
+    }
+
+    #idBuilder .idb-file-btn:first-child {
+      background: #211b8f;
+      color: white;
+      border-color: #211b8f
+    }
+
+    #idBuilder .idb-file-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      overflow: hidden
+    }
+
+    #idBuilder .idb-pdf-page {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #475569;
+      gap: 8px
+    }
+
+    #idBuilder .idb-pdf-page select {
+      border: 1px solid #d6d9e7;
+      border-radius: 6px;
+      padding: 5px 10px;
+      background: white;
+      max-width: 130px
+    }
+
+    #idBuilder .idb-tabs {
+      display: flex;
+      gap: 7px;
+      flex: none
+    }
+
+    #idBuilder .idb-tabs button {
+      flex: 1
+    }
+
+    #idBuilder .idb-tabs button[aria-pressed=true] {
+      background: #211b8f;
+      color: #fff;
+      border-color: #211b8f
+    }
+
+    #idBuilder .idb-crop-stage {
+      position: relative;
+      flex: 1;
+      min-height: 130px;
+      background: #202639;
+      border-radius: 13px;
+      overflow: hidden;
+      display: grid;
+      place-items: center
+    }
+
+    #idBuilder #idbCropCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      position: absolute;
+      inset: 0
+    }
+
+    #idBuilder .idb-tools {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      flex: none
+    }
+
+    #idBuilder .idb-tools button:first-child {
+      background: #ecebff;
+      border-color: #c5c3e8
+    }
+
+    #idBuilder .idb-zoom {
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+      text-align: center;
+      font-size: 12px;
+      color: #475569;
+      font-weight: 700
+    }
+
+    #idBuilder .idb-zoom button {
+      font-size: 20px;
+      min-height: 36px
+    }
+
+    #idBuilder .idb-detect {
+      font-size: 11px;
+      color: #166534;
+      font-weight: 700;
+      line-height: 1.3;
+      flex: none
+    }
+
+    #idBuilder .idb-detect.manual {
+      color: #835b13
+    }
+
+    #idBuilder .idb-preview-stage {
+      position: relative;
+      flex: 1;
+      min-height: 150px;
+      background: #e9edf5;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      overflow: hidden
+    }
+
+    #idBuilder #idbPreview {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      box-shadow: 0 2px 14px #17203326;
+      background: white
+    }
+
+    #idBuilder .idb-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #475569;
+      flex: none
+    }
+
+    #idBuilder .idb-meta b {
+      color: #211b8f;
+      font-weight: 800
+    }
+
+    @media(max-height:640px) {
+      #idBuilder .idb-header {
+        padding: 6px 12px
+      }
+
+      #idBuilder .idb-body {
+        padding: 8px 12px;
+        gap: 7px
+      }
+
+      #idBuilder .idb-step {
+        gap: 7px
       }
 
       #idBuilder .idb-doc {
-        min-height: 88px;
-      }
-    }
-
-    @media (max-width: 1023px) {
-      #idBuilder .idb-paper {
-        max-width: 460px;
-      }
-    }
-
-    /* Mobile-first ID builder layout */
-    @media (max-width: 767px) {
-      #idBuilder .mx-auto.w-full.max-w-\[1800px\] {
-        padding-left: 10px !important;
-        padding-right: 10px !important;
+        padding: 6px 9px;
+        min-height: 48px
       }
 
-      #idBuilder .idb-doc {
-        min-height: 74px;
-        padding: 10px !important;
+      #idBuilder .idb-docs {
+        gap: 6px
       }
 
-      #idBuilder .idb-doc span:first-child {
-        font-size: 1.25rem;
+      #idBuilder h3 {
+        font-size: 17px
       }
 
-      #idBuilder #idb-paper {
-        width: 100%;
-        max-width: 340px;
+      #idBuilder .idb-footer {
+        padding: 6px 12px max(8px, env(safe-area-inset-bottom))
       }
 
-      #idBuilder .idb-slot {
-        border-width: 1px;
+      #idBuilder .idb-upload-card {
+        padding: 8px;
+        gap: 6px
       }
 
-      #idBuilder #idb-slot-front,
-      #idBuilder #idb-slot-back {
-        top: 9%;
+      #idBuilder .idb-progress {
+        padding: 7px 12px 2px
       }
 
-      #idBuilder .idb-img {
-        max-width: none;
+      #idBuilder .idb-secondary,
+      #idBuilder .idb-file-btn {
+        min-height: 35px
       }
 
-      #idBuilder #idb-ctrl-front,
-      #idBuilder #idb-ctrl-back {
-        width: 100%;
-      }
-
-      #idBuilder button,
-      #idBuilder input,
-      #idBuilder select {
-        touch-action: manipulation;
-      }
-
-      #idBuilder input[type="range"] {
-        width: 100%;
-        min-height: 32px;
-      }
-    }
-
-    @media (min-width: 768px) and (max-width: 1023px) {
-      #idBuilder #idb-paper {
-        max-width: 460px;
-      }
-    }
-
-    /* Mobile split view: independently scrollable preview and settings panes */
-    @media (max-width: 767px) {
-      #idBuilder {
-        overflow: hidden !important;
-      }
-
-      #idBuilder>.mx-auto {
-        height: 100dvh;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        padding-bottom: 0 !important;
-      }
-
-      #idBuilder>.mx-auto>.sticky {
-        flex: 0 0 auto;
-      }
-
-      #idBuilder>.mx-auto>.sticky+section {
-        flex: 0 0 auto;
-      }
-
-      /* Keep the document type choices compact and available at the top. */
-      #idBuilder section[aria-label="Document type"] {
-        flex: 0 0 auto;
-      }
-
-      #idBuilder .idb-mobile-panes {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 8px;
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow: hidden;
-        padding-bottom: 8px;
-      }
-
-      #idBuilder .idb-mobile-pane {
-        min-width: 0;
-        min-height: 0;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        -webkit-overflow-scrolling: touch;
-        border-radius: 10px;
-      }
-
-      #idBuilder .idb-mobile-pane>section {
-        margin-top: 0 !important;
-      }
-
-      #idBuilder .idb-mobile-pane .idb-paper {
-        width: 100%;
-        max-width: none;
-      }
-
-      #idBuilder .idb-mobile-pane .idb-slot {
-        border-width: 1px;
-      }
-
-      #idBuilder .idb-mobile-pane .idb-slot>span {
-        font-size: 5px;
-        padding: 2px 3px;
-      }
-
-      #idBuilder .idb-mobile-pane .idb-slot .text-2xl {
-        font-size: 1rem;
-      }
-
-      #idBuilder .idb-mobile-pane .idb-slot .text-center {
-        font-size: 7px;
-        line-height: 1.1;
-      }
-
-      #idBuilder .idb-mobile-pane #idb-ctrl-front,
-      #idBuilder .idb-mobile-pane #idb-ctrl-back {
-        font-size: 11px;
-      }
-
-      #idBuilder .idb-mobile-pane button {
-        min-height: 34px;
-        padding: 6px !important;
-        font-size: 10px;
-        line-height: 1.25;
-      }
-
-      #idBuilder .idb-mobile-pane input[type="range"] {
-        min-height: 24px;
-      }
-
-      #idBuilder .idb-mobile-pane .idb-settings-heading {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        background: white;
-        padding: 8px 6px;
-        border-bottom: 1px solid #e2e8f0;
-        font-size: 11px;
-        font-weight: 800;
-        color: #211b8f;
-      }
-
-      #idBuilder .idb-mobile-pane .idb-preview-heading {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        background: white;
-        padding: 8px 6px;
-        border-bottom: 1px solid #e2e8f0;
-        font-size: 11px;
-        font-weight: 800;
-        color: #211b8f;
-      }
-    }
-
-    /* Compact document-type picker on phones so the split panes get the room */
-    @media (max-width: 767px) {
-      #idBuilder section[aria-label="Document type"] {
-        padding: 6px !important;
-        margin-bottom: 6px !important;
-      }
-
-      #idBuilder section[aria-label="Document type"]>h3,
-      #idBuilder section[aria-label="Document type"]>p {
-        display: none;
-      }
-
-      #idBuilder section[aria-label="Document type"]>div.grid {
-        margin-top: 0 !important;
-        display: flex;
-        gap: 6px;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      #idBuilder .idb-doc {
-        flex: 0 0 auto;
-        min-height: 0 !important;
-        padding: 6px 10px !important;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      #idBuilder .idb-doc span:nth-child(3) {
-        display: none;
-      }
-
-      #idBuilder .idb-doc span.block {
-        margin-top: 0 !important;
-        white-space: nowrap;
-        font-size: 11px;
-      }
-
-      #idBuilder section[aria-label="Document type"]>div.mt-3.flex {
-        display: none;
-      }
-
-      /* Make both panes fill the remaining height and scroll on their own */
-      #idBuilder .idb-mobile-panes {
-        align-items: stretch !important;
-        grid-template-rows: minmax(0, 1fr);
-      }
-
-      #idBuilder .idb-mobile-pane>section {
-        border-radius: 10px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      #idBuilder .idb-doc {
-        padding: 6px !important;
-      }
-
-      #idBuilder .idb-doc .text-sm {
-        font-size: 10px;
-      }
-
-      #idBuilder .idb-doc .text-xs {
-        font-size: 9px;
-      }
-
-      #idBuilder .idb-mobile-panes {
-        gap: 5px;
+      #idBuilder .idb-icon-btn {
+        height: 36px;
+        width: 36px
       }
     }
 
@@ -2378,140 +2582,735 @@
       }
     }
 
-    /* Passport Photo Studio */
-    .q2p-passport-overlay {
+    /* Passport Photo Studio — scoped mobile-first UI */
+    #q2pPassportModal {
       position: fixed;
       inset: 0;
       z-index: 12000;
-      background: rgba(8, 18, 40, .68);
-      backdrop-filter: blur(7px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 12px
+      background: #101735aa;
+      padding: 14px;
+      color: #18213e;
+      font-family: Inter, system-ui, sans-serif
     }
 
-
-    /* Quick2Print brand palette: navy, blue, yellow and pink (no green accents). */
-    .q2p-passport-overlay .text-emerald-700,
-    .q2p-passport-overlay .text-emerald-800,
-    .q2p-passport-overlay .text-emerald-900 {
-      color: #211B8F !important;
-    }
-
-    .q2p-passport-overlay .bg-emerald-50,
-    .q2p-passport-overlay .bg-emerald-100 {
-      background-color: #EEF2FF !important;
-    }
-
-    .q2p-passport-overlay .border-emerald-200 {
-      border-color: #D9DDFF !important;
-    }
-
-    .q2p-passport-overlay .bg-emerald-700 {
-      background-color: #211B8F !important;
-    }
-
-    .q2p-passport-overlay .q2p-passport-btn:focus-visible,
-    .q2p-passport-overlay button:focus-visible,
-    .q2p-passport-overlay select:focus-visible {
-      outline: 3px solid #FFB800;
-      outline-offset: 2px;
-    }
-
-    .q2p-passport-overlay.open {
+    #q2pPassportModal.open {
       display: flex
     }
 
-    .q2p-passport-panel {
-      width: min(980px, 100%);
-      max-height: 94dvh;
-      overflow: auto;
-      background: #f8fafc;
-      border-radius: 22px;
-      box-shadow: 0 24px 80px #0005;
-      color: #14213d
+    #q2pPassportModal * {
+      box-sizing: border-box
     }
 
-    .q2p-passport-stage {
-      position: relative;
-      width: min(100%, 320px);
-      aspect-ratio: 3.22/4.14;
-      margin: auto;
-      background: #e2e8f0;
-      border: 2px dashed #94a3b8;
-      border-radius: 14px;
+    #q2pPassportModal [hidden] {
+      display: none !important
+    }
+
+    #q2pPassportModal .q2p-passport-panel {
+      width: min(920px, 100%);
+      height: min(850px, 96dvh);
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 24px 65px #12163842
+    }
+
+    #q2pPassportModal .ps-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: none;
+      border-bottom: 1px solid #e6e9f2;
+      padding: 11px 18px;
+      padding-top: max(11px, env(safe-area-inset-top))
+    }
+
+    #q2pPassportModal .ps-header h2 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #211b8f;
+      flex: 1;
+      margin: 0
+    }
+
+    #q2pPassportModal .ps-icon-btn {
+      display: grid;
+      place-items: center;
+      border: 1px solid #dfe3ed;
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      flex: none;
+      background: white;
+      color: #211b8f;
+      font-size: 23px;
+      line-height: 1
+    }
+
+    #q2pPassportModal .ps-progress {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      padding: 9px 18px 0;
+      flex: none
+    }
+
+    #q2pPassportModal .ps-progress span {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 750;
+      padding: 0 0 8px;
+      color: #647084;
+      border-bottom: 3px solid #e3e7ef
+    }
+
+    #q2pPassportModal .ps-progress span.active {
+      border-color: #211b8f;
+      color: #211b8f
+    }
+
+    #q2pPassportModal .ps-progress span.done {
+      border-color: #8c88d1;
+      color: #211b8f
+    }
+
+    #q2pPassportModal .ps-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 14px 18px;
+      background: #f5f7fb
+    }
+
+    #q2pPassportModal .ps-step {
+      height: 100%;
+      min-height: 0
+    }
+
+    #q2pPassportModal h3 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 800;
+      color: #211b8f
+    }
+
+    #q2pPassportModal h4 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #211b8f
+    }
+
+    #q2pPassportModal p {
+      margin: 0
+    }
+
+    #q2pPassportModal .ps-sub {
+      font-size: 11px;
+      line-height: 1.4;
+      color: #647084;
+      margin-top: 3px
+    }
+
+    #q2pPassportModal .ps-upload {
+      height: 100%;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      border: 1.5px dashed #aab3d2;
+      background: white;
+      border-radius: 16px;
+      padding: 20px
+    }
+
+    #q2pPassportModal .ps-upload.drag-over {
+      background: #eeedff;
+      border-color: #211b8f
+    }
+
+    #q2pPassportModal .ps-upload-mark {
+      display: grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #eeedff;
+      border: 1px solid #d9dcf6;
+      color: #211b8f;
+      font-size: 30px;
+      font-weight: 600
+    }
+
+    #q2pPassportModal .ps-upload-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      width: min(100%, 350px);
+      margin-top: 4px
+    }
+
+    #q2pPassportModal .ps-file {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      overflow: hidden
+    }
+
+    #q2pPassportModal .ps-edit-grid,
+    #q2pPassportModal .ps-review-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(275px, .85fr);
+      gap: 14px;
+      align-items: stretch
+    }
+
+    #q2pPassportModal .ps-photo-area,
+    #q2pPassportModal .ps-options {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: 10px;
+      border: 1px solid #e1e5ef;
+      background: #fff;
+      border-radius: 15px;
+      padding: 12px
+    }
+
+    #q2pPassportModal .ps-photo-area {
+      min-height: 300px
+    }
+
+    #q2pPassportModal .ps-photo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex: none
+    }
+
+    #q2pPassportModal .ps-photo-head small {
+      font-size: 11px;
+      color: #647084;
+      white-space: nowrap
+    }
+
+    #q2pPassportModal .ps-preview-well {
+      flex: 1;
+      min-height: 100px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      background: #e8ebf4;
+      padding: 8px
+    }
+
+    #q2pPassportModal .q2p-passport-stage {
+      position: relative;
+      width: min(100%, 330px);
+      height: auto;
+      aspect-ratio: 3.22/4.14;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 3px 18px #17243a2a;
       touch-action: none;
       user-select: none
     }
 
-    .q2p-passport-stage canvas {
+    #q2pPassportModal .q2p-passport-stage canvas {
       width: 100%;
       height: 100%;
       display: block;
-      touch-action: none
+      touch-action: none;
+      cursor: grab
     }
 
-    .q2p-passport-swatch {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 3px solid white;
-      box-shadow: 0 0 0 1px #cbd5e1;
-      cursor: pointer
+    #q2pPassportModal .q2p-passport-stage canvas:active {
+      cursor: grabbing
     }
 
-    .q2p-passport-swatch[aria-pressed="true"] {
-      box-shadow: 0 0 0 3px #211b8f
+    #q2pPassportModal .ps-zoom {
+      display: grid;
+      grid-template-columns: 40px 1fr 40px 1.25fr;
+      gap: 6px;
+      align-items: center;
+      flex: none;
+      font-size: 11px;
+      font-weight: 750;
+      color: #475569;
+      text-align: center
     }
 
-    .q2p-passport-btn {
-      border-radius: 12px;
-      padding: 11px 14px;
+    #q2pPassportModal .ps-control,
+    #q2pPassportModal .ps-primary,
+    #q2pPassportModal .ps-file-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #d6daea;
+      background: white;
+      color: #211b8f;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      touch-action: manipulation;
+      line-height: 1.2
+    }
+
+    #q2pPassportModal .ps-control.accent {
+      background: #efeeff;
+      border-color: #d2d1fa
+    }
+
+    #q2pPassportModal .ps-control[aria-pressed=true] {
+      background: #211b8f;
+      border-color: #211b8f;
+      color: #fff
+    }
+
+    #q2pPassportModal .ps-primary {
+      background: #211b8f;
+      border-color: #211b8f;
+      color: #fff;
+      min-height: 46px;
+      font-size: 14px;
       font-weight: 800;
-      font-size: 13px
+      width: 100%
     }
 
-    .q2p-passport-btn:disabled {
+    #q2pPassportModal .ps-file-btn.primary {
+      background: #211b8f;
+      color: #fff;
+      border-color: #211b8f
+    }
+
+    #q2pPassportModal button:disabled,
+    #q2pPassportModal input:disabled,
+    #q2pPassportModal select:disabled {
       opacity: .45;
       cursor: not-allowed
     }
 
-    .q2p-passport-loader {
-      width: 18px;
-      height: 18px;
-      border: 3px solid #cbd5e1;
-      border-top-color: #211b8f;
-      border-radius: 50%;
-      animation: q2pPassSpin .7s linear infinite
+    #q2pPassportModal button:focus-visible,
+    #q2pPassportModal input:focus-visible,
+    #q2pPassportModal select:focus-visible,
+    #q2pPassportModal label:focus-within {
+      outline: 2px solid #4a46bd;
+      outline-offset: 2px
     }
 
-    @keyframes q2pPassSpin {
+    #q2pPassportModal .ps-tabbar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      flex: none
+    }
+
+    #q2pPassportModal .ps-tabbar button {
+      font-size: 12px;
+      white-space: nowrap;
+      padding: 6px 4px;
+      min-height: 36px
+    }
+
+    #q2pPassportModal .ps-tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 0
+    }
+
+    #q2pPassportModal .ps-range-row {
+      display: grid;
+      grid-template-columns: 1fr 64px;
+      gap: 3px 10px;
+      align-items: center;
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600
+    }
+
+    #q2pPassportModal .ps-range-row output {
+      text-align: right;
+      color: #211b8f;
+      font-variant-numeric: tabular-nums
+    }
+
+    #q2pPassportModal .ps-range-row input {
+      grid-column: 1/-1;
+      width: 100%;
+      accent-color: #211b8f;
+      height: 21px;
+      margin: 0
+    }
+
+    #q2pPassportModal .ps-edges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px
+    }
+
+    #q2pPassportModal .ps-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px
+    }
+
+    #q2pPassportModal .ps-swatches {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px 5px
+    }
+
+    #q2pPassportModal .q2p-passport-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 6px;
+      color: #526075;
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    #q2pPassportModal .q2p-passport-swatch i {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #cbd2df;
+      border-radius: 50%;
+      background: var(--swatch);
+      display: block
+    }
+
+    #q2pPassportModal .q2p-passport-swatch[aria-pressed=true] i {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #211b8f
+    }
+
+    #q2pPassportModal .q2p-passport-swatch[aria-pressed=true] {
+      color: #211b8f
+    }
+
+    #q2pPassportModal .ps-color-custom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      font-size: 11px;
+      color: #475569;
+      font-weight: 700
+    }
+
+    #q2pPassportModal .ps-color-custom input {
+      width: 43px;
+      height: 28px;
+      background: #fff;
+      border: 1px solid #d6daea;
+      border-radius: 6px;
+      padding: 2px
+    }
+
+    #q2pPassportModal .ps-bg-status {
+      font-size: 11px;
+      line-height: 1.4;
+      color: #475569;
+      min-height: 15px
+    }
+
+    #q2pPassportModal .ps-bg-status.good {
+      color: #211b8f;
+      font-weight: 700
+    }
+
+    #q2pPassportModal .ps-loader {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #d7d6f6;
+      border-top-color: #211b8f;
+      border-radius: 50%;
+      animation: ps-spin .75s linear infinite;
+      flex: none
+    }
+
+    @keyframes ps-spin {
       to {
         transform: rotate(360deg)
       }
     }
 
-    .q2p-passport-choice[aria-pressed="true"] {
-      border-color: #211b8f;
-      background: #eef2ff;
-      box-shadow: 0 0 0 2px #211b8f20
+    #q2pPassportModal .ps-sheet-well {
+      flex: 1;
+      min-height: 150px;
+      background: #e8ebf4;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden
     }
 
-    @media(max-width:640px) {
-      .q2p-passport-overlay {
-        padding: 0
+    #q2pPassportModal #q2pPassportSheetCanvas {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      box-shadow: 0 3px 15px #17243a22;
+      background: white
+    }
+
+    #q2pPassportModal .ps-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    #q2pPassportModal .ps-choice {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid #d9dfeb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #211b8f;
+      cursor: pointer
+    }
+
+    #q2pPassportModal .ps-choice b {
+      display: block;
+      font-size: 13px;
+      font-weight: 800
+    }
+
+    #q2pPassportModal .ps-choice small {
+      display: block;
+      font-size: 11px;
+      color: #647084;
+      margin-top: 3px
+    }
+
+    #q2pPassportModal .ps-choice[aria-pressed=true] {
+      background: #efeeff;
+      border: 1.5px solid #211b8f
+    }
+
+    #q2pPassportModal .ps-qty {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569
+    }
+
+    #q2pPassportModal .ps-qty select {
+      padding: 7px 12px;
+      border: 1px solid #d9dfeb;
+      background: white;
+      border-radius: 9px;
+      color: #211b8f;
+      font-weight: 750;
+      font-size: 12px
+    }
+
+    #q2pPassportModal .ps-price {
+      background: #eeedff;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: #211b8f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px
+    }
+
+    #q2pPassportModal .ps-price strong {
+      font-size: 23px;
+      line-height: 1.2;
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    #q2pPassportModal .ps-footer {
+      padding: 8px 18px max(11px, env(safe-area-inset-bottom));
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-top: 1px solid #e3e7ef;
+      background: #fff
+    }
+
+    #q2pPassportModal .ps-footer-actions {
+      display: flex;
+      gap: 8px
+    }
+
+    #q2pPassportModal .ps-footer-actions .ps-control {
+      flex: none
+    }
+
+    #q2pPassportModal .ps-alert {
+      font-size: 11px;
+      line-height: 1.35;
+      color: #647084;
+      text-align: center
+    }
+
+    #q2pPassportModal .ps-alert.error {
+      color: #b91c1c;
+      font-weight: 750
+    }
+
+    #q2pPassportModal .ps-alert.success {
+      color: #211b8f;
+      font-weight: 700
+    }
+
+    @media(max-width:700px) {
+      #q2pPassportModal {
+        padding: 0;
+        background: #f5f7fb
       }
 
-      .q2p-passport-panel {
+      #q2pPassportModal .q2p-passport-panel {
+        width: 100%;
+        height: 100vh;
         height: 100dvh;
-        max-height: 100dvh;
+        max-height: none;
         border-radius: 0
       }
 
-      .q2p-passport-stage {
-        width: min(72vw, 300px)
+      #q2pPassportModal .ps-header {
+        padding-left: 12px;
+        padding-right: 12px
+      }
+
+      #q2pPassportModal .ps-progress {
+        padding: 8px 12px 0
+      }
+
+      #q2pPassportModal .ps-body {
+        padding: 9px 12px
+      }
+
+      #q2pPassportModal .ps-edit-grid,
+      #q2pPassportModal .ps-review-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 8px
+      }
+
+      #q2pPassportModal .ps-photo-area {
+        flex: 1;
+        min-height: 180px;
+        padding: 8px;
+        gap: 6px
+      }
+
+      #q2pPassportModal .ps-options {
+        flex: none;
+        padding: 9px;
+        gap: 7px
+      }
+
+      #q2pPassportModal .ps-tab-panel {
+        gap: 7px
+      }
+
+      #q2pPassportModal .ps-preview-well {
+        padding: 5px;
+        min-height: 100px
+      }
+
+      #q2pPassportModal .ps-footer {
+        padding: 7px 12px max(8px, env(safe-area-inset-bottom))
+      }
+
+      #q2pPassportModal .ps-choice {
+        padding: 7px 10px
+      }
+
+      #q2pPassportModal .ps-control {
+        min-height: 36px
+      }
+    }
+
+    @media(max-height:640px) and (max-width:700px) {
+      #q2pPassportModal .ps-header {
+        padding-top: 5px;
+        padding-bottom: 5px
+      }
+
+      #q2pPassportModal .ps-icon-btn {
+        width: 34px;
+        height: 34px
+      }
+
+      #q2pPassportModal .ps-body {
+        padding: 6px 9px
+      }
+
+      #q2pPassportModal .ps-photo-area {
+        min-height: 155px
+      }
+
+      #q2pPassportModal .ps-photo-head h3 {
+        font-size: 14px
+      }
+
+      #q2pPassportModal .ps-photo-head .ps-sub {
+        display: none
+      }
+
+      #q2pPassportModal .ps-options {
+        padding: 7px
+      }
+
+      #q2pPassportModal .ps-control,
+      #q2pPassportModal .ps-tabbar button {
+        min-height: 32px;
+        padding: 5px
+      }
+
+      #q2pPassportModal .q2p-passport-swatch i {
+        width: 25px;
+        height: 25px
+      }
+
+      #q2pPassportModal .ps-swatches {
+        gap: 4px
+      }
+
+      #q2pPassportModal .ps-primary {
+        min-height: 40px
       }
     }
   </style>
@@ -2693,17 +3492,19 @@
       <!-- ID Card Print entry -->
       <button type="button" onclick="openIdBuilder()"
         class="q2p-idcard-entry mt-4 flex w-full items-center gap-3 rounded-2xl border-2 border-[#211B8F]/15 bg-white px-4 py-3 text-left shadow-sm transition-all hover:border-[#211B8F] hover:bg-[#EEF2FF]/60 active:translate-y-0.5">
-        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFB800] text-2xl">🪪</span>
+        <span
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFB800] text-sm font-extrabold text-[#211B8F]">ID</span>
         <span class="min-w-0 flex-1">
           <span class="block text-sm font-extrabold text-[#211B8F]">ID Card Print (A4)</span>
-          <span class="mt-0.5 block text-[11px] text-gray-500">PAN, Aadhaar, Voter ID ki photo A4 par set karein</span>
+          <span class="mt-0.5 block text-[11px] text-gray-500">PAN, Aadhaar, Voter ID ko A4 par set karein</span>
         </span>
         <span class="text-lg font-bold text-[#211B8F]">›</span>
       </button>
       <!-- Passport Photo Studio entry (shown only when enabled for this shop) -->
       <button id="q2pPassportEntry" type="button" onclick="q2pPassportOpen()"
         class="hidden mt-3 flex w-full items-center gap-3 rounded-2xl border border-[#D9DDFF] bg-gradient-to-r from-[#EEF2FF] to-white px-4 py-3 text-left shadow-sm transition hover:border-[#2388E8] active:scale-[.99]">
-        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-2xl">📸</span>
+        <span
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[11px] font-extrabold text-[#211B8F]">PHOTO</span>
         <span class="min-w-0 flex-1">
           <span class="block text-sm font-extrabold text-[#211B8F]">Passport Photo Studio</span>
           <span class="mt-0.5 block text-[11px] text-[#211B8F]">Background remove karein, crop karein aur print-ready
@@ -3003,10 +3804,10 @@
             class="q2p-file-badge png">PNG</span><span><b>PNG Image</b><small>Sirf .png file</small></span></label>
       </div>
       <button type="button" class="q2p-idcard-drawer-option" onclick="q2pOpenIdCardFromFormat()">
-        <span class="q2p-idcard-drawer-icon" aria-hidden="true">🪪</span>
+        <span class="q2p-idcard-drawer-icon" aria-hidden="true" style="font-size:13px;font-weight:800">ID</span>
         <span class="q2p-idcard-drawer-copy">
           <b>ID Card Print (A4)</b>
-          <small>PAN, Aadhaar, Voter ID ki photo ko A4 par set karein</small>
+          <small>PAN, Aadhaar, Voter ID ko A4 par set karein</small>
         </span>
         <span class="q2p-idcard-drawer-arrow" aria-hidden="true">›</span>
       </button>
@@ -3097,149 +3898,87 @@
 
   <!-- =========================================================== -->
   <!-- ID CARD BUILDER -->
-  <div id="idBuilder" class="fixed inset-0 z-[110] hidden overflow-y-auto bg-slate-100" role="dialog" aria-modal="true"
-    aria-labelledby="idbTitle">
-    <div class="mx-auto w-full max-w-[1800px] px-3 pb-8 sm:px-5 lg:px-6">
-      <div
-        class="sticky top-0 z-20 -mx-3 mb-3 flex items-center gap-3 border-b border-slate-200 bg-white px-3 py-3 shadow-sm">
-        <button type="button" onclick="closeIdBuilder()"
-          class="rounded-lg bg-gray-100 px-3 py-2 text-sm font-bold text-gray-600 hover:bg-gray-200">
-          ← Wapas
-        </button>
-        <h2 id="idbTitle" class="font-heading text-lg font-extrabold text-[#211B8F]">
-          ID Card Print (A4)
-        </h2>
+  <div id="idBuilder" class="hidden" role="dialog" aria-modal="true" aria-labelledby="idbTitle">
+    <div class="idb-shell">
+      <div class="idb-header">
+        <button type="button" class="idb-icon-btn" id="idbBack" aria-label="Wapas">‹</button>
+        <h2 id="idbTitle" tabindex="-1">ID Card Print (A4)</h2>
+        <button type="button" class="idb-icon-btn" id="idbClose" aria-label="Band karein">×</button>
       </div>
-
-      <!-- Document type -->
-      <section aria-label="Document type" class="mb-4 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-        <h3 class="text-base font-extrabold text-[#211B8F]">
-          Kaunsa document print karna hai?
-        </h3>
-        <p class="mt-1 text-xs text-slate-600">
-          Document chunein. Hum uske hisaab se photo ke boxes badal denge.
-        </p>
-        <div class="mt-3 grid grid-cols-2 gap-2">
-          <button type="button" class="idb-doc rounded-xl border-2 border-slate-200 p-3 text-left" data-idb-doc="pan"
-            aria-pressed="true">
-            <span class="text-2xl">💳</span><span class="mt-1 block text-sm font-extrabold text-[#211B8F]">PAN
-              Card</span><span class="mt-1 block text-xs text-slate-600">1 photo · Sirf aage ki side</span>
-          </button>
-          <button type="button" class="idb-doc rounded-xl border-2 border-slate-200 p-3 text-left" data-idb-doc="both"
-            aria-pressed="false">
-            <span class="text-2xl">🪪</span><span class="mt-1 block text-sm font-extrabold text-[#211B8F]">Aadhaar /
-              Voter ID</span><span class="mt-1 block text-xs text-slate-600">2 photo · Aage aur piche</span>
-          </button>
-          <button type="button" class="idb-doc rounded-xl border-2 border-slate-200 p-3 text-left"
-            data-idb-doc="portrait" aria-pressed="false">
-            <span class="text-2xl">📄</span><span class="mt-1 block text-sm font-extrabold text-[#211B8F]">Vertical
-              Document</span><span class="mt-1 block text-xs text-slate-600">1 photo · Khada (Vertical)</span>
-          </button>
-          <button type="button" class="idb-doc rounded-xl border-2 border-slate-200 p-3 text-left"
-            data-idb-doc="portraitBoth" aria-pressed="false">
-            <span class="text-2xl">📑</span><span class="mt-1 block text-sm font-extrabold text-[#211B8F]">Vertical
-              Front + Back</span><span class="mt-1 block text-xs text-slate-600">2 photo · Aage aur piche</span>
-          </button>
-          <button type="button" class="idb-doc rounded-xl border-2 border-slate-200 p-3 text-left" data-idb-doc="other"
-            aria-pressed="false">
-            <span class="text-2xl">📁</span><span class="mt-1 block text-sm font-extrabold text-[#211B8F]">Other
-              document</span><span class="mt-1 block text-xs text-slate-600">1 photo · Custom document</span>
-          </button>
-        </div>
-        <div class="mt-3 flex items-start gap-2 rounded-lg bg-indigo-50 px-3 py-2 text-xs leading-5 text-indigo-900">
-          <span class="font-extrabold">Tip:</span>
-          <p id="idbTip">PAN Card ke liye sirf front photo add karein.</p>
-        </div>
-      </section>
-
-      <div
-        class="idb-mobile-panes grid grid-cols-2 items-start gap-2 md:gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(380px,0.9fr)] xl:gap-6">
-        <!-- Preview pane (left) -->
-        <div class="idb-mobile-pane min-w-0 lg:contents">
-          <section class="overflow-hidden rounded-xl border border-slate-200 bg-white lg:sticky lg:top-[76px]">
-            <div class="flex items-center justify-between border-b border-slate-200 px-3 py-2">
-              <h3 class="text-sm font-bold text-[#211B8F]">
-                A4 par kaisa dikhega
-              </h3>
-              <span id="idbPageStatus" class="text-xs font-bold text-slate-600">0 / 1 photo</span>
-            </div>
-            <div class="bg-slate-200 p-2 sm:p-3">
-              <div id="idb-paper"
-                class="idb-paper relative mx-auto w-full max-w-[560px] overflow-hidden border border-slate-300 bg-white shadow">
-                <div id="idb-slot-front"
-                  class="idb-drop idb-slot absolute left-[6.5%] touch-none overflow-hidden border border-dashed border-slate-400 bg-slate-50">
-                  <span
-                    class="absolute left-1 top-1 z-10 rounded bg-[#211B8F] px-1.5 py-0.5 text-[7px] font-bold leading-none text-white">AAGE
-                    (FRONT)</span>
-                  <div id="idb-prompt-front"
-                    class="absolute inset-0 flex flex-col items-center justify-center p-1 text-center text-slate-500">
-                    <span class="text-2xl font-bold leading-none text-[#211B8F]">+</span>
-                  </div>
-                  <img id="idb-img-front" class="idb-img" alt="Front photo" draggable="false" />
-                </div>
-
-                <div id="idb-slot-back"
-                  class="idb-drop idb-slot absolute right-[6.5%] touch-none overflow-hidden border border-dashed border-slate-400 bg-slate-50">
-                  <span
-                    class="absolute left-1 top-1 z-10 rounded bg-[#211B8F] px-1.5 py-0.5 text-[7px] font-bold leading-none text-white">PICHE
-                    (BACK)</span>
-                  <div id="idb-prompt-back"
-                    class="absolute inset-0 flex flex-col items-center justify-center p-1 text-center text-slate-500">
-                    <span class="text-2xl font-bold leading-none text-[#211B8F]">+</span>
-                  </div>
-                  <img id="idb-img-back" class="idb-img" alt="Back photo" draggable="false" />
-                </div>
-              </div>
-            </div>
-            <p class="px-3 py-2 text-[11px] text-slate-600">
-              Photo ko ungli se kheench kar sahi jagah laayein. Computer par
-              image file ko box par drop bhi kar sakte hain.
-            </p>
-          </section>
-        </div>
-
-        <!-- Settings pane (right) -->
-        <div class="idb-mobile-pane min-w-0 space-y-3">
-          <div
-            class="idb-settings-heading rounded-xl border border-slate-200 text-sm font-bold text-[#211B8F] md:hidden">
-            Settings
+      <nav class="idb-progress" id="idbProgress" aria-label="Print steps" hidden>
+        <span data-idb-progress="upload">1. Upload</span><span data-idb-progress="edit">2. Edit</span><span
+          data-idb-progress="preview">3. Preview</span>
+      </nav>
+      <main class="idb-body">
+        <section class="idb-step" data-idb-step="type">
+          <div class="idb-heading">
+            <h3>Kaunsa document print karna hai?</h3>
+            <p class="idb-sub">Apna document type chunein.</p>
           </div>
-          <div id="idb-ctrl-front"></div>
-          <div id="idb-ctrl-back"></div>
-
-          <div class="rounded-xl border border-slate-200 bg-white p-3">
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="idbCenterBtn"
-                class="min-h-[44px] rounded-lg border border-slate-300 px-2 py-2 text-xs font-bold hover:bg-slate-50">
-                Dono photo set karein
-              </button>
-              <button type="button" id="idbClearBtn"
-                class="min-h-[44px] rounded-lg border border-red-300 px-2 py-2 text-xs font-bold text-red-700 hover:bg-red-50">
-                Sab hatayein
-              </button>
-            </div>
-            <button type="button" id="idbAddBtn"
-              class="mt-3 min-h-[48px] w-full rounded-lg bg-[#211B8F] px-3 py-3 text-base font-bold text-white hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50">
-              Print ke liye aage badhein
-            </button>
-            <p id="idbMsg" role="status" aria-live="polite" class="mt-2 min-h-[24px] text-xs font-bold text-[#211B8F]">
-              Shuru karne ke liye photo chunein.
-            </p>
+          <div class="idb-docs">
+            <button type="button" class="idb-doc" data-idb-doc="pan" aria-pressed="true"><span
+                class="idb-mark">PAN</span><span class="idb-doc-copy"><b>PAN Card</b><small>1 side · Sirf
+                  front</small></span><span class="idb-radio"></span></button>
+            <button type="button" class="idb-doc" data-idb-doc="both" aria-pressed="false"><span
+                class="idb-mark">ID</span><span class="idb-doc-copy"><b>Aadhaar / Voter ID</b><small>2 sides · Front +
+                  Back</small></span><span class="idb-radio"></span></button>
+            <button type="button" class="idb-doc" data-idb-doc="portrait" aria-pressed="false"><span class="idb-mark"
+                style="width:26px;height:36px;margin:0 6px">DOC</span><span class="idb-doc-copy"><b>Vertical
+                  Document</b><small>1 side · Vertical</small></span><span class="idb-radio"></span></button>
+            <button type="button" class="idb-doc" data-idb-doc="portraitBoth" aria-pressed="false"><span
+                class="idb-mark" style="width:26px;height:36px;margin:0 6px">2</span><span
+                class="idb-doc-copy"><b>Vertical Front + Back</b><small>2 sides · Vertical</small></span><span
+                class="idb-radio"></span></button>
+            <button type="button" class="idb-doc" data-idb-doc="other" aria-pressed="false"><span
+                class="idb-mark">DOC</span><span class="idb-doc-copy"><b>Other Document</b><small>1 side · Custom
+                  document</small></span><span class="idb-radio"></span></button>
           </div>
-
-          <div class="rounded-xl border border-amber-200 bg-amber-50 p-3">
-            <h3 class="text-sm font-bold text-[#211B8F]">
-              Saaf print ke liye
-            </h3>
-            <ul class="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-700">
-              <li>
-                Asli photo use karein. WhatsApp wali photo kam saaf hoti hai.
-              </li>
-              <li>Roshni mein photo lein. Camera ko hilne na dein.</li>
-            </ul>
+        </section>
+        <section class="idb-step" data-idb-step="upload" hidden>
+          <div class="idb-heading">
+            <h3>Document upload karein</h3>
+            <p id="idbUploadSub" class="idb-sub"></p>
           </div>
-        </div>
-      </div>
+          <div class="idb-uploads" id="idbUploads"></div>
+          <p class="idb-sub">PDF, JPG, PNG ya camera photo. Max 30 MB per file.</p>
+        </section>
+        <section class="idb-step" data-idb-step="edit" hidden>
+          <div class="idb-heading">
+            <h3>Photo edit karein</h3>
+            <p class="idb-sub">4 corners ko drag karke card ki edges set karein.</p>
+          </div>
+          <div class="idb-tabs" id="idbTabs" hidden>
+            <button type="button" class="idb-secondary" data-idb-side="front" aria-pressed="true">Front</button>
+            <button type="button" class="idb-secondary" data-idb-side="back" aria-pressed="false">Back</button>
+          </div>
+          <div class="idb-crop-stage" id="idbCropStage"><canvas id="idbCropCanvas"
+              aria-label="Card photo aur adjustable crop corners"></canvas></div>
+          <p id="idbDetect" class="idb-detect" aria-live="polite"></p>
+          <div class="idb-tools">
+            <button type="button" class="idb-secondary" id="idbAutoFit">Auto Fit</button>
+            <button type="button" class="idb-secondary" id="idbRotate">Rotate 90°</button>
+            <button type="button" class="idb-secondary" id="idbReset">Reset</button>
+          </div>
+          <div class="idb-zoom">
+            <button type="button" class="idb-secondary" id="idbShrink" aria-label="Crop chhota karein">−</button>
+            <span>Crop ka size</span>
+            <button type="button" class="idb-secondary" id="idbGrow" aria-label="Crop bada karein">+</button>
+          </div>
+        </section>
+        <section class="idb-step" data-idb-step="preview" hidden>
+          <div class="idb-heading">
+            <h3>A4 print preview</h3>
+            <p class="idb-sub">Check karein ki card sahi set hua hai.</p>
+          </div>
+          <div class="idb-preview-stage" id="idbPreviewStage"><canvas id="idbPreview" width="2480" height="3508"
+              aria-label="Final A4 print sheet"></canvas></div>
+          <div class="idb-meta"><span>Paper: <b>A4</b> · 210 × 297 mm</span><span id="idbPreviewMeta"></span></div>
+        </section>
+      </main>
+      <footer class="idb-footer">
+        <p id="idbMsg" class="idb-message" role="status" aria-live="polite"></p>
+        <button type="button" class="idb-primary" id="idbNext">Upload par jaayein</button>
+      </footer>
     </div>
   </div>
 
@@ -5715,142 +6454,165 @@
   <!-- =========================================================== -->
 
   <!-- Passport Photo Studio -->
-  <div id="q2pPassportModal" class="q2p-passport-overlay" aria-hidden="true">
-    <section class="q2p-passport-panel p-4 sm:p-6">
-      <header class="flex items-start justify-between gap-3 mb-4">
-        <div>
-          <p class="text-[10px] font-black tracking-[.18em] text-[#211B8F]">QUICK2PRINT · PHOTO LAB</p>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900">Passport Photo Studio</h2>
-          <p class="text-xs text-slate-500 mt-1">Create a clean, correctly sized passport photo sheet in a few simple
-            steps.</p>
-        </div>
-        <button type="button" onclick="q2pPassportClose()" class="rounded-xl bg-slate-200 px-3 py-2 font-bold"
-          aria-label="Close">✕</button>
-      </header>
-
-      <div id="q2pPassportAlert" class="hidden mb-3 rounded-xl px-3 py-3 text-sm font-semibold" role="status"
-        aria-live="polite"></div>
-
-      <div class="mb-4 flex items-center gap-2 text-xs font-bold" aria-label="Studio steps">
-        <span class="rounded-full bg-[#EEF2FF] px-3 py-2 text-[#211B8F]">1 Upload</span>
-        <span class="text-slate-400">→</span><span class="rounded-full bg-slate-100 px-3 py-2 text-slate-600">2
-          Edit</span>
-        <span class="text-slate-400">→</span><span class="rounded-full bg-slate-100 px-3 py-2 text-slate-600">3 Preview
-          & price</span>
+  <div id="q2pPassportModal" class="q2p-passport-overlay" role="dialog" aria-modal="true"
+    aria-labelledby="q2pPassportTitle" aria-hidden="true">
+    <section class="q2p-passport-panel">
+      <div class="ps-header">
+        <button type="button" class="ps-icon-btn" id="q2pPassportBack" aria-label="Wapas">‹</button>
+        <h2 id="q2pPassportTitle" tabindex="-1">Passport Photo Studio</h2>
+        <button type="button" class="ps-icon-btn" id="q2pPassportCloseBtn" aria-label="Band karein">×</button>
       </div>
-
-      <div id="q2pPassportStepUpload" class="rounded-2xl bg-white p-5 sm:p-8 text-center shadow-sm">
-        <div class="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-2xl bg-blue-50 text-3xl">📷</div>
-        <h3 class="text-lg font-black text-slate-900">Upload your passport photo</h3>
-        <p class="mx-auto mt-2 max-w-md text-sm text-slate-500">Choose a clear, front-facing photo. You can adjust the
-          crop and background in the next step.</p>
-        <label for="q2pPassportInput"
-          class="mx-auto mt-5 inline-flex cursor-pointer items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-extrabold text-white">Choose
-          photo</label>
-        <input id="q2pPassportInput" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" />
-        <p class="mt-3 text-xs text-slate-400">JPG, PNG or WebP · Use a well-lit photo for best results</p>
-      </div>
-
-      <div id="q2pPassportStepEdit" class="hidden grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
-        <div class="rounded-2xl bg-white p-4 shadow-sm">
-          <div class="mb-3 flex items-center justify-between gap-2">
+      <nav class="ps-progress" aria-label="Studio steps">
+        <span data-ps-progress="upload">1. Upload</span><span data-ps-progress="edit">2. Edit</span><span
+          data-ps-progress="review">3. Preview</span>
+      </nav>
+      <div class="ps-body" id="q2pPassportBody">
+        <section id="q2pPassportStepUpload" class="ps-step">
+          <div class="ps-upload" id="q2pPassportDrop">
+            <span class="ps-upload-mark" aria-hidden="true">↑</span>
             <div>
-              <h3 class="text-base font-black">Edit your photo</h3>
-              <p class="text-xs text-slate-500">Drag to position or pinch to zoom.</p>
-            </div><span class="text-xs font-bold text-blue-700">Step 2 of 3</span>
-          </div>
-          <div class="q2p-passport-stage" id="q2pPassportCropStage"><canvas id="q2pPassportCropCanvas" width="644"
-              height="828"></canvas></div>
-          <div class="mt-3 flex flex-wrap justify-center gap-2">
-            <button class="q2p-passport-btn bg-slate-100" type="button" onclick="q2pPassportZoom(-.1)"
-              aria-label="Zoom out">−</button>
-            <button class="q2p-passport-btn bg-slate-100" type="button" onclick="q2pPassportZoom(.1)"
-              aria-label="Zoom in">+</button>
-            <button class="q2p-passport-btn bg-blue-50 text-blue-700" type="button" onclick="q2pPassportAutoFit()">⤢
-              Auto fit</button>
-            <button class="q2p-passport-btn bg-slate-100" type="button" onclick="q2pPassportResetCrop()">Reset
-              position</button>
-            <button class="q2p-passport-btn bg-blue-700 text-white" type="button"
-              onclick="q2pPassportConfirmCrop()">Confirm crop</button>
-          </div>
-          <div class="mt-4 rounded-xl border border-slate-200 p-3">
-            <h4 class="text-sm font-extrabold">Fine-tune crop edges</h4>
-            <p class="mb-3 text-xs text-slate-500">Trim unwanted areas from each side of the photo.</p>
-            <div class="grid grid-cols-2 gap-3">
-              <label class="text-xs font-semibold">Left edge <input id="q2pTrimLeft" type="range" min="0" max="25"
-                  value="0" class="mt-1 w-full" /></label>
-              <label class="text-xs font-semibold">Right edge <input id="q2pTrimRight" type="range" min="0" max="25"
-                  value="0" class="mt-1 w-full" /></label>
-              <label class="text-xs font-semibold">Top edge <input id="q2pTrimTop" type="range" min="0" max="25"
-                  value="0" class="mt-1 w-full" /></label>
-              <label class="text-xs font-semibold">Bottom edge <input id="q2pTrimBottom" type="range" min="0" max="25"
-                  value="0" class="mt-1 w-full" /></label>
+              <h3>Apni photo upload karein</h3>
+              <p class="ps-sub">Clear, front-facing photo chunein. Agle step mein edit kar sakte hain.</p>
             </div>
-            <button type="button" class="mt-2 text-xs font-bold text-blue-700" onclick="q2pPassportResetEdges()">Reset
-              all crop edges</button>
-          </div>
-        </div>
-        <aside class="space-y-3">
-          <div class="rounded-2xl bg-white p-4 shadow-sm">
-            <h3 class="text-sm font-extrabold">Background colour</h3>
-            <p class="mt-1 text-xs text-slate-500">Choose the background for your printed photos.</p>
-            <div class="mt-3 flex flex-wrap gap-3" id="q2pPassportSwatches">
-              <button class="q2p-passport-swatch" style="background:#ffffff" data-bg="#ffffff"
-                aria-label="White background" aria-pressed="true"></button>
-              <button class="q2p-passport-swatch" style="background:#dbeafe" data-bg="#dbeafe"
-                aria-label="Light blue background" aria-pressed="false"></button>
-              <button class="q2p-passport-swatch" style="background:#e5e7eb" data-bg="#e5e7eb"
-                aria-label="Light grey background" aria-pressed="false"></button>
-              <button class="q2p-passport-swatch" style="background:#fce7f3" data-bg="#fce7f3"
-                aria-label="Light pink background" aria-pressed="false"></button>
+            <div class="ps-upload-actions">
+              <label class="ps-file-btn primary">Gallery / File<input id="q2pPassportInput" class="ps-file" type="file"
+                  accept="image/jpeg,image/png,image/webp" /></label>
+              <label class="ps-file-btn">Camera<input id="q2pPassportCamera" class="ps-file" type="file"
+                  accept="image/*" capture="environment" /></label>
             </div>
-            <button id="q2pPassportEnhance" type="button" onclick="q2pPassportEnhancePhoto()"
-              class="q2p-passport-btn mt-4 w-full bg-blue-50 text-blue-800">✨ Enhance photo</button>
-            <p class="mt-1 text-[10px] leading-4 text-slate-500">Improve brightness, contrast and colour for a clearer
-              print. Tap again to turn enhancement off.</p>
-            <button id="q2pPassportRemoveBg" type="button" onclick="q2pPassportRemoveBackground()"
-              class="q2p-passport-btn mt-3 w-full bg-slate-900 text-white" disabled>✂ Remove background (Free)</button>
-            <p class="mt-2 text-[10px] leading-4 text-slate-500">The first use downloads the small AI model (about 40
-              MB). It is then reused by your browser when available.</p>
+            <p class="ps-sub">JPG, PNG, WebP · Max 30 MB</p>
           </div>
-          <button type="button" onclick="q2pPassportShowStep('upload')"
-            class="q2p-passport-btn w-full bg-slate-100 text-slate-700">← Change photo</button>
-          <button type="button" onclick="q2pPassportShowStep('review')"
-            class="q2p-passport-btn w-full bg-blue-700 text-white">Next: preview & price →</button>
-        </aside>
+        </section>
+        <section id="q2pPassportStepEdit" class="ps-step ps-edit-grid" hidden>
+          <div class="ps-photo-area">
+            <div class="ps-photo-head">
+              <div>
+                <h3>Photo preview</h3>
+                <p class="ps-sub">Drag ya pinch karke position set karein.</p>
+              </div><small>3.22 × 4.14 cm</small>
+            </div>
+            <div class="ps-preview-well" id="q2pPassportCropWell">
+              <div class="q2p-passport-stage" id="q2pPassportCropStage"><canvas id="q2pPassportCropCanvas" width="644"
+                  height="828" aria-label="Editable passport photo preview"></canvas></div>
+            </div>
+            <div class="ps-zoom">
+              <button type="button" class="ps-control" onclick="q2pPassportZoom(-.1)" aria-label="Zoom out">−</button>
+              <span id="q2pPassportZoomValue">100%</span>
+              <button type="button" class="ps-control" onclick="q2pPassportZoom(.1)" aria-label="Zoom in">+</button>
+              <button type="button" class="ps-control accent" onclick="q2pPassportAutoFit()">Auto Fit</button>
+            </div>
+          </div>
+          <div class="ps-options">
+            <div class="ps-tabbar" role="group" aria-label="Edit tools">
+              <button type="button" class="ps-control" data-ps-tab="crop" aria-pressed="true">Crop</button>
+              <button type="button" class="ps-control" data-ps-tab="background" aria-pressed="false">Background</button>
+              <button type="button" class="ps-control" data-ps-tab="enhance" aria-pressed="false">Enhance</button>
+            </div>
+            <div class="ps-tab-panel" data-ps-panel="crop">
+              <div>
+                <h4>Crop aur position</h4>
+                <p class="ps-sub">Face guide ke andar rakhein, edges zarurat ke hisaab se adjust karein.</p>
+              </div>
+              <div class="ps-edges">
+                <label class="ps-range-row">Left <output id="q2pTrimLeftValue">0%</output><input id="q2pTrimLeft"
+                    type="range" min="0" max="25" value="0" /></label>
+                <label class="ps-range-row">Right <output id="q2pTrimRightValue">0%</output><input id="q2pTrimRight"
+                    type="range" min="0" max="25" value="0" /></label>
+                <label class="ps-range-row">Top <output id="q2pTrimTopValue">0%</output><input id="q2pTrimTop"
+                    type="range" min="0" max="25" value="0" /></label>
+                <label class="ps-range-row">Bottom <output id="q2pTrimBottomValue">0%</output><input id="q2pTrimBottom"
+                    type="range" min="0" max="25" value="0" /></label>
+              </div>
+              <div class="ps-actions"><button type="button" class="ps-control" onclick="q2pPassportResetEdges()">Reset
+                  edges</button><button type="button" class="ps-control" onclick="q2pPassportResetCrop()">Reset
+                  position</button></div>
+            </div>
+            <div class="ps-tab-panel" data-ps-panel="background" hidden>
+              <div class="ps-actions">
+                <button type="button" class="ps-control accent" id="q2pPassportRemoveBg">Remove BG</button>
+                <button type="button" class="ps-control" id="q2pPassportRefineBg">AI Refine</button>
+              </div>
+              <p class="ps-bg-status" id="q2pPassportBgStatus" role="status" aria-live="polite">Plain background jaldi
+                remove hoga; complex photo ke liye AI use karein.</p>
+              <div id="q2pPassportSwatches" class="ps-swatches">
+                <button type="button" class="q2p-passport-swatch" data-bg="#ffffff" aria-label="White background"
+                  aria-pressed="true" style="--swatch:#ffffff"><i></i><span>White</span></button>
+                <button type="button" class="q2p-passport-swatch" data-bg="#dbeafe" aria-label="Sky background"
+                  aria-pressed="false" style="--swatch:#dbeafe"><i></i><span>Sky</span></button>
+                <button type="button" class="q2p-passport-swatch" data-bg="#9cc9ee" aria-label="Blue background"
+                  aria-pressed="false" style="--swatch:#9cc9ee"><i></i><span>Blue</span></button>
+                <button type="button" class="q2p-passport-swatch" data-bg="#2264bb" aria-label="Royal background"
+                  aria-pressed="false" style="--swatch:#2264bb"><i></i><span>Royal</span></button>
+                <button type="button" class="q2p-passport-swatch" data-bg="#e5e7eb" aria-label="Grey background"
+                  aria-pressed="false" style="--swatch:#e5e7eb"><i></i><span>Grey</span></button>
+                <button type="button" class="q2p-passport-swatch" data-bg="#fff5dc" aria-label="Cream background"
+                  aria-pressed="false" style="--swatch:#fff5dc"><i></i><span>Cream</span></button>
+                <button type="button" class="q2p-passport-swatch" data-bg="#fce7f3" aria-label="Pink background"
+                  aria-pressed="false" style="--swatch:#fce7f3"><i></i><span>Pink</span></button>
+                <button type="button" class="q2p-passport-swatch" data-bg="#e53b46" aria-label="Red background"
+                  aria-pressed="false" style="--swatch:#e53b46"><i></i><span>Red</span></button>
+                <button type="button" class="q2p-passport-swatch" data-bg="#d1fae5" aria-label="Mint background"
+                  aria-pressed="false" style="--swatch:#d1fae5"><i></i><span>Mint</span></button>
+                <button type="button" class="q2p-passport-swatch" data-bg="#80d3dc" aria-label="Teal background"
+                  aria-pressed="false" style="--swatch:#80d3dc"><i></i><span>Teal</span></button>
+                <button type="button" class="q2p-passport-swatch" data-bg="#e9ddfb" aria-label="Lilac background"
+                  aria-pressed="false" style="--swatch:#e9ddfb"><i></i><span>Lilac</span></button>
+                <button type="button" class="q2p-passport-swatch" data-bg="#e5d5c0" aria-label="Beige background"
+                  aria-pressed="false" style="--swatch:#e5d5c0"><i></i><span>Beige</span></button>
+              </div>
+              <div class="ps-color-custom"><label>Custom color <input id="q2pPassportCustomColor" type="color"
+                    value="#ffffff" aria-label="Custom background color" /></label><button type="button"
+                  class="ps-control" id="q2pPassportRestoreBg" disabled>Original BG</button></div>
+            </div>
+            <div class="ps-tab-panel" data-ps-panel="enhance" hidden>
+              <div>
+                <h4>Natural photo enhancement</h4>
+                <p class="ps-sub">Brightness, contrast, color aur sharpness improve karein. Face features change nahi
+                  honge.</p>
+              </div>
+              <button type="button" class="ps-control accent" id="q2pPassportEnhance" aria-pressed="false">Auto
+                Enhance</button>
+              <label class="ps-range-row">Enhance strength <output id="q2pPassportStrengthValue">60%</output><input
+                  id="q2pPassportStrength" type="range" min="0" max="100" step="5" value="60" disabled /></label>
+              <button type="button" class="ps-control" id="q2pPassportCompare" aria-pressed="false" disabled>Before /
+                After</button>
+            </div>
+          </div>
+        </section>
+        <section id="q2pPassportStepReview" class="ps-step ps-review-grid" hidden>
+          <div class="ps-photo-area">
+            <div class="ps-photo-head">
+              <div>
+                <h3>Print sheet preview</h3>
+                <p class="ps-sub" id="q2pPassportPreviewNote"></p>
+              </div>
+            </div>
+            <div class="ps-sheet-well" id="q2pPassportSheetWell"><canvas id="q2pPassportSheetCanvas" width="600"
+                height="900" aria-label="Print-ready photo sheet"></canvas></div>
+          </div>
+          <div class="ps-options">
+            <h3>Sheet size aur price</h3>
+            <div id="q2pPassportSheetChoices" class="ps-choices"></div>
+            <label class="ps-qty">Photo quantity <select id="q2pPassportQuantity"></select></label>
+            <div class="ps-price">
+              <div><b>Total price</b>
+                <p class="ps-sub" id="q2pPassportPriceMeta"></p>
+              </div><strong id="q2pPassportPrice">₹—</strong>
+            </div>
+          </div>
+        </section>
       </div>
-
-      <div id="q2pPassportStepReview" class="hidden grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div class="rounded-2xl bg-white p-4 shadow-sm">
-          <div class="mb-2 flex items-center justify-between">
-            <h3 class="text-base font-black">Your print sheet preview</h3><span
-              class="text-xs font-bold text-[#211B8F]">Step 3 of 3</span>
-          </div>
-          <canvas id="q2pPassportSheetCanvas" class="w-full rounded-lg border border-slate-200 bg-white" width="600"
-            height="900"></canvas>
-          <p id="q2pPassportPreviewNote" class="mt-2 text-xs text-slate-500">Your finished print sheet will appear here.
-          </p>
+      <div class="ps-footer">
+        <p id="q2pPassportAlert" class="ps-alert" role="status" aria-live="polite" hidden></p>
+        <div class="ps-footer-actions" id="q2pPassportEditActions" hidden>
+          <button type="button" class="ps-control" onclick="q2pPassportShowStep('upload')">Change photo</button>
+          <button type="button" class="ps-primary" id="q2pPassportNext">Preview dekhein →</button>
         </div>
-        <aside class="space-y-3">
-          <div class="rounded-2xl bg-white p-4 shadow-sm">
-            <h3 class="text-sm font-extrabold">Sheet size & price</h3>
-            <p class="mt-1 text-xs text-slate-500">Choose one sheet size. Prices are set by this print shop.</p>
-            <div id="q2pPassportSheetChoices" class="mt-3 space-y-2"></div>
-            <label class="mt-4 mb-2 block text-sm font-extrabold" for="q2pPassportQuantity">Choose photo
-              quantity</label>
-            <select id="q2pPassportQuantity"
-              class="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm font-bold"></select>
-            <div class="mt-3 rounded-xl bg-[#EEF2FF] p-3">
-              <div class="text-[10px] font-bold uppercase tracking-wide text-[#211B8F]">Total sheet price</div>
-              <div id="q2pPassportPrice" class="text-2xl font-black text-[#211B8F]">₹—</div>
-              <div id="q2pPassportPriceMeta" class="text-[10px] text-[#211B8F]">Quantity-based price</div>
-            </div>
-          </div>
-          <button id="q2pPassportContinue" type="button" onclick="q2pPassportUseSheet()" disabled
-            class="q2p-passport-btn w-full bg-[#211B8F] text-white">Use this sheet & continue →</button>
-          <button type="button" onclick="q2pPassportShowStep('edit')"
-            class="q2p-passport-btn w-full bg-slate-100 text-slate-700">← Back to edit</button>
-        </aside>
+        <div class="ps-footer-actions" id="q2pPassportReviewActions" hidden>
+          <button type="button" class="ps-control" onclick="q2pPassportShowStep('edit')">Edit</button>
+          <button type="button" class="ps-primary" id="q2pPassportContinue" disabled>Print ke liye aage badhein
+            →</button>
+        </div>
       </div>
     </section>
   </div>
@@ -5858,538 +6620,398 @@
   <script>
     (function () {
       "use strict";
-
-      const $ = (id) => document.getElementById(id);
-      const SIDES = {
-        front: "Aage ki photo (Front)",
-        back: "Piche ki photo (Back)",
+      const $ = id => document.getElementById(id);
+      const root = $("idBuilder");
+      const docs = {
+        pan: { title: "PAN Card", file: "PAN_Card_A4", two: false, vertical: false },
+        both: { title: "Aadhaar / Voter ID", file: "ID_Card_Front_Back_A4", two: true, vertical: false },
+        portrait: { title: "Vertical Document", file: "Vertical_Document_A4", two: false, vertical: true },
+        portraitBoth: { title: "Vertical Front + Back", file: "Vertical_Front_Back_A4", two: true, vertical: true },
+        other: { title: "Other Document", file: "Other_Document_A4", two: false, vertical: false }
       };
-      const TIPS = {
-        pan: "PAN Card ke liye sirf front photo add karein.",
-        both: "Aadhaar/Voter ID ke liye front aur back dono photo add karein.",
-        portrait:
-          "Vertical document ke liye sirf ek photo add karein. Preview mein photo seedhi khadi dikhegi.",
-        portraitBoth:
-          "Vertical document ke front aur back dono photo add karein.",
-        other:
-          "Other document ke liye front photo add karein. Photo ko preview mein set kar sakte hain.",
-      };
-      const FILE_NAMES = {
-        pan: "PAN_Card_A4",
-        both: "ID_Card_Front_Back_A4",
-        portrait: "Vertical_Document_A4",
-        portraitBoth: "Vertical_Front_Back_A4",
-        other: "Other_Document_A4",
-      };
-
-      let mode = "pan";
-      let CARD = 85.6 / 54; // slot width / height
-      const fresh = () => ({
-        x: 0,
-        y: 0,
-        scale: 1,
-        rotate: 0,
-        ratio: 1,
-        loaded: false,
-        url: null,
-      });
-      const st = { front: fresh(), back: fresh() };
-
-      const isTwoSided = () => mode === "both" || mode === "portraitBoth";
-      const activeSides = () =>
-        isTwoSided() ? ["front", "back"] : ["front"];
-
-      /* ---------- Controls ---------- */
-      function controlsHTML(side) {
-        const btn =
-          "rounded-lg border border-slate-300 hover:bg-slate-50 text-[11px] font-bold px-1 py-2 min-h-[44px] leading-tight";
-        return `
-          <div class="rounded-xl bg-white border border-slate-200 p-3">
-            <div class="flex items-center justify-between gap-1">
-              <h3 class="text-sm font-bold text-[#211B8F] leading-tight">${SIDES[side]}</h3>
-              <span id="idb-status-${side}" class="text-[10px] font-bold rounded-full bg-slate-100 text-slate-600 px-2 py-0.5">Photo abhi nahi hai</span>
-            </div>
-
-            <div class="mt-2 grid grid-cols-2 gap-2">
-              <label class="cursor-pointer min-h-[48px] rounded-lg bg-[#211B8F] hover:opacity-95 text-white text-xs font-bold px-2 py-2 leading-tight text-center flex items-center justify-center">
-                Gallery
-                <input type="file" accept="image/*" class="sr-only" id="idb-file-${side}" />
-              </label>
-              <label class="cursor-pointer min-h-[48px] rounded-lg bg-[#FFB800] hover:brightness-95 text-[#211B8F] text-xs font-bold px-2 py-2 leading-tight text-center flex items-center justify-center">
-                Camera
-                <input type="file" accept="image/*" capture="environment" class="sr-only" id="idb-cam-${side}" />
-              </label>
-            </div>
-
-            <div class="mt-3">
-              <label for="idb-zoom-${side}" class="flex justify-between text-xs font-bold">
-                <span>Photo ka size</span><span id="idb-zoomVal-${side}">100%</span>
-              </label>
-              <input id="idb-zoom-${side}" type="range" min="50" max="300" value="100" class="w-full mt-1" />
-            </div>
-
-            <div class="mt-2 grid grid-cols-2 gap-1.5">
-              <button type="button" class="${btn}" data-move="${side}" data-dx="-2" data-dy="0">Baayein karein</button>
-              <button type="button" class="${btn}" data-move="${side}" data-dx="2" data-dy="0">Daayein karein</button>
-              <button type="button" class="${btn}" data-move="${side}" data-dx="0" data-dy="-2">Upar karein</button>
-              <button type="button" class="${btn}" data-move="${side}" data-dx="0" data-dy="2">Neeche karein</button>
-              <button type="button" class="${btn}" data-rot="${side}" data-deg="-90">Baayein ghumayein</button>
-              <button type="button" class="${btn}" data-rot="${side}" data-deg="90">Daayein ghumayein</button>
-            </div>
-
-            <div class="mt-1.5 grid grid-cols-2 gap-1.5">
-              <button type="button" class="rounded-lg bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold px-1 py-2 min-h-[44px] leading-tight" data-fit="${side}">Photo fit karein</button>
-              <button type="button" class="rounded-lg border border-red-300 text-red-700 hover:bg-red-50 text-[11px] font-bold px-1 py-2 min-h-[44px] leading-tight" data-remove="${side}">Photo hataayein</button>
-            </div>
-          </div>`;
+      const fresh = () => ({ original: null, source: null, points: null, detected: false, name: "", pdf: null, page: 1 });
+      let mode = "pan", step = "type", side = "front", busy = false, session = 0, oldOverflow = "", drag = null;
+      let st = { front: fresh(), back: fresh() };
+      let pdfDocs = new Set();
+      const activeSides = () => docs[mode].two ? ["front", "back"] : ["front"];
+      const label = s => s === "front" ? "Front" : "Back";
+      const full = () => [[0, 0], [1, 0], [1, 1], [0, 1]];
+      const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+      const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      const area = p => Math.abs(p.reduce((s, a, i) => s + a[0] * p[(i + 1) % p.length][1] - a[1] * p[(i + 1) % p.length][0], 0)) / 2;
+      const valid = p => area(p) > .003 && p.every((a, i) => cross(a, p[(i + 1) % 4], p[(i + 2) % 4]) > 0.00015);
+      function canvas(w, h) { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+      function say(msg = "", error = false) { $("idbMsg").textContent = msg; $("idbMsg").classList.toggle("error", error); }
+      function ready() { return activeSides().every(s => !!st[s].source); }
+      function syncNext() {
+        $("idbNext").disabled = busy || (step === "upload" || step === "edit" || step === "preview") && !ready();
+        $("idbBack").disabled = busy;
+        $("idbClose").disabled = busy && step === "preview";
+        $("idbNext").textContent = step === "type" ? "Upload par jaayein →" : step === "upload" ? "Edit karein →" : step === "edit" ? (docs[mode].two && side === "front" ? "Back side edit karein →" : "Preview dekhein →") : "Print ke liye aage badhein →";
+        root.querySelectorAll("#idbUploads input,#idbUploads select").forEach(el => el.disabled = busy);
       }
-      for (const side of Object.keys(SIDES))
-        $("idb-ctrl-" + side).innerHTML = controlsHTML(side);
-
-      /* ---------- Messages / status ---------- */
-      function say(text, ok = true) {
-        const el = $("idbMsg");
-        el.textContent = text;
-        el.className =
-          "mt-2 min-h-[24px] text-xs font-bold " +
-          (ok ? "text-[#211B8F]" : "text-red-700");
-      }
-
-      function updateStatus() {
-        const two = isTwoSided();
-        const n = two
-          ? Object.values(st).filter((s) => s.loaded).length
-          : st.front.loaded
-            ? 1
-            : 0;
-        $("idbPageStatus").textContent =
-          n + (two ? " / 2 photo" : " / 1 photo");
-        for (const side of Object.keys(SIDES)) {
-          const el = $("idb-status-" + side);
-          const on = st[side].loaded;
-          el.textContent = on ? "Photo lag gayi" : "No Photo";
-          el.className =
-            "text-[10px] font-bold rounded-full px-2 py-0.5 " +
-            (on
-              ? "bg-[#EEF2FF] text-[#211B8F]"
-              : "bg-slate-100 text-slate-600");
-        }
-      }
-
-      /* ---------- Layout (percent based) ---------- */
-      // Returns the geometry of the image relative to its slot:
-      // width/height as fractions of the slot's width/height.
-      function geometry(s) {
-        const quarter = Math.abs(s.rotate / 90) % 2 === 1;
-        const r = quarter ? 1 / s.ratio : s.ratio;
-        let we, he;
-        if (r >= CARD) {
-          he = 1;
-          we = r;
-        } else {
-          we = CARD;
-          he = CARD / r;
-        }
-        const ew = quarter ? he : we;
-        const eh = quarter ? we : he;
-        return { wFrac: ew / CARD, hFrac: eh };
-      }
-
-      function layout(side) {
-        const s = st[side];
-        const img = $("idb-img-" + side);
-        if (!s.loaded) return;
-        const g = geometry(s);
-        img.style.width = g.wFrac * 100 + "%";
-        img.style.height = g.hFrac * 100 + "%";
-        img.style.left = 50 + s.x + "%";
-        img.style.top = 50 + s.y + "%";
-        img.style.transform = `translate(-50%, -50%) rotate(${s.rotate}deg) scale(${s.scale})`;
-      }
-
-      function fit(side, quiet) {
-        Object.assign(st[side], { x: 0, y: 0, scale: 1, rotate: 0 });
-        $("idb-zoom-" + side).value = 100;
-        $("idb-zoomVal-" + side).textContent = "100%";
-        layout(side);
-        if (!quiet)
-          say(
-            (side === "front" ? "Aage" : "Piche") + " ki photo set ho gayi.",
-          );
-      }
-
-      /* ---------- Load / remove ---------- */
-      function loadFile(side, file) {
-        if (!file) return;
-        if (!file.type.startsWith("image/")) {
-          say("Kripya photo (JPG ya PNG) chunein.", false);
-          return;
-        }
-        if (file.size > 30 * 1024 * 1024) {
-          say("Photo bahut badi hai. 30 MB se chhoti photo chunein.", false);
-          return;
-        }
-        const s = st[side];
-        if (s.url) URL.revokeObjectURL(s.url);
-        s.url = URL.createObjectURL(file);
-
-        const img = $("idb-img-" + side);
-        img.onload = () => {
-          s.ratio = img.naturalWidth / img.naturalHeight;
-          s.loaded = true;
-          img.style.display = "block";
-          $("idb-prompt-" + side).style.display = "none";
-          fit(side, true);
-          updateStatus();
-          say(
-            (side === "front" ? "Aage" : "Piche") +
-            " ki photo lag gayi. Ab size theek karein.",
-          );
-        };
-        img.onerror = () =>
-          say("Yeh photo khul nahi paayi. Dusri photo chunein.", false);
-        img.src = s.url;
-      }
-
-      function removePhoto(side, quiet) {
-        const s = st[side];
-        const img = $("idb-img-" + side);
-        if (s.url) URL.revokeObjectURL(s.url);
-        s.url = null;
-        s.loaded = false;
-        img.removeAttribute("src");
-        img.style.display = "none";
-        $("idb-prompt-" + side).style.display = "flex";
-        $("idb-file-" + side).value = "";
-        $("idb-cam-" + side).value = "";
-        fit(side, true);
-        updateStatus();
-        if (!quiet)
-          say(
-            (side === "front" ? "Aage" : "Piche") + " ki photo hata di gayi.",
-          );
-      }
-
-      /* ---------- Per-side events ---------- */
-      for (const side of Object.keys(SIDES)) {
-        $("idb-file-" + side).addEventListener("change", (e) =>
-          loadFile(side, e.target.files[0]),
-        );
-        $("idb-cam-" + side).addEventListener("change", (e) =>
-          loadFile(side, e.target.files[0]),
-        );
-        $("idb-zoom-" + side).addEventListener("input", (e) => {
-          st[side].scale = Number(e.target.value) / 100;
-          $("idb-zoomVal-" + side).textContent = e.target.value + "%";
-          layout(side);
+      function setBusy(value) { busy = value; syncNext(); }
+      function showStep(next) {
+        step = next; drag = null;
+        root.querySelectorAll("[data-idb-step]").forEach(el => el.hidden = el.dataset.idbStep !== next);
+        $("idbProgress").hidden = next === "type";
+        const order = ["upload", "edit", "preview"];
+        root.querySelectorAll("[data-idb-progress]").forEach(el => {
+          const i = order.indexOf(el.dataset.idbProgress), idx = order.indexOf(next);
+          el.classList.toggle("active", i === idx); el.classList.toggle("done", i < idx);
+          if (i === idx) el.setAttribute("aria-current", "step"); else el.removeAttribute("aria-current");
         });
-        $("idb-prompt-" + side).addEventListener("click", () =>
-          $("idb-file-" + side).click(),
-        );
-
-        // Drag to move
-        const img = $("idb-img-" + side);
-        const slot = $("idb-slot-" + side);
-        let drag = null;
-        img.addEventListener("pointerdown", (e) => {
-          if (!st[side].loaded) return;
-          img.setPointerCapture(e.pointerId);
-          drag = { x: e.clientX, y: e.clientY };
-        });
-        img.addEventListener("pointermove", (e) => {
-          if (!drag) return;
-          const r = slot.getBoundingClientRect();
-          st[side].x += ((e.clientX - drag.x) / r.width) * 100;
-          st[side].y += ((e.clientY - drag.y) / r.height) * 100;
-          drag = { x: e.clientX, y: e.clientY };
-          layout(side);
-        });
-        const stop = () => {
-          drag = null;
-        };
-        img.addEventListener("pointerup", stop);
-        img.addEventListener("pointercancel", stop);
-
-        // Drag-and-drop a file onto the slot
-        slot.addEventListener("dragenter", (e) => {
-          e.preventDefault();
-          if (!isTwoSided() && side === "back") return;
-          slot.classList.add("drag-over");
-        });
-        slot.addEventListener("dragover", (e) => {
-          e.preventDefault();
-          if (!isTwoSided() && side === "back") return;
-          if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
-          slot.classList.add("drag-over");
-        });
-        slot.addEventListener("dragleave", (e) => {
-          if (!slot.contains(e.relatedTarget))
-            slot.classList.remove("drag-over");
-        });
-        slot.addEventListener("drop", (e) => {
-          e.preventDefault();
-          slot.classList.remove("drag-over");
-          if (!isTwoSided() && side === "back") {
-            say("Is document ke liye sirf front photo use karein.", false);
-            return;
+        say(); root.querySelector(".idb-body").scrollTop = 0;
+        if (next === "upload") renderUploads();
+        if (next === "edit") { syncEdit(); requestAnimationFrame(drawEditor); }
+        if (next === "preview") resizePreview();
+        syncNext();
+      }
+      function selectMode(key) {
+        if (!docs[key] || busy) return;
+        mode = key;
+        if (!docs[key].two) { st.back = fresh(); side = "front"; }
+        root.querySelectorAll("[data-idb-doc]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.idbDoc === key)));
+      }
+      function renderUploads() {
+        $("idbUploadSub").textContent = docs[mode].title + (docs[mode].two ? " • Front aur back dono upload karein." : " • Front side upload karein.");
+        $("idbUploads").replaceChildren();
+        for (const name of activeSides()) {
+          const data = st[name], card = document.createElement("div"); card.className = "idb-upload-card" + (data.source ? " ready" : "");
+          card.innerHTML = '<div class="idb-upload-head"><img class="idb-thumb" alt="" hidden><div class="idb-upload-copy"><b></b><small></small></div></div><div class="idb-upload-actions"><label class="idb-file-btn">PDF / Photo<input class="idb-file-input" type="file" accept="application/pdf,.pdf,image/*"></label><label class="idb-file-btn">Camera<input class="idb-file-input" type="file" accept="image/*" capture="environment"></label></div>';
+          card.querySelector("b").textContent = label(name) + " side";
+          card.querySelector("small").textContent = data.source ? data.name : "Abhi file upload nahi hui";
+          if (data.source) {
+            const thumb = canvas(102, 76), ctx = thumb.getContext("2d"), scale = Math.min(102 / data.source.width, 76 / data.source.height);
+            ctx.fillStyle = "#e9eaf7"; ctx.fillRect(0, 0, 102, 76);
+            ctx.drawImage(data.source, (102 - data.source.width * scale) / 2, (76 - data.source.height * scale) / 2, data.source.width * scale, data.source.height * scale);
+            const img = card.querySelector("img"); img.src = thumb.toDataURL("image/jpeg", .7); img.hidden = false;
           }
-          const f = Array.from(e.dataTransfer?.files || []).find((x) =>
-            x.type.startsWith("image/"),
-          );
-          if (!f) {
-            say("Kripya JPG, PNG ya image file drop karein.", false);
-            return;
+          card.querySelectorAll("input").forEach(input => input.addEventListener("change", () => {
+            const f = input.files && input.files[0]; if (f) loadFile(name, f); input.value = "";
+          }));
+          if (data.pdf && data.pdf.numPages > 1) {
+            const pageLabel = document.createElement("label"); pageLabel.className = "idb-pdf-page"; pageLabel.textContent = "PDF page chunein";
+            const sel = document.createElement("select"); sel.setAttribute("aria-label", label(name) + " PDF page");
+            for (let i = 1; i <= data.pdf.numPages; i++) { const opt = document.createElement("option"); opt.value = i; opt.textContent = "Page " + i; sel.append(opt); }
+            sel.value = data.page; sel.addEventListener("change", () => changePage(name, Number(sel.value)));
+            pageLabel.append(sel); card.append(pageLabel);
           }
-          loadFile(side, f);
+          card.addEventListener("dragover", e => e.preventDefault());
+          card.addEventListener("drop", e => { e.preventDefault(); if (!busy && e.dataTransfer.files[0]) loadFile(name, e.dataTransfer.files[0]); });
+          $("idbUploads").append(card);
+        }
+      }
+      async function imageSource(file) {
+        const url = URL.createObjectURL(file);
+        try {
+          const img = new Image(); img.src = url; await img.decode();
+          const scale = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
+          const c = canvas(img.naturalWidth * scale, img.naturalHeight * scale);
+          const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height); return c;
+        } finally { URL.revokeObjectURL(url); }
+      }
+      async function pdfSource(pdf, num) {
+        const pg = await pdf.getPage(num);
+        const v = pg.getViewport({ scale: 1 });
+        const view = pg.getViewport({ scale: Math.min(4, 2400 / Math.max(v.width, v.height)) });
+        const c = canvas(view.width, view.height);
+        await pg.render({ canvasContext: c.getContext("2d"), viewport: view, background: "#fff" }).promise;
+        return c;
+      }
+      function install(name, c, fileName, pdf = null, page = 1) {
+        const found = detectEdges(c);
+        st[name] = { original: c, source: c, points: found || full(), detected: !!found, name: fileName, pdf, page };
+        if (found) {
+          // Compare pixel lengths, not normalized lengths, to align a sideways card.
+          const pixel = found.map(p => [p[0] * c.width, p[1] * c.height]);
+          const ratio = (dist(pixel[0], pixel[1]) + dist(pixel[2], pixel[3])) / (dist(pixel[0], pixel[3]) + dist(pixel[1], pixel[2]));
+          if ((docs[mode].vertical && ratio > 1.25) || (!docs[mode].vertical && ratio < .8)) rotateData(st[name]);
+        }
+      }
+      async function loadFile(name, file) {
+        if (busy || !activeSides().includes(name)) return;
+        if (file.size > 30 * 1024 * 1024) { say("File badi hai. 30 MB se chhoti file chunein.", true); return; }
+        const pdfType = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+        if (!pdfType && !file.type.startsWith("image/") && !/\.(jpe?g|png|webp|bmp|heic|heif)$/i.test(file.name)) { say("PDF ya image file chunein.", true); return; }
+        const token = session; setBusy(true); say("File ready ho rahi hai...");
+        let opened = null;
+        try {
+          if (pdfType) {
+            if (!window.pdfjsLib) throw new Error("PDF tool load nahi hua. Page refresh karein.");
+            const task = window.pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+            opened = await task.promise;
+            if (token !== session) { await opened.destroy(); return; }
+            pdfDocs.add(opened);
+            const p = name === "back" && opened.numPages > 1 ? 2 : 1;
+            const src = await pdfSource(opened, p);
+            if (token !== session) return;
+            install(name, src, file.name, opened, p);
+            if (name === "front" && docs[mode].two && !st.back.source && opened.numPages > 1) {
+              const back = await pdfSource(opened, 2);
+              if (token !== session) return;
+              install("back", back, file.name, opened, 2);
+            }
+          } else {
+            const src = await imageSource(file);
+            if (token !== session) return;
+            install(name, src, file.name);
+          }
+          renderUploads(); say("Upload ho gaya. Ab Edit mein corners check karein.");
+        } catch (err) { if (token === session) { console.warn("ID upload:", err); renderUploads(); say("File open nahi hui. Dusri photo ya unlocked PDF try karein.", true); } }
+        finally { if (token === session) setBusy(false); }
+      }
+      async function changePage(name, num) {
+        if (busy) return;
+        const data = st[name], token = session;
+        setBusy(true); say("Page load ho raha hai...");
+        try { const c = await pdfSource(data.pdf, num); if (token !== session) return; install(name, c, data.name, data.pdf, num); renderUploads(); say("PDF page ready hai."); }
+        catch (e) { if (token === session) { renderUploads(); say("Page load nahi hua. Dusra page chunein.", true); } }
+        finally { if (token === session) setBusy(false); }
+      }
+      // Find a plausible four-sided card from downsampled Sobel contours.
+      // This works locally, without transmitting the customer's ID to any service.
+      function hull(points) {
+        const p = points.sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (p.length < 4) return p;
+        const lo = [], hi = [];
+        for (const a of p) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], a) <= 0) lo.pop(); lo.push(a); }
+        for (let i = p.length - 1; i >= 0; i--) { const a = p[i]; while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], a) <= 0) hi.pop(); hi.push(a); }
+        return lo.slice(0, -1).concat(hi.slice(0, -1));
+      }
+      function quad(poly) {
+        const q = poly.slice(); while (q.length > 4) { let best = Infinity, idx = 0; for (let i = 0; i < q.length; i++) { const a = q[(i + q.length - 1) % q.length], b = q[i], c = q[(i + 1) % q.length]; const score = Math.abs(cross(a, b, c)); if (score < best) { best = score; idx = i; } } q.splice(idx, 1); }
+        if (q.length !== 4) return null;
+        // Keep the polygon clockwise with the first point closest to top-left.
+        if (cross(q[0], q[1], q[2]) < 0) q.reverse();
+        const idx = q.reduce((m, p, i) => p[0] + p[1] < q[m][0] + q[m][1] ? i : m, 0);
+        return q.slice(idx).concat(q.slice(0, idx));
+      }
+      function detectEdges(src) {
+        const d = Math.min(1, 360 / Math.max(src.width, src.height)), c = canvas(src.width * d, src.height * d), w = c.width, h = c.height;
+        if (w < 20 || h < 20) return null;
+        const ctx = c.getContext("2d", { willReadFrequently: true }); ctx.drawImage(src, 0, 0, w, h);
+        const rgba = ctx.getImageData(0, 0, w, h).data, n = w * h, gray = new Float32Array(n), grad = new Float32Array(n), hist = new Uint32Array(256);
+        for (let i = 0; i < n; i++)gray[i] = .299 * rgba[i * 4] + .587 * rgba[i * 4 + 1] + .114 * rgba[i * 4 + 2];
+        for (let y = 1; y < h - 1; y++)for (let x = 1; x < w - 1; x++) {
+          const i = y * w + x, a = gray[i - w - 1], b = gray[i - w], c = gray[i - w + 1], d = gray[i - 1], e = gray[i + 1], f = gray[i + w - 1], g = gray[i + w], k = gray[i + w + 1];
+          const v = Math.min(255, Math.hypot(c + 2 * e + k - a - 2 * d - f, f + 2 * g + k - a - 2 * b - c) / 4);
+          grad[i] = v; hist[Math.floor(v)]++;
+        }
+        let count = 0, percentile = 18;
+        for (let t = 255; t >= 0; t--) { count += hist[t]; if (count > n * .08) { percentile = t; break; } }
+        const threshold = Math.max(13, percentile * .72), edges = new Uint8Array(n), wide = new Uint8Array(n);
+        for (let y = 2; y < h - 2; y++)for (let x = 2; x < w - 2; x++) {
+          const i = y * w + x; if (grad[i] < threshold) continue; edges[i] = 1;
+          for (let yy = -1; yy <= 1; yy++)for (let xx = -1; xx <= 1; xx++)wide[i + yy * w + xx] = 1;
+        }
+        let best = null, bestScore = 0;
+        function consider(points) {
+          if (points.length < 25) return;
+          const poly = hull(points), p = quad(poly); if (!p) return;
+          const a = area(p) / (w * h), fill = area(p) / Math.max(1, area(poly));
+          if (a < .035 || a > .98 || fill < .72) return;
+          let coverage = 0, minSupport = 1;
+          for (let j = 0; j < 4; j++) {
+            const A = p[j], B = p[(j + 1) % 4], length = dist(A, B);
+            if (length < Math.min(w, h) * .11) return;
+            const samples = Math.max(12, Math.ceil(length / 3)); let hits = 0;
+            for (let k = 0; k <= samples; k++) {
+              const x = Math.round(A[0] + (B[0] - A[0]) * k / samples), y = Math.round(A[1] + (B[1] - A[1]) * k / samples);
+              let hit = false; for (let yy = -4; yy <= 4 && !hit; yy++)for (let xx = -4; xx <= 4; xx++)if (x + xx >= 0 && x + xx < w && y + yy >= 0 && y + yy < h && edges[(y + yy) * w + x + xx]) { hit = true; break; }
+              if (hit) hits++;
+            }
+            const s = hits / (samples + 1); coverage += s / 4; minSupport = Math.min(minSupport, s);
+          }
+          if (coverage < .56 || minSupport < .34) return;
+          const score = coverage * 1.4 + Math.sqrt(a) * .95 + fill * .35 + minSupport * .2;
+          if (score > bestScore) { bestScore = score; best = p.map(a => [clamp(a[0] / (w - 1)), clamp(a[1] / (h - 1))]); }
+        }
+        function components(mask, gradientOnly) {
+          const seen = new Uint8Array(n), queue = new Int32Array(n), dirs = [-1, 1, -w, w];
+          for (let i = 0; i < n; i++) {
+            if (!mask[i] || seen[i]) continue; let head = 0, tail = 1; queue[0] = i; seen[i] = 1; let pts = [];
+            while (head < tail) {
+              const j = queue[head++], x = j % w, y = (j / w) | 0; let boundary = false;
+              for (const delta of dirs) { const k = j + delta; if (k < 0 || k >= n || (delta === -1 && x === 0) || (delta === 1 && x === w - 1) || !mask[k]) { boundary = true; continue; } if (!seen[k]) { seen[k] = 1; queue[tail++] = k; } }
+              if (gradientOnly ? edges[j] : boundary) pts.push([x, y]);
+            }
+            if (tail > Math.min(w, h) * 1.2) consider(pts);
+          }
+        }
+        components(wide, true);
+        // A second pass recognizes light/dark cards against a relatively uniform border.
+        const colors = [[], [], []];
+        for (let y = 0; y < h; y++)for (let x = 0; x < w; x++)if (x < 3 || y < 3 || x >= w - 3 || y >= h - 3) { const i = (y * w + x) * 4; for (let k = 0; k < 3; k++)colors[k].push(rgba[i + k]); }
+        const median = colors.map(a => a.sort((a, b) => a - b)[a.length >> 1]);
+        const fg = new Uint8Array(n);
+        for (let i = 0; i < n; i++) { const j = i * 4; fg[i] = Math.hypot(rgba[j] - median[0], rgba[j + 1] - median[1], rgba[j + 2] - median[2]) > 45 ? 1 : 0; }
+        components(fg, false);
+        return best && valid(best) ? best : null;
+      }
+      function rotateData(data) {
+        const old = data.source, c = canvas(old.height, old.width), ctx = c.getContext("2d");
+        ctx.translate(c.width, 0); ctx.rotate(Math.PI / 2); ctx.drawImage(old, 0, 0);
+        const p = data.points.map(a => [1 - a[1], a[0]]);
+        data.points = [p[3], p[0], p[1], p[2]]; data.source = c;
+      }
+      // Editor uses pointer coordinates in source-image space, independent of viewport.
+      let view = null;
+      function syncEdit() {
+        $("idbTabs").hidden = !docs[mode].two;
+        root.querySelectorAll("[data-idb-side]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.idbSide === side)));
+        const data = st[side], msg = $("idbDetect");
+        msg.textContent = data.detected ? "Edges detect ho gayi hain. Corners check karein." : "Auto edges confirm nahi hui. Corners manually set karein.";
+        msg.classList.toggle("manual", !data.detected); syncNext();
+      }
+      function drawEditor() {
+        if (step !== "edit" || !st[side].source || root.classList.contains("hidden")) return;
+        const c = $("idbCropCanvas"), r = $("idbCropStage").getBoundingClientRect(), data = st[side], dpr = Math.min(2, window.devicePixelRatio || 1);
+        if (!r.width || !r.height) return;
+        c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+        const ctx = c.getContext("2d"); ctx.scale(dpr, dpr);
+        const pad = 15, scale = Math.min((r.width - pad * 2) / data.source.width, (r.height - pad * 2) / data.source.height);
+        const w = data.source.width * scale, h = data.source.height * scale, x = (r.width - w) / 2, y = (r.height - h) / 2;
+        view = { x, y, w, h };
+        ctx.fillStyle = "#202639"; ctx.fillRect(0, 0, r.width, r.height); ctx.drawImage(data.source, x, y, w, h);
+        const pts = data.points.map(p => [x + p[0] * w, y + p[1] * h]);
+        ctx.fillStyle = "rgba(0,0,0,.48)"; ctx.beginPath(); ctx.rect(x, y, w, h);
+        pts.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.fill("evenodd");
+        ctx.strokeStyle = "#36e694"; ctx.lineWidth = 2; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.stroke();
+        pts.forEach(p => { ctx.beginPath(); ctx.arc(...p, 8.5, 0, 2 * Math.PI); ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = "#14b86d"; ctx.lineWidth = 3; ctx.stroke(); });
+      }
+      function pointer(e) { const r = $("idbCropCanvas").getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+      $("idbCropCanvas").addEventListener("pointerdown", e => {
+        if (!view || step !== "edit") return; const p = pointer(e), pts = st[side].points;
+        let index = -1, min = 36; pts.forEach((a, i) => { const d = dist(p, [view.x + a[0] * view.w, view.y + a[1] * view.h]); if (d < min) { min = d; index = i; } });
+        if (index >= 0) { e.preventDefault(); drag = { index, id: e.pointerId }; e.currentTarget.setPointerCapture(e.pointerId); }
+      });
+      $("idbCropCanvas").addEventListener("pointermove", e => {
+        if (!drag || drag.id !== e.pointerId || !view) return; const p = pointer(e), data = st[side], q = data.points.map(a => a.slice());
+        q[drag.index] = [clamp((p[0] - view.x) / view.w), clamp((p[1] - view.y) / view.h)];
+        if (valid(q)) { data.points = q; drawEditor(); say("Corners update ho gaye."); }
+      });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => $("idbCropCanvas").addEventListener(ev, () => drag = null));
+      function resizeCrop(factor) {
+        const data = st[side]; const center = data.points.reduce((a, p) => [a[0] + p[0] / 4, a[1] + p[1] / 4], [0, 0]);
+        const q = data.points.map(p => [clamp(center[0] + (p[0] - center[0]) * factor), clamp(center[1] + (p[1] - center[1]) * factor)]);
+        if (valid(q)) { data.points = q; drawEditor(); say("Crop size update ho gaya."); }
+      }
+      $("idbAutoFit").onclick = () => {
+        const data = st[side], found = detectEdges(data.source); data.points = found || full(); data.detected = !!found;
+        syncEdit(); drawEditor(); say(found ? "Auto Fit ho gaya." : "Manual corners adjust karein.", !found);
+      };
+      $("idbRotate").onclick = () => { rotateData(st[side]); drawEditor(); say("Photo rotate ho gayi."); };
+      $("idbReset").onclick = () => { const data = st[side]; data.source = data.original; data.points = full(); data.detected = false; syncEdit(); drawEditor(); say("Crop reset ho gaya."); };
+      $("idbShrink").onclick = () => resizeCrop(.9);
+      $("idbGrow").onclick = () => resizeCrop(1.1);
+      root.querySelectorAll("[data-idb-side]").forEach(b => b.onclick = () => { side = b.dataset.idbSide; syncEdit(); drawEditor(); say(); });
+      root.querySelectorAll("[data-idb-doc]").forEach(b => b.onclick = () => selectMode(b.dataset.idbDoc));
+      // Perspective-correct each quadrilateral into a print-size rectangle (projective map).
+      function rectify(data, width, height) {
+        const src = data.source, sw = src.width, sh = src.height;
+        const p = data.points.map(a => [a[0] * (sw - 1), a[1] * (sh - 1)]);
+        const [a, b, c, d] = p, dx1 = b[0] - c[0], dx2 = d[0] - c[0], dy1 = b[1] - c[1], dy2 = d[1] - c[1], dx3 = a[0] - b[0] + c[0] - d[0], dy3 = a[1] - b[1] + c[1] - d[1];
+        const denom = dx1 * dy2 - dx2 * dy1;
+        const g = Math.abs(denom) > 1e-8 ? (dx3 * dy2 - dx2 * dy3) / denom : 0, h = Math.abs(denom) > 1e-8 ? (dx1 * dy3 - dx3 * dy1) / denom : 0;
+        const A = b[0] - a[0] + g * b[0], B = d[0] - a[0] + h * d[0], C = a[0], D = b[1] - a[1] + g * b[1], E = d[1] - a[1] + h * d[1], F = a[1];
+        const out = canvas(width, height), ctx = out.getContext("2d"), image = ctx.createImageData(out.width, out.height), pixels = src.getContext("2d").getImageData(0, 0, sw, sh).data;
+        for (let y = 0; y < out.height; y++) {
+          const v = y / Math.max(1, out.height - 1);
+          for (let x = 0; x < out.width; x++) {
+            const u = x / Math.max(1, out.width - 1), z = 1 + g * u + h * v;
+            const fx = clamp((A * u + B * v + C) / z, 0, sw - 1), fy = clamp((D * u + E * v + F) / z, 0, sh - 1);
+            const ix = Math.floor(fx), iy = Math.floor(fy), nx = Math.min(ix + 1, sw - 1), ny = Math.min(iy + 1, sh - 1), tx = fx - ix, ty = fy - iy;
+            const i = (y * out.width + x) * 4, i00 = (iy * sw + ix) * 4, i10 = (iy * sw + nx) * 4, i01 = (ny * sw + ix) * 4, i11 = (ny * sw + nx) * 4;
+            for (let k = 0; k < 3; k++)image.data[i + k] = (pixels[i00 + k] * (1 - tx) + pixels[i10 + k] * tx) * (1 - ty) + (pixels[i01 + k] * (1 - tx) + pixels[i11 + k] * tx) * ty;
+            image.data[i + 3] = 255;
+          }
+        }
+        ctx.putImageData(image, 0, 0); return out;
+      }
+      function buildPreview() {
+        const c = $("idbPreview"), ctx = c.getContext("2d"), vertical = docs[mode].vertical, wmm = vertical ? 54 : 85.6, hmm = vertical ? 85.6 : 54;
+        const w = wmm / 210 * c.width, h = hmm / 297 * c.height, y = .09 * c.height;
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+        activeSides().forEach((s, i) => {
+          const x = docs[mode].two ? (vertical ? (i === 0 ? .20 * c.width : .80 * c.width - w) : (i === 0 ? .065 * c.width : .935 * c.width - w)) : (c.width - w) / 2;
+          ctx.drawImage(rectify(st[s], Math.round(w), Math.round(h)), x, y, w, h);
         });
+        $("idbPreviewMeta").textContent = (docs[mode].two ? "Front + Back" : "Front") + " · " + wmm + " × " + hmm + " mm";
       }
-
-      // Buttons inside the builder
-      $("idBuilder").addEventListener("click", (e) => {
-        const t = e.target.closest("button");
-        if (!t) return;
-        if (t.dataset.move) {
-          const side = t.dataset.move;
-          if (!st[side].loaded) return say("Pehle photo chunein.", false);
-          st[side].x += Number(t.dataset.dx);
-          st[side].y += Number(t.dataset.dy);
-          layout(side);
-        } else if (t.dataset.rot) {
-          const side = t.dataset.rot;
-          if (!st[side].loaded) return say("Pehle photo chunein.", false);
-          st[side].rotate = (st[side].rotate + Number(t.dataset.deg)) % 360;
-          layout(side);
-        } else if (t.dataset.fit) {
-          if (!st[t.dataset.fit].loaded)
-            return say("Pehle photo chunein.", false);
-          fit(t.dataset.fit);
-        } else if (t.dataset.remove) {
-          removePhoto(t.dataset.remove);
-        } else if (t.dataset.idbDoc) {
-          setMode(t.dataset.idbDoc);
-        }
-      });
-
-      /* ---------- Document mode ---------- */
-      function setMode(m) {
-        mode = m;
-        const portrait = m === "portrait" || m === "portraitBoth";
-        const two = isTwoSided();
-        CARD = portrait ? 54 / 85.6 : 85.6 / 54;
-        const paper = $("idb-paper");
-        paper.classList.toggle("pan-mode", !two);
-        paper.classList.toggle("portrait-mode", portrait);
-        $("idb-ctrl-back").classList.toggle("hidden", !two);
-        $("idb-slot-back").classList.toggle("hidden", !two);
-        document
-          .querySelectorAll("[data-idb-doc]")
-          .forEach((b) =>
-            b.setAttribute("aria-pressed", String(b.dataset.idbDoc === m)),
-          );
-        $("idbTip").textContent = TIPS[m];
-        // Re-fit already loaded photos to the new box shape
-        for (const side of Object.keys(SIDES)) {
-          if (st[side].loaded) fit(side, true);
-        }
-        updateStatus();
-        say(TIPS[m]);
+      function resizePreview() {
+        if (step !== "preview") return;
+        const stage = $("idbPreviewStage"), c = $("idbPreview"), fit = Math.min((stage.clientWidth - 16) / c.width, (stage.clientHeight - 16) / c.height);
+        if (fit > 0) { c.style.width = Math.floor(c.width * fit) + "px"; c.style.height = Math.floor(c.height * fit) + "px"; }
       }
-
-      $("idbCenterBtn").addEventListener("click", () => {
-        fit("front", true);
-        if (isTwoSided()) fit("back", true);
-        say(
-          isTwoSided()
-            ? "Dono photo sahi jagah par set ho gayi."
-            : "Photo center kar di gayi.",
-        );
-      });
-
-      function resetBuilder() {
-        removePhoto("front", true);
-        removePhoto("back", true);
-        setMode("pan");
-        say("Shuru karne ke liye photo chunein.");
+      new ResizeObserver(() => { if (step === "edit") drawEditor(); else if (step === "preview") resizePreview(); }).observe($("idbCropStage"));
+      new ResizeObserver(resizePreview).observe($("idbPreviewStage"));
+      $("idbNext").onclick = async () => {
+        if (busy) return;
+        if (step === "type") showStep("upload");
+        else if (step === "upload" && ready()) { side = "front"; showStep("edit"); }
+        else if (step === "edit" && ready()) {
+          if (docs[mode].two && side === "front") { side = "back"; syncEdit(); drawEditor(); say(); return; }
+          setBusy(true); say("A4 preview ban raha hai...");
+          try { await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); buildPreview(); showStep("preview"); }
+          catch (e) { console.error(e); say("Preview nahi ban paaya. Crop dobara check karein.", true); }
+          finally { setBusy(false); }
+        } else if (step === "preview") await addToPrint();
+      };
+      function goBack() {
+        if (busy) return;
+        if (step === "type") window.closeIdBuilder();
+        else if (step === "upload") showStep("type");
+        else if (step === "edit") { if (docs[mode].two && side === "back") { side = "front"; syncEdit(); drawEditor(); say(); } else showStep("upload"); }
+        else if (step === "preview") { side = docs[mode].two ? "back" : "front"; showStep("edit"); }
       }
-
-      $("idbClearBtn").addEventListener("click", () => {
-        removePhoto("front", true);
-        removePhoto("back", true);
-        say("Sab photo hata di gayi. Dobara shuru kar sakte hain.");
-      });
-
-      /* ---------- Open / close ---------- */
+      $("idbBack").onclick = goBack;
+      $("idbClose").onclick = () => window.closeIdBuilder();
+      function reset() {
+        session++; busy = false; st = { front: fresh(), back: fresh() }; side = "front"; drag = null; view = null;
+        for (const pdf of pdfDocs) { try { Promise.resolve(pdf.destroy()).catch(() => { }); } catch (e) { } }
+        pdfDocs.clear();
+        $("idbUploads").replaceChildren();
+        const c = $("idbPreview"); c.getContext("2d").clearRect(0, 0, c.width, c.height);
+        $("idbCropCanvas").width = 1;
+        selectMode("pan"); showStep("type");
+      }
       window.openIdBuilder = function () {
-        if (
-          typeof ensureUploadAllowed === "function" &&
-          !ensureUploadAllowed()
-        )
-          return;
-        $("idBuilder").classList.remove("hidden");
-        $("idBuilder").scrollTop = 0;
-        // Re-layout in case the screen size changed while hidden
-        for (const side of Object.keys(SIDES)) layout(side);
+        if (typeof ensureUploadAllowed === "function" && !ensureUploadAllowed()) return;
+        if (!root.classList.contains("hidden")) return;
+        oldOverflow = document.body.style.overflow; document.body.style.overflow = "hidden";
+        reset(); root.classList.remove("hidden"); $("idbTitle").focus?.();
       };
       window.closeIdBuilder = function () {
-        $("idBuilder").classList.add("hidden");
+        if (root.classList.contains("hidden")) return;
+        if (busy && step === "preview") return;
+        root.classList.add("hidden"); document.body.style.overflow = oldOverflow; reset();
       };
-      document.addEventListener("keydown", (e) => {
-        if (
-          e.key === "Escape" &&
-          !$("idBuilder").classList.contains("hidden")
-        )
-          window.closeIdBuilder();
-      });
-
-      /* ---------- Build the A4 PDF and hand it to the normal flow ---------- */
-      function drawSide(ctx, side, paper, kx, ky, ox, oy) {
-        const s = st[side];
-        const slot = $("idb-slot-" + side);
-        const img = $("idb-img-" + side);
-        const r = slot.getBoundingClientRect();
-        // inner box of the slot (inside its border), same box the image is positioned in
-        const sx = (r.left + slot.clientLeft - ox) * kx;
-        const sy = (r.top + slot.clientTop - oy) * ky;
-        const sw = slot.clientWidth * kx;
-        const sh = slot.clientHeight * ky;
-
-        const g = geometry(s);
-        const w = sw * g.wFrac;
-        const h = sh * g.hFrac;
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(sx, sy, sw, sh);
-        ctx.clip();
-        ctx.translate(
-          sx + sw * (0.5 + s.x / 100),
-          sy + sh * (0.5 + s.y / 100),
-        );
-        ctx.rotate((s.rotate * Math.PI) / 180);
-        ctx.scale(s.scale, s.scale);
-        ctx.drawImage(img, -w / 2, -h / 2, w, h);
-        ctx.restore();
-      }
-
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && !root.classList.contains("hidden")) goBack(); });
       async function addToPrint() {
-        if (!st.front.loaded) {
-          say("Pehle aage ki photo chunein.", false);
-          return;
-        }
-        if (isTwoSided() && !st.back.loaded) {
-          say(
-            "Is document ke liye aage aur piche dono photo zaroori hain.",
-            false,
-          );
-          return;
-        }
-        if (
-          typeof ensureUploadAllowed === "function" &&
-          !ensureUploadAllowed()
-        ) {
-          window.closeIdBuilder();
-          return;
-        }
-        if (typeof PDFLib === "undefined") {
-          say(
-            "PDF tool load nahi hua. Page refresh karke dobara try karein.",
-            false,
-          );
-          return;
-        }
-
-        const btn = $("idbAddBtn");
-        btn.disabled = true;
-        say("A4 page ban raha hai, thoda rukein...");
-
+        if (!ready() || busy) return;
+        if (typeof ensureUploadAllowed === "function" && !ensureUploadAllowed()) { window.closeIdBuilder(); return; }
+        if (typeof PDFLib === "undefined") { say("PDF tool load nahi hua. Page refresh karein.", true); return; }
+        setBusy(true); say("Print ke liye PDF ban raha hai...");
         try {
-          // A4 @ 300 DPI
-          const W = 2480;
-          const H = 3508;
-          const canvas = document.createElement("canvas");
-          canvas.width = W;
-          canvas.height = H;
-          const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, W, H);
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = "high";
-
-          const paper = $("idb-paper");
-          const pr = paper.getBoundingClientRect();
-          const ox = pr.left + paper.clientLeft;
-          const oy = pr.top + paper.clientTop;
-          const kx = W / paper.clientWidth;
-          const ky = H / paper.clientHeight;
-
-          for (const side of activeSides())
-            drawSide(ctx, side, paper, kx, ky, ox, oy);
-
-          const toBlob = (q) =>
-            new Promise((res) => canvas.toBlob(res, "image/jpeg", q));
-          let blob = await toBlob(0.95);
-          if (blob && blob.size > 9 * 1024 * 1024) blob = await toBlob(0.8);
-          if (!blob) throw new Error("Image ban nahi paayi.");
-
-          const bytes = new Uint8Array(await blob.arrayBuffer());
-          const pdf = await PDFLib.PDFDocument.create();
-          const PW = 595.28;
-          const PH = 841.89;
-          const page = pdf.addPage([PW, PH]);
-          const embedded = await pdf.embedJpg(bytes);
-          page.drawImage(embedded, { x: 0, y: 0, width: PW, height: PH });
-          const out = await pdf.save();
-
-          const file = new File([out], FILE_NAMES[mode] + ".pdf", {
-            type: "application/pdf",
-          });
-
-          if (file.size > MAX_FILE_SIZE_BYTES) {
-            throw new Error("Photo bahut badi hai. Chhoti photo use karein.");
-          }
-
-          // Same checks as normal uploads
+          const c = $("idbPreview"), blob = await new Promise((resolve) => c.toBlob(resolve, "image/jpeg", .95));
+          if (!blob) throw new Error("PDF image nahi ban paayi.");
+          const pdf = await PDFLib.PDFDocument.create(), PW = 595.28, PH = 841.89, page = pdf.addPage([PW, PH]);
+          const image = await pdf.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+          page.drawImage(image, { x: 0, y: 0, width: PW, height: PH });
+          const out = await pdf.save(), file = new File([out], docs[mode].file + ".pdf", { type: "application/pdf" });
+          if (file.size > MAX_FILE_SIZE_BYTES) throw new Error("File bahut badi hai.");
           hideUploadError();
           const previousFiles = [...filesList];
-          filesList.push({
-            file,
-            pages: 1,
-            copies: 1,
-            removedPages: [],
-            uploaded: false,
-            storagePath: null,
-            jobId: null,
-          });
-
+          filesList.push({ file, pages: 1, copies: 1, removedPages: [], uploaded: false, storagePath: null, jobId: null });
           const check = checkRequestedPrintLimit(filesList);
-          if (!check.allowed) {
-            filesList = previousFiles;
-            say(check.message, false);
-            return;
-          }
-
-          // A4 is the right paper for this sheet
-          const paperSelect = document.getElementById("paperSizeSelect");
-          if (paperSelect) paperSelect.value = "A4";
-
-          window.closeIdBuilder();
-          resetBuilder();
-          showConfigStep();
-        } catch (err) {
-          console.error("ID card PDF failed:", err);
-          say(
-            err?.message || "A4 page nahi ban paaya. Dobara try karein.",
-            false,
-          );
-        } finally {
-          btn.disabled = false;
-        }
+          if (!check.allowed) { filesList = previousFiles; say(check.message, true); return; }
+          const paperSelect = $("paperSizeSelect"); if (paperSelect) paperSelect.value = "A4";
+          setBusy(false); window.closeIdBuilder(); showConfigStep();
+        } catch (err) { console.error("ID card PDF failed:", err); say("PDF nahi ban paaya. Dobara try karein.", true); }
+        finally { setBusy(false); }
       }
-      $("idbAddBtn").addEventListener("click", addToPrint);
-
-      setMode("pan");
-      updateStatus();
-      say("Shuru karne ke liye photo chunein.");
+      reset();
     })();
 
     window.addEventListener("load", () => {
@@ -6490,256 +7112,407 @@
     window.addEventListener("unhandledrejection", () => hideQ2PLoader());
 
     // ============================================================
-    // PASSPORT PHOTO STUDIO — local crop, AI background removal,
-    // shop-configured sheet pricing and print-sheet export.
+    // PASSPORT PHOTO STUDIO — local crop, cached BG removal and
+    // enhancement; existing shop options, pricing and print handoff.
     // ============================================================
     (() => {
-      const state = {
-        image: null, file: null, foreground: null, bg: "#ffffff", zoom: 1, panX: 0, panY: 0,
-        pointers: new Map(), pinchStart: 0, zoomStart: 1, dragStart: null,
-        selected: null, quantity: 3, aiBusy: false, enhanced: false, trim: { left: 0, right: 0, top: 0, bottom: 0 }, cropConfirmed: false
-      };
-      const cropCanvas = document.getElementById("q2pPassportCropCanvas");
-      const cropCtx = cropCanvas.getContext("2d");
-      const sheetCanvas = document.getElementById("q2pPassportSheetCanvas");
-      const sheetCtx = sheetCanvas.getContext("2d");
-      const stage = document.getElementById("q2pPassportCropStage");
-      const alertBox = document.getElementById("q2pPassportAlert");
-      const photoRatio = 3.22 / 4.14;
       const $ = id => document.getElementById(id);
-      function message(text, kind = "info") {
-        alertBox.textContent = text;
-        alertBox.className = "mb-3 rounded-xl px-3 py-3 text-sm font-semibold " +
-          (kind === "error" ? "bg-rose-50 text-rose-800 border border-rose-200" :
-            kind === "success" ? "bg-[#EEF2FF] text-[#211B8F] border border-[#D9DDFF]" :
-              "bg-blue-50 text-blue-800 border border-blue-200");
+      const root = $("q2pPassportModal"), stage = $("q2pPassportCropStage");
+      const cropCanvas = $("q2pPassportCropCanvas"), cropCtx = cropCanvas.getContext("2d");
+      const sheetCanvas = $("q2pPassportSheetCanvas");
+      const W = 644, H = 828, photoRatio = 3.22 / 4.14;
+      const sides = ["Left", "Right", "Top", "Bottom"];
+      const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+      const makeCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+      const blankTrim = () => ({ left: 0, right: 0, top: 0, bottom: 0 });
+      let state, generation = 0, aiJob = 0, renderFrame = 0, enhanceTimer = 0, modulePromise = null, oldOverflow = "";
+      const fresh = () => ({ image: null, foreground: null, bgMode: "original", bg: "#ffffff", zoom: 1, panX: 0, panY: 0, trim: blankTrim(), selected: null, quantity: 3, step: "upload", tab: "crop", aiBusy: false, loading: false, exporting: false, enhanced: false, strength: 60, compare: false, enhanceCache: null, pointers: new Map(), dragStart: null, pinchStart: 0, zoomStart: 1 });
+      state = fresh();
+      const open = () => root.classList.contains("open");
+      const alive = (token, job) => open() && token === generation && (job === undefined || job === aiJob);
+      function message(text = "", kind = "info") {
+        const el = $("q2pPassportAlert"); el.textContent = text; el.hidden = !text; el.className = "ps-alert " + kind;
       }
-      function selectedOption() {
-        return (window.q2pPassportConfig?.options || []).find(o => o.key === state.selected);
+      function bgStatus(text, good = false) { const el = $("q2pPassportBgStatus"); el.textContent = text; el.classList.toggle("good", good); }
+      function syncControls() {
+        const busy = state.aiBusy || state.loading || state.exporting;
+        $("q2pPassportNext").disabled = busy || !state.image;
+        $("q2pPassportContinue").disabled = busy || !state.image || !selectedOption();
+        $("q2pPassportCloseBtn").disabled = state.exporting;
+        $("q2pPassportBack").disabled = state.exporting;
+        $("q2pPassportInput").disabled = state.loading || state.exporting;
+        $("q2pPassportCamera").disabled = state.loading || state.exporting;
+        const b = $("q2pPassportRemoveBg"), refine = $("q2pPassportRefineBg");
+        b.disabled = !state.image || state.aiBusy || state.exporting;
+        refine.disabled = b.disabled || state.bgMode === "ai";
+        b.setAttribute("aria-busy", String(state.aiBusy));
+        if (state.aiBusy) { b.replaceChildren(); const spin = document.createElement("span"); spin.className = "ps-loader"; b.append(spin, document.createTextNode("Removing…")); }
+        else b.textContent = state.bgMode === "ai" ? "BG removed" : state.bgMode === "quick" ? "Quick BG ready" : state.bgMode === "alpha" ? "BG ready" : "Remove BG";
+        $("q2pPassportRestoreBg").disabled = !state.foreground || state.aiBusy || state.exporting;
+        $("q2pPassportEnhance").disabled = !state.image || state.exporting;
+        $("q2pPassportEnhance").setAttribute("aria-pressed", String(state.enhanced));
+        $("q2pPassportEnhance").textContent = state.enhanced ? "Enhance ON · Off karein" : "Auto Enhance";
+        $("q2pPassportStrength").disabled = !state.enhanced || state.exporting;
+        $("q2pPassportCompare").disabled = !state.enhanced || state.exporting;
+        $("q2pPassportCompare").setAttribute("aria-pressed", String(state.compare));
+        $("q2pPassportCompare").textContent = state.compare ? "After dekhein" : "Before dekhein";
+        $("q2pPassportStrengthValue").textContent = state.strength + "%";
+        $("q2pPassportZoomValue").textContent = Math.round(state.zoom * 100) + "%";
       }
+      function selectedOption() { return (window.q2pPassportConfig?.options || []).find(o => o.key === state.selected); }
+      const baseQuantity = opt => opt.key === "4x6" ? 3 : 6;
+      const cost = opt => Math.round((opt.price * state.quantity / baseQuantity(opt)) * 100) / 100;
       function renderOptions() {
-        const host = $("q2pPassportSheetChoices");
-        const opts = window.q2pPassportConfig?.options || [];
-        host.innerHTML = "";
-        if (!opts.length) {
-          host.innerHTML = '<p class="rounded-xl bg-amber-50 p-3 text-xs text-amber-800">Passport Photo service or sheet pricing is not configured for this shop.</p>';
-          return;
+        const host = $("q2pPassportSheetChoices"); host.replaceChildren();
+        for (const opt of window.q2pPassportConfig?.options || []) {
+          const b = document.createElement("button"); b.type = "button"; b.className = "ps-choice"; b.setAttribute("aria-pressed", String(state.selected === opt.key));
+          const name = document.createElement("b"), sub = document.createElement("small"); name.textContent = opt.label; sub.textContent = "₹" + opt.price.toFixed(2) + " / " + baseQuantity(opt) + " photos"; b.append(name, sub);
+          b.addEventListener("click", () => { if (state.exporting) return; state.selected = opt.key; state.quantity = baseQuantity(opt); renderOptions(); renderQuantity(); drawSheet(); }); host.append(b);
         }
-        opts.forEach(opt => {
-          const b = document.createElement("button");
-          b.type = "button"; b.className = "q2p-passport-choice w-full rounded-xl border-2 border-slate-200 p-3 text-left";
-          b.setAttribute("aria-pressed", String(state.selected === opt.key));
-          const baseQty = opt.key === "4x6" ? 3 : 6;
-          b.innerHTML = `<span class="block text-sm font-extrabold">${opt.label}</span><span class="text-xs text-slate-500">₹${opt.price.toFixed(2)} for ${baseQty} photos · quantity-based pricing</span>`;
-          b.addEventListener("click", () => {
-            state.selected = opt.key;
-            state.quantity = opt.key === "4x6" ? 3 : 6;
-            renderOptions(); renderQuantity(); renderSheet();
-          });
-          host.appendChild(b);
-        });
+      }
+      function updatePrice() {
+        const opt = selectedOption(); if (!opt) return;
+        $("q2pPassportPrice").textContent = "₹" + cost(opt).toFixed(2);
+        $("q2pPassportPriceMeta").textContent = "₹" + (opt.price / baseQuantity(opt)).toFixed(2) + " per photo · " + state.quantity + " photos";
       }
       function renderQuantity() {
-        const opt = selectedOption(), select = $("q2pPassportQuantity");
-        if (!opt) { select.innerHTML = ""; return; }
+        const opt = selectedOption(), select = $("q2pPassportQuantity"); select.replaceChildren(); if (!opt) return;
         const quantities = opt.key === "4x6" ? [3, 6, 9, 10] : [6, 12, 18, 24, 30];
-        select.innerHTML = "";
-        quantities.forEach(n => {
-          const o = document.createElement("option");
-          o.value = String(n);
-          o.textContent = `${n} photos`;
-          select.appendChild(o);
-        });
         if (!quantities.includes(state.quantity)) state.quantity = quantities[0];
-        select.value = String(state.quantity);
-        select.onchange = () => { state.quantity = Number(select.value); renderSheet(); };
-        const baseQty = opt.key === "4x6" ? 3 : 6;
-        const totalPrice = Math.round((opt.price * state.quantity / baseQty) * 100) / 100;
-        $("q2pPassportPrice").textContent = `₹${totalPrice.toFixed(2)}`;
-        const priceMeta = $("q2pPassportPriceMeta");
-        if (priceMeta) priceMeta.textContent = `₹${(opt.price / baseQty).toFixed(2)} per photo · ${state.quantity} photos`;
+        for (const n of quantities) { const o = document.createElement("option"); o.value = String(n); o.textContent = n + " photos"; select.append(o); }
+        select.value = String(state.quantity); updatePrice();
       }
+      $("q2pPassportQuantity").onchange = e => { if (!state.exporting) { state.quantity = Number(e.target.value); updatePrice(); drawSheet(); } };
       function imageSource() { return state.foreground || state.image; }
-      function applyEnhancement(ctx) { ctx.filter = state.enhanced ? "brightness(1.06) contrast(1.10) saturate(1.08)" : "none"; }
+      function downsample(src, max) {
+        const scale = Math.min(1, max / Math.max(src.width, src.height)), c = makeCanvas(src.width * scale, src.height * scale), ctx = c.getContext("2d", { willReadFrequently: true });
+        ctx.imageSmoothingQuality = "high"; ctx.drawImage(src, 0, 0, c.width, c.height); return c;
+      }
+      // A plain-background fast path. It accepts only a dominant border colour,
+      // removes border-connected pixels and refuses dubious central masks.
+      // Complex photos fall back to the existing AI engine.
+      function quickMask(src) {
+        const c = downsample(src, 480), w = c.width, h = c.height, ctx = c.getContext("2d", { willReadFrequently: true }), p = ctx.getImageData(0, 0, w, h).data, n = w * h;
+        if (w < 32 || h < 32) return null;
+        const samples = [];
+        for (let x = 0; x < w; x += 3)samples.push(x, Math.min(2, h - 1) * w + x);
+        for (let y = 0; y < h * .80; y += 3)samples.push(y * w, y * w + w - 1);
+        const values = [[], [], []];
+        let transparent = 0;
+        for (const i of samples) { const j = i * 4; if (p[j + 3] < 35) transparent++; for (let k = 0; k < 3; k++)values[k].push(p[j + k]); }
+        if (transparent / samples.length > .65) return { alreadyTransparent: true };
+        const color = values.map(a => a.sort((a, b) => a - b)[a.length >> 1]);
+        const delta = i => { const j = i * 4; return Math.hypot(p[j] - color[0], p[j + 1] - color[1], p[j + 2] - color[2]); };
+        const distances = samples.map(delta).sort((a, b) => a - b);
+        if (distances[Math.floor(distances.length * .76)] > 32) return null;
+        const tolerance = clamp(distances[Math.floor(distances.length * .70)] + 18, 21, 43);
+        const mask = new Uint8Array(n), queue = new Int32Array(n); let head = 0, tail = 0;
+        function seed(i) { if (!mask[i] && (p[i * 4 + 3] < 25 || delta(i) <= tolerance)) { mask[i] = 1; queue[tail++] = i; } }
+        for (let x = 0; x < w; x++) { seed(x); seed((h - 1) * w + x); }
+        for (let y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
+        while (head < tail) { const i = queue[head++], x = i % w, y = (i / w) | 0; if (x > 0) seed(i - 1); if (x < w - 1) seed(i + 1); if (y > 0) seed(i - w); if (y < h - 1) seed(i + w); }
+        const removed = tail / n;
+        if (removed < .16 || removed > .82) return null;
+        let central = 0, centralRemoved = 0; for (let y = Math.round(h * .23); y < h * .68; y++)for (let x = Math.round(w * .34); x < w * .66; x++) { central++; centralRemoved += mask[y * w + x]; }
+        if (centralRemoved / central > .15) return null;
+        // Soft one-pixel transition; retain the high-resolution original RGB.
+        const alpha = makeCanvas(w, h), ac = alpha.getContext("2d"), im = ac.createImageData(w, h);
+        for (let y = 0; y < h; y++)for (let x = 0; x < w; x++) {
+          const i = y * w + x, j = i * 4; let hits = 0, total = 0;
+          for (let yy = -1; yy <= 1; yy++)for (let xx = -1; xx <= 1; xx++) { if (x + xx >= 0 && x + xx < w && y + yy >= 0 && y + yy < h) { total++; hits += mask[(y + yy) * w + x + xx]; } }
+          im.data[j] = im.data[j + 1] = im.data[j + 2] = 255; im.data[j + 3] = Math.round(Math.min(p[j + 3], 255 * (1 - (mask[i] * .65 + hits / total * .35))));
+        }
+        ac.putImageData(im, 0, 0); return { alpha };
+      }
+      function applyMask(original, alpha) {
+        const c = makeCanvas(original.width, original.height), ctx = c.getContext("2d"); ctx.drawImage(original, 0, 0); ctx.globalCompositeOperation = "destination-in"; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(alpha, 0, 0, c.width, c.height); ctx.globalCompositeOperation = "source-over"; return c;
+      }
+      // Adaptive tonal correction + gentle unsharp masking, preserving alpha
+      // and leaving facial geometry untouched. Cached until the photo or strength changes.
+      function enhancePixels(p, w, h, strength) {
+        let lum = 0, count = 0;
+        for (let i = 0; i < p.length; i += 64) { if (p[i + 3] > 210) { lum += p[i] * .299 + p[i + 1] * .587 + p[i + 2] * .114; count++; } }
+        const mean = count ? lum / count : 125, s = strength / 100;
+        const exposure = clamp((145 - mean) * .38, -15, 25) * s, contrast = 1 + .12 * s, saturation = 1 + .07 * s, sharp = .16 * s;
+        const orig = new Uint8ClampedArray(p);
+        for (let y = 0; y < h; y++)for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4; if (orig[i + 3] === 0) continue;
+          const r = orig[i], g = orig[i + 1], b = orig[i + 2], l = .299 * r + .587 * g + .114 * b;
+          const left = i - 4, right = i + 4, up = i - w * 4, down = i + w * 4;
+          const canSharp = x > 0 && y > 0 && x < w - 1 && y < h - 1 && orig[i + 3] > 240 && orig[left + 3] > 240 && orig[right + 3] > 240 && orig[up + 3] > 240 && orig[down + 3] > 240;
+          for (let k = 0; k < 3; k++) {
+            const v = orig[i + k], detail = canSharp ? v - (orig[left + k] + orig[right + k] + orig[up + k] + orig[down + k]) / 4 : 0;
+            p[i + k] = clamp((l + (v - l) * saturation - 128) * contrast + 128 + exposure + clamp(detail, -25, 25) * sharp, 0, 255);
+          }
+        }
+        return p;
+      }
+      function enhancedSource() {
+        const src = imageSource(); if (!src || !state.enhanced || state.strength === 0) return src;
+        const cache = state.enhanceCache; if (cache?.src === src && cache.strength === state.strength) return cache.canvas;
+        const c = downsample(src, 1600), ctx = c.getContext("2d", { willReadFrequently: true }), im = ctx.getImageData(0, 0, c.width, c.height);
+        enhancePixels(im.data, c.width, c.height, state.strength); ctx.putImageData(im, 0, 0);
+        // Rendering uses original source coordinates, so retain geometry across enhancement.
+        state.enhanceCache = { src, strength: state.strength, canvas: c }; return c;
+      }
+      function calcGeometry() {
+        const img = imageSource(); if (!img) return null;
+        const sx = img.width * state.trim.left / 100, sy = img.height * state.trim.top / 100, sw = img.width * (1 - (state.trim.left + state.trim.right) / 100), sh = img.height * (1 - (state.trim.top + state.trim.bottom) / 100);
+        const base = Math.max(W / sw, H / sh), scale = base * state.zoom, w = sw * scale, h = sh * scale;
+        state.panX = clamp(state.panX, -Math.max(0, (w - W) / 2), Math.max(0, (w - W) / 2)); state.panY = clamp(state.panY, -Math.max(0, (h - H) / 2), Math.max(0, (h - H) / 2));
+        return { sx, sy, sw, sh, w, h, x: (W - w) / 2 + state.panX, y: (H - h) / 2 + state.panY };
+      }
+      function paintPhoto(ctx, comparison = false) {
+        ctx.clearRect(0, 0, W, H); ctx.fillStyle = state.bg; ctx.fillRect(0, 0, W, H);
+        const src = imageSource(), g = calcGeometry(); if (!src || !g) return;
+        const img = comparison ? src : enhancedSource(), rx = img.width / src.width, ry = img.height / src.height;
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, g.sx * rx, g.sy * ry, g.sw * rx, g.sh * ry, g.x, g.y, g.w, g.h);
+      }
       function drawCrop() {
-        cropCtx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
-        cropCtx.fillStyle = state.bg; cropCtx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
-        const img = imageSource();
-        if (!img) {
-          cropCtx.fillStyle = "#64748b"; cropCtx.font = "bold 24px sans-serif"; cropCtx.textAlign = "center";
-          cropCtx.fillText("Upload a photo to begin", 322, 414); return;
+        if (!state.image || state.step !== "edit") return;
+        paintPhoto(cropCtx, state.compare);
+        if (state.tab === "crop") {
+          cropCtx.save(); cropCtx.strokeStyle = "rgba(255,255,255,.85)"; cropCtx.lineWidth = 2; cropCtx.setLineDash([9, 7]);
+          [1 / 3, 2 / 3].forEach(t => { cropCtx.beginPath(); cropCtx.moveTo(W * t, 0); cropCtx.lineTo(W * t, H); cropCtx.stroke(); cropCtx.beginPath(); cropCtx.moveTo(0, H * t); cropCtx.lineTo(W, H * t); cropCtx.stroke(); });
+          cropCtx.setLineDash([]); cropCtx.strokeStyle = "rgba(37,99,235,.9)"; cropCtx.lineWidth = 3; cropCtx.beginPath(); cropCtx.ellipse(322, 310, 142, 190, 0, 0, Math.PI * 2); cropCtx.stroke(); cropCtx.restore();
         }
-        const sx = img.width * state.trim.left / 100, sy = img.height * state.trim.top / 100;
-        const sw = img.width * (1 - (state.trim.left + state.trim.right) / 100), sh = img.height * (1 - (state.trim.top + state.trim.bottom) / 100);
-        const base = Math.max(cropCanvas.width / sw, cropCanvas.height / sh);
-        const scale = base * state.zoom, w = sw * scale, h = sh * scale;
-        const x = (cropCanvas.width - w) / 2 + state.panX, y = (cropCanvas.height - h) / 2 + state.panY;
-        cropCtx.save(); cropCtx.beginPath(); cropCtx.rect(0, 0, cropCanvas.width, cropCanvas.height); cropCtx.clip();
-        applyEnhancement(cropCtx);
-        cropCtx.drawImage(img, sx, sy, sw, sh, x, y, w, h); cropCtx.filter = "none"; cropCtx.restore();
-        // Composition guides: thirds, centre line and a subtle face-position oval.
-        cropCtx.save();
-        cropCtx.strokeStyle = "rgba(255,255,255,.88)";
-        cropCtx.lineWidth = 2;
-        cropCtx.setLineDash([9, 7]);
-        [1 / 3, 2 / 3].forEach(t => {
-          cropCtx.beginPath(); cropCtx.moveTo(cropCanvas.width * t, 0); cropCtx.lineTo(cropCanvas.width * t, cropCanvas.height); cropCtx.stroke();
-          cropCtx.beginPath(); cropCtx.moveTo(0, cropCanvas.height * t); cropCtx.lineTo(cropCanvas.width, cropCanvas.height * t); cropCtx.stroke();
-        });
-        cropCtx.setLineDash([]);
-        cropCtx.strokeStyle = "rgba(37,99,235,.96)";
-        cropCtx.lineWidth = 3;
-        cropCtx.beginPath(); cropCtx.ellipse(322, 310, 142, 190, 0, 0, Math.PI * 2); cropCtx.stroke();
-        cropCtx.fillStyle = "rgba(15,23,42,.78)";
-        cropCtx.font = "bold 18px sans-serif"; cropCtx.textAlign = "center";
-        cropCtx.fillText("Position face inside the guide", 322, 795);
-        cropCtx.restore();
+        $("q2pPassportZoomValue").textContent = Math.round(state.zoom * 100) + "%";
       }
-      function fitCrop() { state.zoom = 1; state.panX = 0; state.panY = 0; drawCrop(); }
-      window.q2pPassportAutoFit = () => { if (!state.image) return; fitCrop(); state.cropConfirmed = false; drawSheet(); message("Photo automatically fitted to the passport photo frame.", "success"); };
-      window.q2pPassportEnhancePhoto = () => { if (!state.image) { message("Upload a photo before enhancing it.", "error"); return; } state.enhanced = !state.enhanced; const b = $("q2pPassportEnhance"); b.textContent = state.enhanced ? "✓ Enhancement on · Turn off" : "✨ Enhance photo"; b.setAttribute("aria-pressed", String(state.enhanced)); state.cropConfirmed = false; drawCrop(); drawSheet(); message(state.enhanced ? "Photo enhancement applied for a brighter, clearer print." : "Original photo appearance restored.", "success"); };
+      function scheduleCrop() { if (renderFrame) return; renderFrame = requestAnimationFrame(() => { renderFrame = 0; if (open()) drawCrop(); }); }
+      function fitCrop() { state.zoom = 1; state.panX = 0; state.panY = 0; scheduleCrop(); }
+      window.q2pPassportZoom = delta => { if (!state.image) return; state.zoom = clamp(state.zoom + delta, 1, 4); scheduleCrop(); };
+      window.q2pPassportAutoFit = () => { if (!state.image) return; fitCrop(); message("Photo frame mein fit ho gayi.", "success"); };
+      window.q2pPassportResetCrop = () => { fitCrop(); message("Photo position reset ho gayi."); };
+      function resetEdges() { state.trim = blankTrim(); for (const key of sides) { $("q2pTrim" + key).value = 0; $("q2pTrim" + key + "Value").textContent = "0%"; } fitCrop(); }
+      window.q2pPassportResetEdges = resetEdges;
+      // The expensive full print canvas is never rendered during edit gestures.
       function drawSheet() {
-        const opt = selectedOption();
-        const dims = opt?.key === "a4" ? [2480, 3508] : [1200, 1800];
+        const opt = selectedOption(); if (!opt || !state.image) return;
+        const dims = opt.key === "a4" ? [2480, 3508] : [1200, 1800];
         sheetCanvas.width = dims[0]; sheetCanvas.height = dims[1];
-        sheetCtx.fillStyle = "#fff"; sheetCtx.fillRect(0, 0, ...dims);
-        const img = imageSource();
-        if (!img) { $("q2pPassportPreviewNote").textContent = "Add a photo to see your finished print sheet here."; return; }
-        // Passport photo aspect is 3.22 x 4.14 cm. Fit all requested copies
-        // into the selected sheet with a consistent grid and safe margins.
-        // Fixed physical photo sizing: 3 columns on 4x6 and 5 columns on A4.
-        // Rows begin immediately at the top margin; do not vertically centre
-        // a short set of photos in the entire page (which wastes paper).
-        const cols = opt?.key === "a4" ? 5 : 3;
-        const margin = Math.round(dims[0] * 0.025);
-        const gap = Math.round(dims[0] * 0.012);
-        const cellW = (dims[0] - 2 * margin - (cols - 1) * gap) / cols;
-        const rows = Math.ceil(state.quantity / cols);
-        const maxPhotoH = (dims[1] - 2 * margin - (rows - 1) * gap) / rows;
-        const w = Math.min(cellW, maxPhotoH * photoRatio);
-        const h = w / photoRatio;
-        const crop = document.createElement("canvas"); crop.width = 644; crop.height = 828;
-        const cx = crop.getContext("2d"); cx.fillStyle = state.bg; cx.fillRect(0, 0, 644, 828);
-        const sx = img.width * state.trim.left / 100, sy = img.height * state.trim.top / 100;
-        const sw = img.width * (1 - (state.trim.left + state.trim.right) / 100), sh = img.height * (1 - (state.trim.top + state.trim.bottom) / 100);
-        const base = Math.max(644 / sw, 828 / sh), scale = base * state.zoom;
-        const iw = sw * scale, ih = sh * scale;
-        cx.save(); cx.beginPath(); cx.rect(0, 0, 644, 828); cx.clip();
-        applyEnhancement(cx);
-        cx.drawImage(img, sx, sy, sw, sh, (644 - iw) / 2 + state.panX, (828 - ih) / 2 + state.panY, iw, ih); cx.filter = "none"; cx.restore();
-        for (let i = 0; i < state.quantity; i++) {
-          const row = Math.floor(i / cols), col = i % cols;
-          const x = margin + col * (cellW + gap);
-          const y = margin + row * (h + gap);
-          sheetCtx.drawImage(crop, x, y, w, h);
-          sheetCtx.strokeStyle = "#cbd5e1"; sheetCtx.lineWidth = 3; sheetCtx.strokeRect(x, y, w, h);
+        const ctx = sheetCanvas.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, ...dims); ctx.imageSmoothingQuality = "high";
+        const crop = makeCanvas(W, H); paintPhoto(crop.getContext("2d"), false);
+        // Preserve existing sheet layout, dimensions, order, quantities and pricing.
+        const cols = opt.key === "a4" ? 5 : 3, margin = Math.round(dims[0] * .025), gap = Math.round(dims[0] * .012), cellW = (dims[0] - 2 * margin - (cols - 1) * gap) / cols, rows = Math.ceil(state.quantity / cols), maxPhotoH = (dims[1] - 2 * margin - (rows - 1) * gap) / rows, w = Math.min(cellW, maxPhotoH * photoRatio), h = w / photoRatio;
+        for (let i = 0; i < state.quantity; i++) { const row = Math.floor(i / cols), col = i % cols, x = margin + col * (cellW + gap), y = margin + row * (h + gap); ctx.drawImage(crop, x, y, w, h); ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h); }
+        $("q2pPassportPreviewNote").textContent = state.quantity + " photos · " + opt.label; resizeCanvas();
+      }
+      function resizeCanvas() {
+        if (!open()) return;
+        if (state.step === "edit") {
+          const well = $("q2pPassportCropWell"), w = Math.max(1, Math.min(330, well.clientWidth - 12, (well.clientHeight - 12) * W / H)); stage.style.width = w + "px"; stage.style.height = w * H / W + "px";
         }
-        $("q2pPassportPreviewNote").textContent = `${state.quantity} photos · ${opt?.label || "Sheet"} · Arranged from the top-left, row by row.`;
-        $("q2pPassportContinue").disabled = false;
+        if (state.step === "review") {
+          const well = $("q2pPassportSheetWell"), ratio = Math.min((well.clientWidth - 16) / sheetCanvas.width, (well.clientHeight - 16) / sheetCanvas.height);
+          if (ratio > 0) { sheetCanvas.style.width = Math.floor(sheetCanvas.width * ratio) + "px"; sheetCanvas.style.height = Math.floor(sheetCanvas.height * ratio) + "px"; }
+        }
       }
-      function renderSheet() { renderOptions(); renderQuantity(); drawSheet(); }
-      window.q2pPassportShowStep = step => {
-        if (step !== "upload" && !state.image) { message("Please upload a photo first.", "error"); step = "upload"; }
-        if (step === "review") { if (!state.cropConfirmed) { drawSheet(); } renderSheet(); }
-        ["upload", "edit", "review"].forEach(name => { const panel = $("q2pPassportStep" + name[0].toUpperCase() + name.slice(1)); panel.style.display = name === step ? (name === "upload" ? "block" : "grid") : "none"; });
-        const labels = document.querySelectorAll("#q2pPassportModal [aria-label='Studio steps'] span.rounded-full");
-        const active = step === "upload" ? 0 : step === "edit" ? 1 : 2;
-        labels.forEach((el, i) => { el.className = "rounded-full px-3 py-2 " + (i === active ? "bg-[#EEF2FF] text-[#211B8F]" : "bg-slate-100 text-slate-600"); });
-      };
-      function loadImageFile(file) {
-        if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) { message("Please choose a JPG, PNG or WebP photo.", "error"); return; }
-        const url = URL.createObjectURL(file), img = new Image();
-        img.onload = () => { URL.revokeObjectURL(url); state.image = img; state.file = file; state.foreground = null; state.enhanced = false; state.trim = { left: 0, right: 0, top: 0, bottom: 0 }; state.cropConfirmed = false;["Left", "Right", "Top", "Bottom"].forEach(k => $("q2pTrim" + k).value = 0); fitCrop(); drawSheet(); $("q2pPassportRemoveBg").disabled = false; window.q2pPassportShowStep("edit"); message("Photo added. Adjust the crop and background, then continue to your print preview.", "success"); };
-        img.onerror = () => { URL.revokeObjectURL(url); message("This image could not be opened. Please try another photo.", "error"); };
-        img.src = url;
+      if (typeof ResizeObserver !== "undefined") { const ro = new ResizeObserver(resizeCanvas); ro.observe($("q2pPassportCropWell")); ro.observe($("q2pPassportSheetWell")); } else window.addEventListener("resize", resizeCanvas);
+      function changeTab(tab) {
+        state.tab = tab;
+        root.querySelectorAll("[data-ps-tab]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.psTab === tab)));
+        root.querySelectorAll("[data-ps-panel]").forEach(el => el.hidden = el.dataset.psPanel !== tab);
+        if (tab !== "enhance" && state.compare) { state.compare = false; syncControls(); }
+        scheduleCrop(); requestAnimationFrame(resizeCanvas);
       }
-      $("q2pPassportInput").addEventListener("change", e => loadImageFile(e.target.files?.[0]));
-      $("q2pPassportSwatches").addEventListener("click", e => {
-        const b = e.target.closest("[data-bg]"); if (!b) return;
-        state.bg = b.dataset.bg;
-        $("q2pPassportSwatches").querySelectorAll("[data-bg]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-        drawCrop(); drawSheet();
+      root.querySelectorAll("[data-ps-tab]").forEach(b => b.addEventListener("click", () => changeTab(b.dataset.psTab)));
+      function showStep(next) {
+        if (state.exporting) return;
+        if (next !== "upload" && !state.image) { message("Pehle photo upload karein.", "error"); return; }
+        if (next === "review" && state.aiBusy) { message("BG removal complete hone dein, phir preview dekhein."); return; }
+        if (next === "upload" && state.step !== "upload") { generation++; aiJob++; state.aiBusy = false; state.loading = false; }
+        state.step = next; state.compare = false; state.pointers.clear(); state.dragStart = null; state.pinchStart = 0;
+        for (const name of ["upload", "edit", "review"]) $("q2pPassportStep" + name[0].toUpperCase() + name.slice(1)).hidden = name !== next;
+        const order = ["upload", "edit", "review"], idx = order.indexOf(next);
+        root.querySelectorAll("[data-ps-progress]").forEach(el => { const i = order.indexOf(el.dataset.psProgress); el.classList.toggle("active", i === idx); el.classList.toggle("done", i < idx); if (i === idx) el.setAttribute("aria-current", "step"); else el.removeAttribute("aria-current"); });
+        $("q2pPassportEditActions").hidden = next !== "edit"; $("q2pPassportReviewActions").hidden = next !== "review";
+        $("q2pPassportBody").scrollTop = 0; message();
+        if (next === "edit") { scheduleCrop(); }
+        if (next === "review") { renderOptions(); renderQuantity(); drawSheet(); }
+        syncControls(); requestAnimationFrame(resizeCanvas);
+      }
+      window.q2pPassportShowStep = showStep;
+      function goBack() { if (state.exporting) return; if (state.step === "review") showStep("edit"); else if (state.step === "edit") showStep("upload"); else window.q2pPassportClose(); }
+      $("q2pPassportBack").onclick = goBack; $("q2pPassportCloseBtn").onclick = () => window.q2pPassportClose();
+      $("q2pPassportNext").onclick = () => showStep("review");
+      window.q2pPassportConfirmCrop = () => showStep("review");
+      function decodeBlob(blob) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(blob), img = new Image(); img.onload = () => { URL.revokeObjectURL(url); resolve(img); }; img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Image decode failed")); }; img.src = url;
+        });
+      }
+      const toBlob = (c, type = "image/png", quality = .92) => new Promise((resolve, reject) => c.toBlob(b => b ? resolve(b) : reject(new Error("Image encode failed")), type, quality));
+      function deadline(promise, ms, label) {
+        let timer; return Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(label + " timed out")), ms); })]).finally(() => clearTimeout(timer));
+      }
+      function getModule() {
+        if (!modulePromise) {
+          const pending = import("https://esm.sh/@imgly/background-removal@1.5.5").catch(err => { if (modulePromise === pending) modulePromise = null; throw err; });
+          modulePromise = pending;
+        } return modulePromise;
+      }
+      function warmModule() {
+        const conn = navigator.connection;
+        if (conn?.saveData || /^(slow-2g|2g)$/.test(conn?.effectiveType || "")) return;
+        // Only the loader code is warmed. The model downloads only if AI is needed.
+        getModule().catch(() => { });
+      }
+      function resetAppearance() {
+        state.foreground = null; state.bgMode = "original"; state.bg = "#ffffff"; state.enhanced = false; state.compare = false; state.strength = 60; state.enhanceCache = null;
+        $("q2pPassportStrength").value = 60; syncSwatches(); resetEdges(); bgStatus("Plain background jaldi remove hoga; complex photo ke liye AI use karein.");
+      }
+      async function loadImageFile(file) {
+        if (!file || state.loading || state.exporting) return;
+        if (!/^image\/(jpeg|png|webp)$/i.test(file.type) && ! /\.(jpe?g|png|webp)$/i.test(file.name)) { message("JPG, PNG ya WebP photo chunein.", "error"); return; }
+        if (file.size > 30 * 1024 * 1024) { message("30 MB se chhoti photo chunein.", "error"); return; }
+        const token = ++generation; ++aiJob; state.aiBusy = false; state.loading = true; syncControls(); message("Photo ready ho rahi hai...");
+        try {
+          const img = await decodeBlob(file); if (!alive(token)) return;
+          const scale = Math.min(1, 2200 / Math.max(img.naturalWidth, img.naturalHeight)), c = makeCanvas(img.naturalWidth * scale, img.naturalHeight * scale), ctx = c.getContext("2d"); ctx.imageSmoothingQuality = "high"; ctx.drawImage(img, 0, 0, c.width, c.height);
+          state.image = c; resetAppearance(); changeTab("crop"); showStep("edit"); message("Photo add ho gayi. Crop, BG ya Enhance chunein.", "success");
+          if (file.type === "image/png" || file.type === "image/webp") {
+            const thumb = downsample(c, 120), pixels = thumb.getContext("2d").getImageData(0, 0, thumb.width, thumb.height).data; let transparent = 0;
+            for (let j = 3; j < pixels.length; j += 4)if (pixels[j] < 32) transparent++;
+            if (transparent > pixels.length / 4 * .10) { state.foreground = c; state.bgMode = "alpha"; bgStatus("Photo mein transparent background pehle se hai.", true); }
+          }
+          setTimeout(() => { if (alive(token)) warmModule(); }, 250);
+        } catch (err) { if (alive(token)) { console.warn("Passport photo decode error", err); message("Photo open nahi hui. Dusri photo try karein.", "error"); } }
+        finally { if (alive(token)) { state.loading = false; syncControls(); } }
+      }
+      for (const id of ["q2pPassportInput", "q2pPassportCamera"]) { $(id).addEventListener("change", e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) loadImageFile(f); }); }
+      const drop = $("q2pPassportDrop"); drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("drag-over"); }); drop.addEventListener("dragleave", () => drop.classList.remove("drag-over")); drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("drag-over"); if (e.dataTransfer?.files[0]) loadImageFile(e.dataTransfer.files[0]); });
+      function syncSwatches() {
+        $("q2pPassportCustomColor").value = state.bg;
+        root.querySelectorAll("[data-bg]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.bg.toLowerCase() === state.bg.toLowerCase())));
+      }
+      function setColor(value) {
+        if (!/^#[0-9a-f]{6}$/i.test(value)) return; state.bg = value; syncSwatches(); scheduleCrop();
+        if (!state.foreground && !state.aiBusy) bgStatus("Color select ho gaya. Background badalne ke liye Remove BG dabayein.");
+      }
+      $("q2pPassportSwatches").addEventListener("click", e => { const b = e.target.closest("[data-bg]"); if (b) setColor(b.dataset.bg); });
+      $("q2pPassportCustomColor").addEventListener("input", e => setColor(e.target.value));
+      function setForeground(canvas, kind) {
+        state.foreground = canvas; state.bgMode = kind; state.enhanceCache = null; state.compare = false; scheduleCrop(); syncControls();
+        bgStatus(kind === "ai" ? "AI background remove ho gaya. Color chunein aur edges check karein." : kind === "alpha" ? "Transparent background ready hai. Color chunein." : "Quick BG ready. Hair / edges check karein; zarurat ho to AI Refine karein.", true);
+      }
+      async function removeBackground(forceAI = false) {
+        if (!state.image || state.aiBusy || state.exporting) return;
+        // Existing results are reused for instant color changes.
+        if (!forceAI && state.foreground) { bgStatus("Background ready hai. Naya color chunein ya AI Refine karein.", true); return; }
+        const token = generation, job = ++aiJob, original = state.image; state.aiBusy = true; syncControls(); message(); bgStatus("Background check ho raha hai...");
+        try {
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          if (!alive(token, job)) return;
+          if (!forceAI) {
+            const quick = quickMask(original);
+            if (quick) { setForeground(quick.alreadyTransparent ? original : applyMask(original, quick.alpha), quick.alreadyTransparent ? "alpha" : "quick"); return; }
+          }
+          bgStatus("AI model load ho raha hai. Pehli baar download mein time lag sakta hai.");
+          let mod; const pending = getModule();
+          try { mod = await deadline(pending, 35000, "AI module"); } catch (err) { if (modulePromise === pending) modulePromise = null; throw err; }
+          if (!alive(token, job)) return;
+          const remove = typeof mod.removeBackground === "function" ? mod.removeBackground : mod.default;
+          if (typeof remove !== "function") throw new Error("AI engine unavailable");
+          // A small inference image saves decoding/matting work; apply its mask to the original.
+          const small = downsample(original, 1024), input = await toBlob(small, "image/png");
+          if (!alive(token, job)) return;
+          let lastUpdate = 0, progressText = "";
+          const blob = await deadline(remove(input, {
+            model: "small", output: { format: "image/png" }, progress: (key, current, total) => {
+              if (!alive(token, job) || !state.aiBusy || Date.now() - lastUpdate < 120) return; lastUpdate = Date.now();
+              const text = total > 0 && current >= 0 && current < total ? "AI assets load: " + Math.round(current / total * 100) + "% (current file)" : "AI photo process kar raha hai...";
+              if (text !== progressText) { progressText = text; bgStatus(text); }
+            }
+          }), 120000, "AI processing");
+          if (!alive(token, job)) return;
+          const result = await decodeBlob(blob); if (!alive(token, job)) return;
+          const ratio = result.naturalWidth / result.naturalHeight;
+          if (Math.abs(ratio - small.width / small.height) > .025) throw new Error("AI output aspect mismatch");
+          const alpha = makeCanvas(result.naturalWidth, result.naturalHeight), ctx = alpha.getContext("2d"); ctx.drawImage(result, 0, 0);
+          const probe = downsample(alpha, 100), pixels = probe.getContext("2d").getImageData(0, 0, probe.width, probe.height).data; let hidden = 0, visible = 0;
+          for (let i = 3; i < pixels.length; i += 4) { if (pixels[i] < 32) hidden++; if (pixels[i] > 180) visible++; }
+          if (hidden < probe.width * probe.height * .025 || visible < probe.width * probe.height * .08) throw new Error("AI mask invalid");
+          setForeground(applyMask(original, alpha), "ai");
+        } catch (err) {
+          if (alive(token, job)) { console.warn("Passport BG removal error", err); bgStatus(state.foreground ? "AI Refine nahi ho paaya. Quick result abhi bhi ready hai." : "AI load/processing nahi hui. Internet check karein aur dobara try karein."); message("BG removal complete nahi hui. Original photo safe hai.", "error"); }
+        } finally { if (alive(token, job)) { state.aiBusy = false; syncControls(); } }
+      }
+      window.q2pPassportRemoveBackground = () => removeBackground(false);
+      $("q2pPassportRemoveBg").onclick = () => removeBackground(false); $("q2pPassportRefineBg").onclick = () => removeBackground(true);
+      $("q2pPassportRestoreBg").onclick = () => { state.foreground = null; state.bgMode = "original"; state.enhanceCache = null; state.compare = false; bgStatus("Original background restore ho gaya."); scheduleCrop(); syncControls(); };
+      window.q2pPassportEnhancePhoto = () => { if (!state.image) return; state.enhanced = !state.enhanced; state.compare = false; state.enhanceCache = null; syncControls(); scheduleCrop(); message(state.enhanced ? "Natural photo enhancement ON." : "Original appearance restore ho gayi.", "success"); };
+      $("q2pPassportEnhance").onclick = window.q2pPassportEnhancePhoto;
+      $("q2pPassportStrength").addEventListener("input", e => {
+        state.strength = Number(e.target.value); state.compare = false; syncControls();
+        clearTimeout(enhanceTimer); enhanceTimer = setTimeout(() => { state.enhanceCache = null; scheduleCrop(); }, 90);
       });
-      function point(e) { const r = stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 644, y: (e.clientY - r.top) / r.height * 828 }; }
+      $("q2pPassportCompare").onclick = () => { state.compare = !state.compare; syncControls(); scheduleCrop(); };
+      function point(e) { const r = stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
       stage.addEventListener("dblclick", () => window.q2pPassportAutoFit());
       stage.addEventListener("pointerdown", e => {
-        stage.setPointerCapture(e.pointerId); state.pointers.set(e.pointerId, point(e));
+        if (!state.image) return; e.preventDefault(); stage.setPointerCapture(e.pointerId); state.pointers.set(e.pointerId, point(e));
         if (state.pointers.size === 1) state.dragStart = { point: point(e), panX: state.panX, panY: state.panY };
-        if (state.pointers.size === 2) { const pts = [...state.pointers.values()]; state.pinchStart = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); state.zoomStart = state.zoom; }
+        if (state.pointers.size === 2) { const [a, b] = [...state.pointers.values()]; state.pinchStart = Math.hypot(a.x - b.x, a.y - b.y); state.zoomStart = state.zoom; }
       });
       stage.addEventListener("pointermove", e => {
         if (!state.pointers.has(e.pointerId)) return;
         state.pointers.set(e.pointerId, point(e));
-        if (state.pointers.size === 1 && state.dragStart) { const p = point(e); state.panX = state.dragStart.panX + p.x - state.dragStart.point.x; state.panY = state.dragStart.panY + p.y - state.dragStart.point.y; state.cropConfirmed = false; drawCrop(); }
-        else if (state.pointers.size === 2) { const pts = [...state.pointers.values()], d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); if (state.pinchStart > 0) { state.zoom = Math.max(1, Math.min(4, state.zoomStart * d / state.pinchStart)); state.cropConfirmed = false; drawCrop(); } }
+        if (state.pointers.size === 1 && state.dragStart) { const p = point(e), s = state.dragStart; state.panX = s.panX + p.x - s.point.x; state.panY = s.panY + p.y - s.point.y; }
+        else if (state.pointers.size === 2 && state.pinchStart > 0) { const [a, b] = [...state.pointers.values()]; state.zoom = clamp(state.zoomStart * Math.hypot(a.x - b.x, a.y - b.y) / state.pinchStart, 1, 4); }
+        scheduleCrop();
       });
-      ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => stage.addEventListener(ev, e => { state.pointers.delete(e.pointerId); if (!state.pointers.size) state.dragStart = null; if (state.pointers.size < 2) state.pinchStart = 0; }));
-      ["Left", "Right", "Top", "Bottom"].forEach(k => $("q2pTrim" + k).addEventListener("input", e => { state.trim[k.toLowerCase()] = Number(e.target.value); state.cropConfirmed = false; drawCrop(); drawSheet(); }));
-      window.q2pPassportResetEdges = () => { state.trim = { left: 0, right: 0, top: 0, bottom: 0 };["Left", "Right", "Top", "Bottom"].forEach(k => $("q2pTrim" + k).value = 0); fitCrop(); drawSheet(); };
-      window.q2pPassportZoom = delta => { state.zoom = Math.max(1, Math.min(4, state.zoom + delta)); state.cropConfirmed = false; drawCrop(); drawSheet(); };
-      window.q2pPassportResetCrop = () => { fitCrop(); state.cropConfirmed = false; drawSheet(); message("Photo position reset. Adjust it again using the guide.", "info"); };
-      window.q2pPassportConfirmCrop = () => { state.cropConfirmed = true; drawSheet(); message("Crop saved. Continue when your photo looks right.", "success"); };
+      for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) stage.addEventListener(ev, e => {
+        state.pointers.delete(e.pointerId); state.pinchStart = 0;
+        if (state.pointers.size === 1) { const p = [...state.pointers.values()][0]; state.dragStart = { point: p, panX: state.panX, panY: state.panY }; } else state.dragStart = null;
+      });
+      for (const key of sides) $("q2pTrim" + key).addEventListener("input", e => { state.trim[key.toLowerCase()] = Number(e.target.value); $("q2pTrim" + key + "Value").textContent = e.target.value + "%"; scheduleCrop(); });
+      function clearState() {
+        generation++; aiJob++; clearTimeout(enhanceTimer); if (renderFrame) cancelAnimationFrame(renderFrame); renderFrame = 0; state = fresh();
+        cropCtx.clearRect(0, 0, W, H); sheetCanvas.width = 600; sheetCanvas.height = 900;
+        $("q2pPassportInput").value = ""; $("q2pPassportCamera").value = "";
+      }
       window.q2pPassportOpen = () => {
         const cfg = window.q2pPassportConfig;
-        if (!cfg?.enabled || !cfg.options?.length) { window.q2pToast?.("Passport Photo service is not available at this shop.", "error"); return; }
-        state.selected = cfg.options.find(o => o.key === "4x6")?.key || cfg.options[0].key;
-        state.quantity = 3; state.image = null; state.file = null; state.foreground = null; state.enhanced = false; const enhanceBtn = $("q2pPassportEnhance"); if (enhanceBtn) { enhanceBtn.textContent = "✨ Enhance photo"; enhanceBtn.setAttribute("aria-pressed", "false"); } state.trim = { left: 0, right: 0, top: 0, bottom: 0 }; $("q2pPassportInput").value = ""; renderOptions(); renderQuantity(); drawCrop(); drawSheet(); window.q2pPassportShowStep("upload");
-        $("q2pPassportModal").classList.add("open"); $("q2pPassportModal").setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+        if (!cfg?.enabled || !cfg.options?.length) { window.q2pToast?.("Is shop par Passport Photo service available nahi hai.", "error"); return; }
+        if (typeof ensureUploadAllowed === "function" && !ensureUploadAllowed()) return;
+        if (open()) return;
+        clearState(); state.selected = cfg.options.find(o => o.key === "4x6")?.key || cfg.options[0].key; state.quantity = baseQuantity(selectedOption());
+        oldOverflow = document.body.style.overflow; document.body.style.overflow = "hidden"; root.classList.add("open"); root.setAttribute("aria-hidden", "false");
+        resetAppearance(); changeTab("crop"); showStep("upload"); $("q2pPassportTitle").focus();
       };
-      window.q2pPassportClose = () => { $("q2pPassportModal").classList.remove("open"); $("q2pPassportModal").setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
-      let backgroundRemovalModulePromise = null;
-      window.q2pPassportRemoveBackground = async () => {
-        if (!state.image) { message("Upload a photo before removing its background.", "error"); return; }
-        if (state.aiBusy) return;
-        const btn = $("q2pPassportRemoveBg"); state.aiBusy = true; btn.disabled = true;
-        btn.innerHTML = '<span class="inline-flex items-center gap-2"><span class="q2p-passport-loader"></span> Preparing background removal…</span>';
-        btn.setAttribute("aria-busy", "true");
-        try {
-          // Cache the imported module so repeat removals do not reload the library.
-          backgroundRemovalModulePromise ||= import("https://esm.sh/@imgly/background-removal@1.5.5");
-          const mod = await backgroundRemovalModulePromise;
-          const blob = await mod.removeBackground(state.file, {
-            model: "small",
-            output: { format: "image/png" },
-            progress: (key, current, total) => {
-              if (total > 0) {
-                const pct = Math.min(99, Math.round(current / total * 100));
-                btn.innerHTML = `<span class="inline-flex items-center gap-2"><span class="q2p-passport-loader"></span> Removing background… ${pct}%</span>`;
-              }
-            }
-          });
-          const url = URL.createObjectURL(blob), img = new Image();
-          await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
-          URL.revokeObjectURL(url); state.foreground = img; drawCrop(); drawSheet();
-          message("Background removed. Select a background colour and adjust your crop.", "success");
-        } catch (err) { console.error("Passport AI background removal failed:", err); message("AI background removal could not complete. Check your internet connection and try again. You can still crop and prepare the photo manually.", "error"); }
-        finally { state.aiBusy = false; btn.disabled = false; btn.textContent = "✨ Remove background (Free)"; }
+      window.q2pPassportClose = () => {
+        if (!open() || state.exporting) return;
+        root.classList.remove("open"); root.setAttribute("aria-hidden", "true"); document.body.style.overflow = oldOverflow; clearState();
       };
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && open()) { goBack(); } });
+      // Retain the existing print integration, shop pricing and normal file processing.
       window.q2pPassportUseSheet = async () => {
-        const opt = selectedOption(), img = imageSource();
-        if (!img || !opt) { message("Upload a photo and select an available sheet size.", "error"); return; }
-        const btn = $("q2pPassportContinue"); btn.disabled = true; btn.textContent = "Preparing print sheet…";
+        const opt = selectedOption();
+        if (state.exporting || state.aiBusy || !state.image || !opt) return;
+        if (typeof ensureUploadAllowed === "function" && !ensureUploadAllowed()) { window.q2pPassportClose(); return; }
+        state.exporting = true; syncControls(); const btn = $("q2pPassportContinue"); btn.textContent = "Print sheet ready ho rahi hai...";
         try {
-          drawSheet();
-          const blob = await new Promise(resolve => sheetCanvas.toBlob(resolve, "image/jpeg", 0.96));
-          if (!blob) throw new Error("Could not export the sheet image.");
-          const file = new File([blob], `passport-photo-${opt.key}.jpg`, { type: "image/jpeg", lastModified: Date.now() });
-          const input = document.getElementById("fileInput");
-          const transfer = new DataTransfer(); transfer.items.add(file); input.files = transfer.files;
-          const baseQty = opt.key === "4x6" ? 3 : 6;
-          const totalPrice = Math.round((opt.price * state.quantity / baseQty) * 100) / 100;
-          window.q2pPassportOrder = { price: totalPrice, sheet: opt.key, quantity: state.quantity, basePrice: opt.price, baseQuantity: baseQty };
-          window.q2pPassportInjecting = true;
-          window.q2pPassportClose();
-          try { await handleFileSelection({ target: input }); }
+          drawSheet(); const blob = await toBlob(sheetCanvas, "image/jpeg", .96);
+          const file = new File([blob], "passport-photo-" + opt.key + ".jpg", { type: "image/jpeg", lastModified: Date.now() });
+          const order = { price: cost(opt), sheet: opt.key, quantity: state.quantity, basePrice: opt.price, baseQuantity: baseQuantity(opt) };
+          const entry = { file, pages: 1, copies: 1, removedPages: [], uploaded: false, storagePath: null, jobId: null };
+          const check = checkRequestedPrintLimit([...filesList, entry]); if (!check.allowed) { message(check.message, "error"); return; }
+          // Generated sheet is already a validated JPG; bypass stale format-picker state,
+          // but still use the original ordinary print file-processing pipeline.
+          const priorOrder = window.q2pPassportOrder;
+          window.q2pPassportOrder = order; window.q2pPassportInjecting = true;
+          try { hideUploadError(); await processSelectedFiles([file], null); }
+          catch (err) { window.q2pPassportOrder = priorOrder; throw err; }
           finally { window.q2pPassportInjecting = false; }
+          if (!filesList.some(x => x.file === file)) { window.q2pPassportOrder = priorOrder; message("Print sheet add nahi hui. Shop limit check karein.", "error"); return; }
           if (typeof updateTotal === "function") updateTotal();
-          btn.textContent = "Confirm sheet & continue →";
-        } catch (err) { console.error(err); message("The print sheet could not be prepared. Please try again.", "error"); }
-        finally { btn.disabled = false; }
+          state.exporting = false; window.q2pPassportClose();
+        } catch (err) { console.error("Passport sheet export:", err); message("Print sheet ready nahi hui. Dobara try karein.", "error"); }
+        finally { state.exporting = false; btn.textContent = "Print ke liye aage badhein →"; syncControls(); }
       };
-      $("q2pPassportRemoveBg").disabled = true;
-      $("q2pPassportInput").addEventListener("change", () => { $("q2pPassportRemoveBg").disabled = !state.image; });
+      $("q2pPassportContinue").onclick = window.q2pPassportUseSheet;
+      syncControls();
     })();
 
   </script>
