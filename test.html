@@ -4224,6 +4224,690 @@
         transition: none !important;
       }
     }
+
+
+
+    /* Quick2Print: compact service home and focused photo editor. */
+    body:has(#step1:not(.hidden))>header {
+      min-height: 65px !important;
+      padding: 9px clamp(12px, 3vw, 26px) !important;
+    }
+
+    body:has(#step1:not(.hidden))>header img {
+      max-height: 45px !important;
+      width: auto !important;
+    }
+
+    body:has(#step1:not(.hidden)) #shopIdDisplay {
+      background: #211b8f !important;
+      box-shadow: none;
+      border-radius: 12px;
+    }
+
+    #step1 .q2p-flow-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 5px !important;
+      margin: 0 0 13px !important;
+      padding: 6px;
+      list-style: none;
+      border: 1px solid #e1e5f4;
+      border-radius: 16px;
+      background: #f8f9fd;
+      box-shadow: 0 2px 10px #211b8f06;
+    }
+
+    #step1 .q2p-flow-track .q2p-step {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      min-width: 0;
+      gap: 7px !important;
+      padding: 9px 5px;
+      min-height: 54px;
+      border-radius: 11px;
+      color: #68758f;
+      border: 1px solid transparent;
+    }
+
+    #step1 .q2p-flow-track .q2p-step span {
+      width: 32px !important;
+      height: 32px !important;
+      flex-shrink: 0;
+      border-radius: 9px;
+      color: #63718e;
+      background: #e9edf6;
+      box-shadow: none;
+      animation: none;
+    }
+
+    #step1 .q2p-flow-track .q2p-step svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    #step1 .q2p-flow-track .q2p-step b {
+      font-size: clamp(11px, 1.35vw, 14px) !important;
+      font-weight: 650;
+      white-space: normal !important;
+    }
+
+    #step1 .q2p-flow-track .q2p-step.is-active {
+      color: #211b8f;
+      background: #eeefff;
+      border-color: #d6dafa;
+    }
+
+    #step1 .q2p-flow-track .q2p-step.is-active span {
+      background: #211b8f;
+      color: #fff;
+    }
+
+    #step1 .q2p-flow-track .q2p-step.is-active b:after {
+      display: none;
+    }
+
+    #step1 label[for="fileInput"] {
+      min-height: 280px !important;
+      padding: 23px 18px !important;
+      border-radius: 19px !important;
+      border-color: #c8d1f0 !important;
+      background: linear-gradient(145deg, #f6f8ff, #fff) !important;
+    }
+
+    #step1 .q2p-upload-cloud {
+      background: #e7e9ff;
+      color: #211b8f;
+      width: 70px;
+      height: 70px;
+      margin-bottom: 10px;
+    }
+
+    #step1 .q2p-upload-cloud svg {
+      width: 52px;
+      height: 52px;
+    }
+
+    #step1 .q2p-choose-button {
+      background: #211b8f;
+      box-shadow: 0 5px 14px #211b8f24;
+      border-radius: 12px;
+    }
+
+    #step1 .q2p-upload-title {
+      color: #17165a;
+    }
+
+    #step1 .q2p-or {
+      margin: 10px 0;
+    }
+
+    #step1 .q2p-format-strip {
+      margin-top: 10px;
+    }
+
+    #step1 .q2p-idcard-entry,
+    #step1 .q2p-photo-entry:not(.hidden) {
+      display: flex !important;
+      flex-direction: row;
+      align-items: center !important;
+      justify-content: flex-start;
+      width: 100% !important;
+      margin: 8px 0 0 !important;
+      padding: 10px 13px !important;
+      gap: 10px !important;
+      text-align: left !important;
+      border: 1px solid #dce2f3 !important;
+      background: #fff !important;
+      border-radius: 13px !important;
+      box-shadow: 0 2px 8px #211b8f07;
+    }
+
+    #step1 .q2p-idcard-entry>span:nth-child(2),
+    #step1 .q2p-photo-entry>span:nth-child(2) {
+      flex: 1 !important;
+      width: auto;
+      min-width: 0;
+    }
+
+    #step1 .q2p-idcard-entry>span:last-child,
+    #step1 .q2p-photo-entry>span:last-child {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    #q2pPassportEntry.hidden {
+      display: none !important;
+    }
+
+    @media (max-width:600px) {
+      body:has(#step1:not(.hidden))>header {
+        min-height: 52px !important;
+        padding: 6px 10px !important;
+      }
+
+      body:has(#step1:not(.hidden))>header img {
+        max-height: 38px !important;
+      }
+
+      #step1 .q2p-flow-track {
+        padding: 4px;
+        gap: 3px !important;
+        margin-bottom: 9px !important;
+      }
+
+      #step1 .q2p-flow-track .q2p-step {
+        flex-direction: column;
+        gap: 4px !important;
+        padding: 5px 2px;
+        min-height: 57px;
+      }
+
+      #step1 .q2p-flow-track .q2p-step span {
+        width: 27px !important;
+        height: 27px !important;
+      }
+
+      #step1 .q2p-flow-track .q2p-step svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      #step1 .q2p-flow-track .q2p-step b {
+        font-size: 10px !important;
+      }
+
+      #step1 label[for="fileInput"] {
+        min-height: 0 !important;
+        padding: 17px 10px 13px !important;
+      }
+
+      #step1 .q2p-or,
+      #step1 .q2p-drop-zone {
+        display: none !important;
+      }
+
+      #step1 .q2p-idcard-entry>span:first-child,
+      #step1 .q2p-photo-entry>span:first-child {
+        width: 40px !important;
+        height: 40px !important;
+      }
+
+      #step1 .q2p-idcard-entry>span:nth-child(2)>span:last-child,
+      #step1 .q2p-photo-entry>span:nth-child(2)>span:last-child {
+        font-size: 10px !important;
+      }
+    }
+
+    #q2pPassportModal .ps-header {
+      background: #211b8f;
+      border: 0;
+    }
+
+    #q2pPassportModal .ps-header h2 {
+      color: white;
+    }
+
+    #q2pPassportModal .ps-icon-btn {
+      background: #ffffff13;
+      border-color: #ffffff30;
+      color: #fff;
+    }
+
+    #q2pPassportModal .ps-progress {
+      padding-bottom: 3px;
+      background: #fff;
+    }
+
+    #q2pPassportModal .ps-photo-area,
+    #q2pPassportModal .ps-options {
+      border-radius: 14px;
+      box-shadow: 0 2px 8px #211b8f06;
+    }
+
+    #q2pPassportModal .ps-preview-well {
+      background: #edf0f8;
+      background-image: radial-gradient(#d9deeb 0.7px, transparent .7px);
+      background-size: 13px 13px;
+    }
+
+    #q2pPassportModal .ps-position-state {
+      flex-shrink: 0;
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #211b8f;
+      background: #eeefff;
+    }
+
+    #q2pPassportModal .ps-position-state[data-locked="true"] {
+      color: #22643c;
+      background: #eaf6ee;
+    }
+
+    #q2pPassportModal .ps-position-state[data-locked="true"]:before {
+      content: "✓ ";
+    }
+
+    #q2pPassportModal .q2p-passport-stage[data-locked="true"],
+    #q2pPassportModal .q2p-passport-stage[data-locked="true"] canvas {
+      touch-action: pan-y;
+      cursor: default;
+    }
+
+    #q2pPassportModal .ps-ai-notice {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: none;
+      font-size: 11px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: #65708b;
+      background: #f5f6fc;
+      border: 1px solid #eaedf7;
+      border-radius: 9px;
+      padding: 7px 8px;
+      overflow-wrap: anywhere;
+    }
+
+    #q2pPassportModal .ps-ai-signal {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+      border-radius: 50%;
+      background: #929bb1;
+    }
+
+    #q2pPassportModal .ps-ai-notice[data-state="busy"] {
+      color: #211b8f;
+      background: #eeefff;
+      border-color: #d9dcfa;
+    }
+
+    #q2pPassportModal .ps-ai-notice[data-state="busy"] .ps-ai-signal {
+      width: 12px;
+      height: 12px;
+      flex-basis: 12px;
+      background: transparent;
+      border: 2px solid #b5bbef;
+      border-top-color: #211b8f;
+      animation: ps-spin .85s linear infinite;
+    }
+
+    #q2pPassportModal .ps-ai-notice[data-state="success"] {
+      color: #22643c;
+      background: #ebf8ef;
+      border-color: #d3eddb;
+    }
+
+    #q2pPassportModal .ps-ai-notice[data-state="success"] .ps-ai-signal {
+      background: #2a9c58;
+    }
+
+    #q2pPassportModal .ps-ai-notice[data-state="error"] {
+      color: #a62e36;
+      background: #fff0f1;
+      border-color: #f2cbd0;
+    }
+
+    #q2pPassportModal .ps-ai-notice[data-state="error"] .ps-ai-signal {
+      background: #c63b46;
+    }
+
+    #q2pPassportModal .ps-tabbar {
+      background: #f0f2f8;
+      padding: 3px;
+      border-radius: 11px;
+    }
+
+    #q2pPassportModal .ps-tabbar button {
+      background: transparent;
+      border-color: transparent;
+      min-height: 38px;
+      gap: 5px;
+      border-radius: 8px;
+      color: #65708b;
+    }
+
+    #q2pPassportModal .ps-tabbar button[aria-pressed="true"] {
+      background: #fff;
+      color: #211b8f;
+      border-color: #d6daf4;
+      box-shadow: 0 1px 4px #211b8f12;
+    }
+
+    #q2pPassportModal .ps-tabbar svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    #q2pPassportModal .ps-crop-tools {
+      background: #f7f8fc;
+      border: 1px solid #e6e9f4;
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #q2pPassportModal .ps-crop-tools .ps-sub {
+      margin: 0;
+      text-align: center;
+    }
+
+    #q2pPassportModal .ps-crop-next {
+      color: #211b8f;
+      border-color: #d6daf4;
+      background: #f3f4ff;
+      justify-content: space-between;
+    }
+
+    #q2pPassportModal .ps-ai-refine {
+      background: #211b8f;
+      border-color: #211b8f;
+      color: white;
+      font-weight: 800;
+    }
+
+    #q2pPassportModal .ps-ai-refine:disabled {
+      opacity: .8;
+    }
+
+    #q2pPassportModal .ps-ai-refine .ps-loader {
+      border-color: #ffffff55;
+      border-top-color: white;
+    }
+
+    @media (max-width:700px) {
+      #q2pPassportModal .ps-photo-area {
+        min-height: 185px;
+      }
+
+      #q2pPassportModal .ps-tabbar button {
+        font-size: 11px;
+      }
+
+      #q2pPassportModal .ps-ai-notice {
+        padding: 5px 7px;
+        font-size: 10px;
+      }
+
+      #q2pPassportModal .ps-tabbar svg {
+        width: 15px;
+        height: 15px;
+      }
+    }
+
+    @media (max-height:640px) and (max-width:700px) {
+      #q2pPassportModal .ps-photo-area {
+        min-height: 175px;
+      }
+
+      #q2pPassportModal .ps-photo-head .ps-sub {
+        display: block;
+        font-size: 10px;
+      }
+
+      #q2pPassportModal .ps-crop-tools {
+        padding: 5px;
+        gap: 4px;
+      }
+
+      #q2pPassportModal .ps-tabbar button {
+        min-height: 32px;
+        padding: 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      #q2pPassportModal .ps-ai-signal {
+        animation: none !important;
+      }
+    }
+
+
+
+    /* Passport order: friendly quantity cards and colour-only checkout. */
+    #q2pPassportModal .ps-quantity-section {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    #q2pPassportModal .ps-quantity-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    #q2pPassportModal .ps-quantity-title h3 {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    #q2pPassportModal .ps-quantity-title>span {
+      flex-shrink: 0;
+      color: #647084;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    #q2pPassportModal .ps-quantity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    #q2pPassportModal .ps-quantity-grid[data-count="1"] {
+      grid-template-columns: 1fr;
+    }
+
+    #q2pPassportModal .ps-quantity-grid[data-count="2"],
+    #q2pPassportModal .ps-quantity-grid[data-count="4"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #q2pPassportModal .ps-quantity-card {
+      position: relative;
+      min-width: 0;
+      min-height: 69px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1px 4px;
+      padding: 7px 9px;
+      border: 1.5px solid #e0e3f0;
+      border-radius: 11px;
+      background: #fff;
+      color: #211b8f;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    #q2pPassportModal .ps-quantity-number {
+      font-family: Outfit, Inter, sans-serif;
+      font-size: 23px;
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    #q2pPassportModal .ps-quantity-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #65708b;
+    }
+
+    #q2pPassportModal .ps-quantity-amount {
+      grid-column: 1/-1;
+      font-size: 13px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #q2pPassportModal .ps-quantity-card[aria-pressed="true"] {
+      color: #fff;
+      background: linear-gradient(135deg, #211b8f, #3933b7);
+      border-color: #211b8f;
+      box-shadow: 0 3px 10px #211b8f20;
+    }
+
+    #q2pPassportModal .ps-quantity-card[aria-pressed="true"] .ps-quantity-label {
+      color: #e4e5ff;
+    }
+
+    #q2pPassportModal .ps-quantity-card[aria-pressed="true"]::after {
+      content: "✓";
+      position: absolute;
+      right: 5px;
+      top: 4px;
+      color: #211b8f;
+      background: #ffbf19;
+      border-radius: 50%;
+      width: 15px;
+      height: 15px;
+      text-align: center;
+      line-height: 15px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    #q2pPassportModal .ps-quantity-card[aria-pressed="true"] .ps-quantity-label {
+      padding-right: 10px;
+    }
+
+    #q2pPassportModal .ps-quantity-card:focus-visible {
+      outline: 2px solid #211b8f;
+      outline-offset: 2px;
+    }
+
+    #q2pPassportModal .ps-quantity-card:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    #q2pPassportModal .ps-quantity-total {
+      background: linear-gradient(110deg, #ffdb76, #ffb800);
+      border: 1px solid #f1ba38;
+      color: #211b8f;
+    }
+
+    #q2pPassportModal .ps-quantity-total .ps-sub {
+      color: #514183;
+    }
+
+    #q2pPassportModal .ps-choice {
+      position: relative;
+    }
+
+    #q2pPassportModal .ps-choice[aria-pressed="true"]::after {
+      content: "✓";
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      color: #211b8f;
+      font-weight: 800;
+    }
+
+    #q2pPassportModal .ps-choice[aria-pressed="true"] {
+      padding-right: 26px;
+    }
+
+    #checkoutPrintTabs.passport-colour-only {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #checkoutPrintTabs.passport-colour-only label>div {
+      justify-content: flex-start;
+      padding-inline: 11px;
+    }
+
+    .q2p-colour-required {
+      margin-left: auto;
+      color: #22643c;
+      background: #e6f7eb;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .q2p-colour-note {
+      font-size: 11px;
+      line-height: 1.35;
+      color: #65708b;
+      margin-top: 5px;
+    }
+
+    @media(max-width:700px) {
+      #q2pPassportModal .ps-quantity-title h3 {
+        font-size: 13px;
+      }
+
+      #q2pPassportModal .ps-quantity-card {
+        min-height: 58px;
+        padding: 5px 7px;
+      }
+
+      #q2pPassportModal .ps-quantity-number {
+        font-size: 20px;
+      }
+
+      #q2pPassportModal .ps-quantity-amount {
+        font-size: 12px;
+      }
+
+      #q2pPassportModal .ps-quantity-total {
+        padding: 8px 10px;
+      }
+
+      #q2pPassportModal .ps-review-grid .ps-options {
+        gap: 7px;
+      }
+
+      #q2pPassportModal .ps-review-grid .ps-photo-area {
+        min-height: 145px;
+      }
+    }
+
+    @media(max-width:360px) {
+      #q2pPassportModal .ps-quantity-grid {
+        gap: 4px;
+      }
+
+      #q2pPassportModal .ps-quantity-card {
+        grid-template-columns: 1fr;
+        min-height: 64px;
+        padding: 5px 6px;
+      }
+
+      #q2pPassportModal .ps-quantity-label {
+        margin-top: -3px;
+      }
+    }
+
+    @media(max-height:640px) and (max-width:700px) {
+      #q2pPassportModal .ps-review-grid .ps-photo-area {
+        min-height: 128px;
+      }
+
+      #q2pPassportModal .ps-review-grid .ps-sheet-well {
+        min-height: 85px;
+      }
+
+      #q2pPassportModal .ps-quantity-card {
+        min-height: 52px;
+      }
+
+      #q2pPassportModal .ps-quantity-section {
+        gap: 5px;
+      }
+    }
   </style>
 </head>
 
@@ -4333,17 +5017,28 @@
         </div>
       </div>
 
-      <div class="q2p-steps" aria-label="Print process">
-        <div class="q2p-step is-active">
-          <span>1</span><b>Upload Files</b>
-        </div>
-        <i aria-hidden="true">→</i>
-        <div class="q2p-step"><span>2</span><b>Set Options</b></div>
-        <i aria-hidden="true">→</i>
-        <div class="q2p-step"><span>3</span><b>Payment</b></div>
-        <i aria-hidden="true">→</i>
-        <div class="q2p-step"><span>4</span><b>Print</b></div>
-      </div>
+      <ol class="q2p-steps q2p-flow-track" aria-label="Print process">
+        <li class="q2p-step is-active" aria-current="step"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 18H5a4 4 0 0 1-.6-8A7 7 0 0 1 18 8.5a4.75 4.75 0 0 1 0 9.5h-2M12 20V10m-4 4 4-4 4 4" />
+            </svg></span><b>Upload</b></li>
+        <li class="q2p-step"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 7h6m4 0h6M4 17h3m4 0h9" />
+              <circle cx="12" cy="7" r="2" />
+              <circle cx="9" cy="17" r="2" />
+            </svg></span><b>Options</b></li>
+        <li class="q2p-step"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="6" width="18" height="13" rx="3" />
+              <path d="M3 10h18M7 15h4" />
+            </svg></span><b>Payment</b></li>
+        <li class="q2p-step"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" />
+              <path d="M7 14h10v7H7zM17 12h.01" />
+            </svg></span><b>Print</b></li>
+      </ol>
 
       <!-- Upload Card: refreshed to match the supplied Quick2Print reference -->
       <label for="fileInput"
@@ -4358,16 +5053,14 @@
               stroke-linejoin="round" />
           </svg>
         </span>
-        <span class="q2p-upload-title">Tap to Upload Your Files</span>
-        <span class="q2p-upload-subtitle">Select files from your phone or computer</span>
+        <span class="q2p-upload-title">Apni files print karein</span>
+        <span class="q2p-upload-subtitle">Phone ya computer se files chunein</span>
         <span class="q2p-choose-button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h1Z" fill="currentColor"
               opacity=".22" />
             <path d="M14 3v5h5M12 11v7m-3.5-3.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" />
           </svg>Choose Files <span aria-hidden="true">→</span></span>
-        <span class="q2p-hand-upload-hint"><span aria-hidden="true">☝️</span> Yahan click karke upload
-          karein</span>
         <span class="q2p-or"><span></span>OR<span></span></span>
         <span class="q2p-drop-zone"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
             <path d="M13 5h15l9 9v26a3 3 0 0 1-3 3H13a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" stroke="currentColor"
@@ -4500,16 +5193,18 @@
           <p id="paperSizeHint" class="hidden q2p-paper-hint" aria-live="polite"></p>
           <div class="q2p-print-type">
             <h3>Print type</h3>
-            <div class="q2p-print-tabs" role="radiogroup" aria-label="Print type">
+            <div id="checkoutPrintTabs" class="q2p-print-tabs" role="radiogroup" aria-label="Print type">
               <label>
                 <input type="radio" name="colorType" value="BW" class="sr-only" onchange="updateTotal()" />
                 <div><span class="q2p-mode-mark bw"></span>Black &amp; White</div>
               </label>
               <label>
                 <input type="radio" name="colorType" value="Color" class="sr-only" checked onchange="updateTotal()" />
-                <div><span class="q2p-mode-mark colour"></span>Colour</div>
+                <div><span class="q2p-mode-mark colour"></span>Colour <span id="passportColourCheck"
+                    class="hidden q2p-colour-required">✓ Auto</span></div>
               </label>
             </div>
+            <p id="passportColourNote" class="hidden q2p-colour-note" aria-live="polite"></p>
           </div>
         </section>
       </div>
@@ -4939,6 +5634,7 @@
 
     // Shop-controlled customer options from public.shops.
     let shopPrinterType = "BW_COLOR"; // BW | BW_COLOR
+    let passportColourLocked = false, previousNormalColour = "Color";
     let shopPaymentMethod = "BOTH"; // UPI | CASH | BOTH
 
     // Subscription / upload-limit state
@@ -5761,7 +6457,7 @@
         // Load separately configured shop-specific quantity prices.
         window.q2pPassportConfig = await loadPassportConfig(shop);
         const passportEntry = document.getElementById("q2pPassportEntry");
-        if (passportEntry) passportEntry.classList.toggle("hidden", !(window.q2pPassportConfig.enabled && window.q2pPassportConfig.options.length));
+        if (passportEntry) passportEntry.classList.toggle("hidden", !(window.q2pPassportConfig.enabled && window.q2pPassportConfig.options.length && String(shop.printer_type || "BW_COLOR").trim().toUpperCase() !== "BW"));
 
         // ------------------------------------------------------
         // 1. SHOP STATUS VALIDATION
@@ -6454,6 +7150,7 @@
 
       filesList.splice(index, 1);
       syncOrderPaperSize();
+      syncPassportColourMode();
 
       if (filesList.length === 0) {
         document.getElementById("step2").classList.add("hidden");
@@ -6493,11 +7190,47 @@
     // Color -> shops.color_price
     // ============================================================
 
+    function hasPassportPrint() { return filesList.some(item => !!item.passportPhoto); }
+
+    function syncPassportColourMode() {
+      const bw = document.querySelector('input[name="colorType"][value="BW"]');
+      const colour = document.querySelector('input[name="colorType"][value="Color"]');
+      if (!bw || !colour) return;
+      const forceColour = hasPassportPrint();
+      const tabs = document.getElementById("checkoutPrintTabs");
+      const bwLabel = bw.closest("label");
+      const note = document.getElementById("passportColourNote");
+      const check = document.getElementById("passportColourCheck");
+      if (forceColour) {
+        if (!passportColourLocked) previousNormalColour = bw.checked ? "BW" : "Color";
+        passportColourLocked = true;
+        bw.disabled = true; bw.checked = false;
+        colour.checked = true; colour.disabled = shopPrinterType === "BW";
+        if (note) {
+          note.textContent = shopPrinterType === "BW"
+            ? "Is shop par Colour printer available nahi hai. Passport Photo print nahi ho sakta."
+            : filesList.some(item => !item.passportPhoto)
+              ? "Passport Photo ke saath poora order Colour mein print hoga. B&W files ke liye alag order banayein."
+              : "Passport Photo ke liye Colour automatically selected hai.";
+        }
+      } else {
+        bw.disabled = false; colour.disabled = shopPrinterType === "BW";
+        if (passportColourLocked) {
+          const next = shopPrinterType === "BW" ? "BW" : previousNormalColour;
+          bw.checked = next === "BW"; colour.checked = next === "Color";
+        }
+        passportColourLocked = false;
+      }
+      if (bwLabel) bwLabel.classList.toggle("hidden", forceColour);
+      if (tabs) tabs.classList.toggle("passport-colour-only", forceColour);
+      if (check) check.classList.toggle("hidden", !forceColour);
+      if (note) note.classList.toggle("hidden", !forceColour);
+    }
+
     function getSelectedColorType() {
-      return (
-        document.querySelector('input[name="colorType"]:checked')?.value ||
-        (shopPrinterType === "BW" ? "BW" : "Color")
-      );
+      if (hasPassportPrint()) return "Color";
+      return document.querySelector('input[name="colorType"]:checked')?.value ||
+        (shopPrinterType === "BW" ? "BW" : "Color");
     }
 
     function getSelectedPrintPrice() {
@@ -6529,6 +7262,7 @@
 
     function updateTotal() {
       syncOrderPaperSize();
+      syncPassportColourMode();
       const { totalPages, pricePerPage, total, hasPassport, mixed } = calculateTotals();
       const summary = document.getElementById("checkoutPrintCount");
       if (summary) summary.textContent = totalPages + (totalPages === 1 ? " print" : " prints");
@@ -6791,15 +7525,14 @@
       // Everything that can throw lives INSIDE the try block, so any
       // error is caught and the payment buttons are re-enabled.
       try {
-        const colorInput = document.querySelector(
-          'input[name="colorType"]:checked',
-        );
-
-        if (!colorInput) {
-          throw new Error("Please select a print type.");
+        syncPassportColourMode();
+        if (hasPassportPrint() && shopPrinterType === "BW") {
+          throw new Error("Is shop par Colour printer available nahi hai. Passport Photo print ke liye Colour printer chahiye.");
         }
-
-        const colorType = colorInput.value;
+        const colorInput = document.querySelector('input[name="colorType"]:checked');
+        if (!colorInput) throw new Error("Please select a print type.");
+        // Enforce at payment submission too, not just via the radio UI.
+        const colorType = getSelectedColorType();
 
         if (colorType === "Color" && shopPrinterType === "BW") {
           showStep2Error(
@@ -7272,6 +8005,7 @@
       processingTimers = [];
 
       filesList = [];
+      passportColourLocked = false; previousNormalColour = "Color";
 
       pdfEditorState = {
         fileIndex: -1,
@@ -7407,52 +8141,55 @@
             <div class="ps-photo-head">
               <div>
                 <h3>Photo preview</h3>
-                <p class="ps-sub">Drag ya pinch karke position set karein.</p>
-              </div><small>3.22 × 4.14 cm</small>
+                <p class="ps-sub">3.22 × 4.14 cm</p>
+              </div>
+              <span id="q2pPassportPositionState" class="ps-position-state" data-locked="false">Crop mode</span>
+            </div>
+            <div id="q2pPassportAiNotice" class="ps-ai-notice" data-state="idle" role="status" aria-live="polite">
+              <span class="ps-ai-signal" aria-hidden="true"></span><span id="q2pPassportBgStatus">AI Refine photo upload
+                ke baad auto-start hoga.</span>
             </div>
             <div class="ps-preview-well" id="q2pPassportCropWell">
-              <div class="q2p-passport-stage" id="q2pPassportCropStage"><canvas id="q2pPassportCropCanvas" width="644"
-                  height="828" aria-label="Editable passport photo preview"></canvas></div>
-            </div>
-            <div class="ps-zoom">
-              <button type="button" class="ps-control" onclick="q2pPassportZoom(-.1)" aria-label="Zoom out">−</button>
-              <span id="q2pPassportZoomValue">100%</span>
-              <button type="button" class="ps-control" onclick="q2pPassportZoom(.1)" aria-label="Zoom in">+</button>
-              <button type="button" class="ps-control accent" onclick="q2pPassportAutoFit()">Auto Fit</button>
+              <div class="q2p-passport-stage" id="q2pPassportCropStage" data-locked="false"><canvas
+                  id="q2pPassportCropCanvas" width="644" height="828"
+                  aria-label="Editable passport photo preview"></canvas></div>
             </div>
           </div>
           <div class="ps-options">
             <div class="ps-tabbar" role="group" aria-label="Edit tools">
-              <button type="button" class="ps-control" data-ps-tab="crop" aria-pressed="true">Crop</button>
-              <button type="button" class="ps-control" data-ps-tab="background" aria-pressed="false">Background</button>
-              <button type="button" class="ps-control" data-ps-tab="enhance" aria-pressed="false">Enhance</button>
+              <button type="button" class="ps-control" data-ps-tab="crop" aria-pressed="true"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3v13a2 2 0 0 0 2 2h13M3 6h13a2 2 0 0 1 2 2v13" />
+                </svg>Crop</button>
+              <button type="button" class="ps-control" data-ps-tab="background" aria-pressed="false"><svg
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M3 16l6-6 4 4 3-3 5 5" />
+                  <circle cx="16" cy="8" r="1.5" />
+                </svg>Background</button>
+              <button type="button" class="ps-control" data-ps-tab="enhance" aria-pressed="false"><svg
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM5 16v4m-2-2h4m11-4v5m-2.5-2.5h5" />
+                </svg>Enhance</button>
             </div>
             <div class="ps-tab-panel" data-ps-panel="crop">
-              <div>
-                <h4>Crop aur position</h4>
-                <p class="ps-sub">Face guide ke andar rakhein, edges zarurat ke hisaab se adjust karein.</p>
+              <div class="ps-crop-tools">
+                <p class="ps-sub">Photo drag ya pinch karein.</p>
+                <div class="ps-zoom">
+                  <button type="button" class="ps-control" onclick="q2pPassportZoom(-.1)"
+                    aria-label="Zoom out">−</button>
+                  <span id="q2pPassportZoomValue">100%</span>
+                  <button type="button" class="ps-control" onclick="q2pPassportZoom(.1)" aria-label="Zoom in">+</button>
+                  <button type="button" class="ps-control accent" onclick="q2pPassportAutoFit()">Auto Fit</button>
+                </div>
               </div>
-              <div class="ps-edges">
-                <label class="ps-range-row">Left <output id="q2pTrimLeftValue">0%</output><input id="q2pTrimLeft"
-                    type="range" min="0" max="25" value="0" /></label>
-                <label class="ps-range-row">Right <output id="q2pTrimRightValue">0%</output><input id="q2pTrimRight"
-                    type="range" min="0" max="25" value="0" /></label>
-                <label class="ps-range-row">Top <output id="q2pTrimTopValue">0%</output><input id="q2pTrimTop"
-                    type="range" min="0" max="25" value="0" /></label>
-                <label class="ps-range-row">Bottom <output id="q2pTrimBottomValue">0%</output><input id="q2pTrimBottom"
-                    type="range" min="0" max="25" value="0" /></label>
-              </div>
-              <div class="ps-actions"><button type="button" class="ps-control" onclick="q2pPassportResetEdges()">Reset
-                  edges</button><button type="button" class="ps-control" onclick="q2pPassportResetCrop()">Reset
-                  position</button></div>
+              <button type="button" class="ps-control ps-crop-next" data-ps-crop-next>Background set karein <span
+                  aria-hidden="true">→</span></button>
             </div>
             <div class="ps-tab-panel" data-ps-panel="background" hidden>
-              <div class="ps-actions">
-                <button type="button" class="ps-control accent" id="q2pPassportRemoveBg">Remove BG</button>
-                <button type="button" class="ps-control" id="q2pPassportRefineBg">AI Refine</button>
-              </div>
-              <p class="ps-bg-status" id="q2pPassportBgStatus" role="status" aria-live="polite">Plain background jaldi
-                remove hoga; complex photo ke liye AI use karein.</p>
+              <button type="button" class="ps-control ps-ai-refine" id="q2pPassportRefineBg">AI Refine</button>
               <div id="q2pPassportSwatches" class="ps-swatches">
                 <button type="button" class="q2p-passport-swatch" data-bg="#ffffff" aria-label="White background"
                   aria-pressed="true" style="--swatch:#ffffff"><i></i><span>White</span></button>
@@ -7485,12 +8222,12 @@
             </div>
             <div class="ps-tab-panel" data-ps-panel="enhance" hidden>
               <div>
-                <h4>Natural photo enhancement</h4>
-                <p class="ps-sub">Brightness, contrast, color aur sharpness improve karein. Face features change nahi
-                  honge.</p>
+                <h4>Smart Clarity</h4>
+                <p class="ps-sub">Light, contrast, noise aur details improve karein. Face features aur skin tone natural
+                  rakhein.</p>
               </div>
-              <button type="button" class="ps-control accent" id="q2pPassportEnhance" aria-pressed="false">Auto
-                Enhance</button>
+              <button type="button" class="ps-control accent" id="q2pPassportEnhance" aria-pressed="false">Smart
+                Clarity</button>
               <label class="ps-range-row">Enhance strength <output id="q2pPassportStrengthValue">60%</output><input
                   id="q2pPassportStrength" type="range" min="0" max="100" step="5" value="60" disabled /></label>
               <button type="button" class="ps-control" id="q2pPassportCompare" aria-pressed="false" disabled>Before /
@@ -7510,10 +8247,15 @@
                 height="900" aria-label="Print-ready photo sheet"></canvas></div>
           </div>
           <div class="ps-options">
-            <h3>Sheet size aur price</h3>
+            <h3>Paper size chunein</h3>
             <div id="q2pPassportSheetChoices" class="ps-choices"></div>
-            <label class="ps-qty">Photo quantity <select id="q2pPassportQuantity"></select></label>
-            <div class="ps-price">
+            <div class="ps-quantity-section">
+              <div class="ps-quantity-title">
+                <h3>Kitni photos chahiye?</h3><span>Per sheet</span>
+              </div>
+              <div id="q2pPassportQuantity" class="ps-quantity-grid" role="group" aria-label="Photo quantity"></div>
+            </div>
+            <div class="ps-price ps-quantity-total" aria-live="polite">
               <div><b>Total price</b>
                 <p class="ps-sub" id="q2pPassportPriceMeta"></p>
               </div><strong id="q2pPassportPrice">₹—</strong>
@@ -8040,19 +8782,21 @@
       const cropCanvas = $("q2pPassportCropCanvas"), cropCtx = cropCanvas.getContext("2d");
       const sheetCanvas = $("q2pPassportSheetCanvas");
       const W = 644, H = 828, photoRatio = 3.22 / 4.14;
-      const sides = ["Left", "Right", "Top", "Bottom"];
       const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
       const makeCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
-      const blankTrim = () => ({ left: 0, right: 0, top: 0, bottom: 0 });
       let state, generation = 0, aiJob = 0, renderFrame = 0, enhanceTimer = 0, modulePromise = null, oldOverflow = "";
-      const fresh = () => ({ image: null, foreground: null, bgMode: "original", bg: "#ffffff", zoom: 1, panX: 0, panY: 0, trim: blankTrim(), selected: null, quantity: 3, step: "upload", tab: "crop", aiBusy: false, loading: false, exporting: false, enhanced: false, strength: 60, compare: false, enhanceCache: null, pointers: new Map(), dragStart: null, pinchStart: 0, zoomStart: 1 });
+      const fresh = () => ({ image: null, foreground: null, bgMode: "original", bg: "#ffffff", zoom: 1, panX: 0, panY: 0, selected: null, quantity: 3, step: "upload", tab: "crop", aiBusy: false, aiStatus: "idle", loading: false, exporting: false, enhanced: false, strength: 60, compare: false, enhanceCache: null, pointers: new Map(), dragStart: null, pinchStart: 0, zoomStart: 1 });
       state = fresh();
       const open = () => root.classList.contains("open");
       const alive = (token, job) => open() && token === generation && (job === undefined || job === aiJob);
       function message(text = "", kind = "info") {
         const el = $("q2pPassportAlert"); el.textContent = text; el.hidden = !text; el.className = "ps-alert " + kind;
       }
-      function bgStatus(text, good = false) { const el = $("q2pPassportBgStatus"); el.textContent = text; el.classList.toggle("good", good); }
+      function bgStatus(text, tone = "idle") {
+        state.aiStatus = tone;
+        $("q2pPassportBgStatus").textContent = text;
+        $("q2pPassportAiNotice").dataset.state = tone;
+      }
       function syncControls() {
         const busy = state.aiBusy || state.loading || state.exporting;
         $("q2pPassportNext").disabled = busy || !state.image;
@@ -8061,22 +8805,29 @@
         $("q2pPassportBack").disabled = state.exporting;
         $("q2pPassportInput").disabled = state.loading || state.exporting;
         $("q2pPassportCamera").disabled = state.loading || state.exporting;
-        const b = $("q2pPassportRemoveBg"), refine = $("q2pPassportRefineBg");
-        b.disabled = !state.image || state.aiBusy || state.exporting;
-        refine.disabled = b.disabled || state.bgMode === "ai";
-        b.setAttribute("aria-busy", String(state.aiBusy));
-        if (state.aiBusy) { b.replaceChildren(); const spin = document.createElement("span"); spin.className = "ps-loader"; b.append(spin, document.createTextNode("Removing…")); }
-        else b.textContent = state.bgMode === "ai" ? "BG removed" : state.bgMode === "quick" ? "Quick BG ready" : state.bgMode === "alpha" ? "BG ready" : "Remove BG";
-        $("q2pPassportRestoreBg").disabled = !state.foreground || state.aiBusy || state.exporting;
+        const refine = $("q2pPassportRefineBg");
+        refine.disabled = !state.image || state.aiBusy || state.loading || state.exporting;
+        refine.setAttribute("aria-busy", String(state.aiBusy));
+        if (state.aiBusy) {
+          refine.replaceChildren();
+          const spin = document.createElement("span"); spin.className = "ps-loader";
+          refine.append(spin, document.createTextNode("AI Refine ho raha hai…"));
+        } else {
+          refine.textContent = state.aiStatus === "error" ? "AI Refine · Retry" : state.bgMode === "ai" ? "AI Refine · Ready" : "AI Refine";
+        }
+        const restore = $("q2pPassportRestoreBg");
+        restore.disabled = (!state.foreground && !state.aiBusy) || state.exporting;
+        restore.textContent = state.aiBusy ? "AI skip / Original" : "Original BG";
         $("q2pPassportEnhance").disabled = !state.image || state.exporting;
         $("q2pPassportEnhance").setAttribute("aria-pressed", String(state.enhanced));
-        $("q2pPassportEnhance").textContent = state.enhanced ? "Enhance ON · Off karein" : "Auto Enhance";
+        $("q2pPassportEnhance").textContent = state.enhanced ? "Smart Clarity ON · Off karein" : "Smart Clarity ON karein";
         $("q2pPassportStrength").disabled = !state.enhanced || state.exporting;
         $("q2pPassportCompare").disabled = !state.enhanced || state.exporting;
         $("q2pPassportCompare").setAttribute("aria-pressed", String(state.compare));
         $("q2pPassportCompare").textContent = state.compare ? "After dekhein" : "Before dekhein";
         $("q2pPassportStrengthValue").textContent = state.strength + "%";
         $("q2pPassportZoomValue").textContent = Math.round(state.zoom * 100) + "%";
+        syncQuantityCards();
       }
       function selectedOption() { return (window.q2pPassportConfig?.options || []).find(o => o.key === state.selected); }
       const firstQuantity = opt => opt?.quantities?.[0] ?? null;
@@ -8086,9 +8837,9 @@
         for (const opt of window.q2pPassportConfig?.options || []) {
           const b = document.createElement("button"); b.type = "button"; b.className = "ps-choice"; b.setAttribute("aria-pressed", String(state.selected === opt.key));
           const name = document.createElement("b"), sub = document.createElement("small"); name.textContent = opt.label;
-          const n = firstQuantity(opt); sub.textContent = n + " photos · ₹" + opt.prices[n].toFixed(2) + " • quantity-wise rates";
+          sub.textContent = (opt.key === "a4" ? "6" : "3") + " photos per row · 300 DPI";
           b.append(name, sub);
-          b.addEventListener("click", () => { if (state.exporting) return; state.selected = opt.key; state.quantity = firstQuantity(opt); renderOptions(); renderQuantity(); drawSheet(); syncControls(); }); host.append(b);
+          b.addEventListener("click", () => { if (state.exporting || state.selected === opt.key) return; state.selected = opt.key; state.quantity = firstQuantity(opt); renderOptions(); renderQuantity(); drawSheet(); syncControls(); }); host.append(b);
         }
       }
       function updatePrice() {
@@ -8096,89 +8847,144 @@
         $("q2pPassportPrice").textContent = price === null ? "₹—" : "₹" + price.toFixed(2);
         $("q2pPassportPriceMeta").textContent = price === null ? "Price set nahi hai" : state.quantity + " photos · Shop ka fixed price";
       }
+      function syncQuantityCards() {
+        $("q2pPassportQuantity").querySelectorAll("[data-quantity]").forEach(b => {
+          b.setAttribute("aria-pressed", String(Number(b.dataset.quantity) === state.quantity));
+          b.disabled = state.exporting;
+        });
+        $("q2pPassportSheetChoices").querySelectorAll("button").forEach(b => b.disabled = state.exporting);
+      }
       function renderQuantity() {
-        const opt = selectedOption(), select = $("q2pPassportQuantity"); select.replaceChildren(); if (!opt) return;
+        const opt = selectedOption(), host = $("q2pPassportQuantity");
+        host.replaceChildren(); if (!opt) return;
         const quantities = opt.quantities;
         if (!quantities.includes(state.quantity)) state.quantity = firstQuantity(opt);
-        for (const n of quantities) { const o = document.createElement("option"); o.value = String(n); o.textContent = n + " photos · ₹" + opt.prices[n].toFixed(2); select.append(o); }
-        select.value = String(state.quantity); updatePrice();
+        host.dataset.count = String(quantities.length);
+        for (const n of quantities) {
+          const b = document.createElement("button"); b.type = "button"; b.className = "ps-quantity-card";
+          b.dataset.quantity = String(n);
+          const amount = parsePassportPrice(opt.prices[n]);
+          if (amount === null) continue;
+          const top = document.createElement("span"); top.className = "ps-quantity-number"; top.textContent = String(n);
+          const label = document.createElement("span"); label.className = "ps-quantity-label"; label.textContent = "photos";
+          const price = document.createElement("strong"); price.className = "ps-quantity-amount"; price.textContent = "₹" + amount.toFixed(2);
+          b.setAttribute("aria-label", n + " photos, ₹" + amount.toFixed(2));
+          b.append(top, label, price);
+          b.addEventListener("click", () => {
+            if (state.exporting || !selectedOption()?.quantities.includes(n) || state.quantity === n) return;
+            state.quantity = n; syncQuantityCards(); updatePrice(); drawSheet(); syncControls();
+          });
+          host.append(b);
+        }
+        syncQuantityCards(); updatePrice();
       }
-      $("q2pPassportQuantity").onchange = e => { if (!state.exporting) { const n = Number(e.target.value); if (!selectedOption()?.quantities.includes(n)) return; state.quantity = n; updatePrice(); drawSheet(); syncControls(); } };
       function imageSource() { return state.foreground || state.image; }
       function downsample(src, max) {
         const scale = Math.min(1, max / Math.max(src.width, src.height)), c = makeCanvas(src.width * scale, src.height * scale), ctx = c.getContext("2d", { willReadFrequently: true });
         ctx.imageSmoothingQuality = "high"; ctx.drawImage(src, 0, 0, c.width, c.height); return c;
       }
-      // A plain-background fast path. It accepts only a dominant border colour,
-      // removes border-connected pixels and refuses dubious central masks.
-      // Complex photos fall back to the existing AI engine.
-      function quickMask(src) {
-        const c = downsample(src, 480), w = c.width, h = c.height, ctx = c.getContext("2d", { willReadFrequently: true }), p = ctx.getImageData(0, 0, w, h).data, n = w * h;
-        if (w < 32 || h < 32) return null;
-        const samples = [];
-        for (let x = 0; x < w; x += 3)samples.push(x, Math.min(2, h - 1) * w + x);
-        for (let y = 0; y < h * .80; y += 3)samples.push(y * w, y * w + w - 1);
-        const values = [[], [], []];
-        let transparent = 0;
-        for (const i of samples) { const j = i * 4; if (p[j + 3] < 35) transparent++; for (let k = 0; k < 3; k++)values[k].push(p[j + k]); }
-        if (transparent / samples.length > .65) return { alreadyTransparent: true };
-        const color = values.map(a => a.sort((a, b) => a - b)[a.length >> 1]);
-        const delta = i => { const j = i * 4; return Math.hypot(p[j] - color[0], p[j + 1] - color[1], p[j + 2] - color[2]); };
-        const distances = samples.map(delta).sort((a, b) => a - b);
-        if (distances[Math.floor(distances.length * .76)] > 32) return null;
-        const tolerance = clamp(distances[Math.floor(distances.length * .70)] + 18, 21, 43);
-        const mask = new Uint8Array(n), queue = new Int32Array(n); let head = 0, tail = 0;
-        function seed(i) { if (!mask[i] && (p[i * 4 + 3] < 25 || delta(i) <= tolerance)) { mask[i] = 1; queue[tail++] = i; } }
-        for (let x = 0; x < w; x++) { seed(x); seed((h - 1) * w + x); }
-        for (let y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
-        while (head < tail) { const i = queue[head++], x = i % w, y = (i / w) | 0; if (x > 0) seed(i - 1); if (x < w - 1) seed(i + 1); if (y > 0) seed(i - w); if (y < h - 1) seed(i + w); }
-        const removed = tail / n;
-        if (removed < .16 || removed > .82) return null;
-        let central = 0, centralRemoved = 0; for (let y = Math.round(h * .23); y < h * .68; y++)for (let x = Math.round(w * .34); x < w * .66; x++) { central++; centralRemoved += mask[y * w + x]; }
-        if (centralRemoved / central > .15) return null;
-        // Soft one-pixel transition; retain the high-resolution original RGB.
-        const alpha = makeCanvas(w, h), ac = alpha.getContext("2d"), im = ac.createImageData(w, h);
-        for (let y = 0; y < h; y++)for (let x = 0; x < w; x++) {
-          const i = y * w + x, j = i * 4; let hits = 0, total = 0;
-          for (let yy = -1; yy <= 1; yy++)for (let xx = -1; xx <= 1; xx++) { if (x + xx >= 0 && x + xx < w && y + yy >= 0 && y + yy < h) { total++; hits += mask[(y + yy) * w + x + xx]; } }
-          im.data[j] = im.data[j + 1] = im.data[j + 2] = 255; im.data[j + 3] = Math.round(Math.min(p[j + 3], 255 * (1 - (mask[i] * .65 + hits / total * .35))));
+      // Validate foreground coverage before accepting a model result, then clean
+      // only ambiguous low-opacity edge pixels. Fully opaque pixels stay intact.
+      function validateAndRefineMatte(original, alpha) {
+        const w = alpha.width, h = alpha.height, ctx = alpha.getContext("2d", { willReadFrequently: true });
+        const matte = ctx.getImageData(0, 0, w, h), a = matte.data;
+        const sample = downsample(alpha, 120), probe = sample.getContext("2d").getImageData(0, 0, sample.width, sample.height);
+        let hidden = 0, visible = 0, central = 0, centralVisible = 0;
+        for (let y = 0; y < sample.height; y++)for (let x = 0; x < sample.width; x++) {
+          const v = probe.data[(y * sample.width + x) * 4 + 3]; if (v < 32) hidden++; if (v > 180) visible++;
+          if (x > sample.width * .28 && x < sample.width * .72 && y > sample.height * .15 && y < sample.height * .72) { central++; if (v > 128) centralVisible++; }
         }
-        ac.putImageData(im, 0, 0); return { alpha };
+        const pixels = sample.width * sample.height;
+        if (hidden < pixels * .025 || visible < pixels * .08 || !central || centralVisible < central * .12) throw new Error("AI mask invalid");
+        // Estimate the old background color from already-transparent outer pixels.
+        const source = makeCanvas(w, h), sc = source.getContext("2d", { willReadFrequently: true }); sc.drawImage(original, 0, 0, w, h);
+        const rgb = sc.getImageData(0, 0, w, h).data; let sumR = 0, sumG = 0, sumB = 0, sumSq = 0, count = 0;
+        for (let y = 0; y < h; y += 6)for (let x = 0; x < w; x += 6) {
+          if (x > w * .17 && x < w * .83 && y > h * .16 && y < h * .84) continue;
+          const j = (y * w + x) * 4; if (a[j + 3] > 10) continue;
+          const r = rgb[j], g = rgb[j + 1], b = rgb[j + 2]; sumR += r; sumG += g; sumB += b; sumSq += r * r + g * g + b * b; count++;
+        }
+        const r = count ? sumR / count : 0, g = count ? sumG / count : 0, b = count ? sumB / count : 0;
+        const uniform = count > 20 && Math.max(0, sumSq / count - r * r - g * g - b * b) < 1400;
+        for (let i = 0; i < a.length; i += 4) {
+          const v = a[i + 3]; if (v <= 5) { a[i + 3] = 0; continue; } if (v >= 250) { a[i + 3] = 255; continue; }
+          if (uniform && v < 120) {
+            const dr = rgb[i] - r, dg = rgb[i + 1] - g, db = rgb[i + 2] - b;
+            const near = clamp(1 - Math.sqrt(dr * dr + dg * dg + db * db) / 55);
+            a[i + 3] = Math.round(v * (1 - .18 * near * (1 - v / 160)));
+          }
+        }
+        ctx.putImageData(matte, 0, 0); return alpha;
       }
       function applyMask(original, alpha) {
         const c = makeCanvas(original.width, original.height), ctx = c.getContext("2d"); ctx.drawImage(original, 0, 0); ctx.globalCompositeOperation = "destination-in"; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(alpha, 0, 0, c.width, c.height); ctx.globalCompositeOperation = "source-over"; return c;
       }
-      // Adaptive tonal correction + gentle unsharp masking, preserving alpha
-      // and leaving facial geometry untouched. Cached until the photo or strength changes.
+      // Foreground-guided local clarity. No synthetic facial details or geometry changes.
+      // Preserve the alpha channel (hair and silhouette) and limit tonal changes.
       function enhancePixels(p, w, h, strength) {
-        let lum = 0, count = 0;
-        for (let i = 0; i < p.length; i += 64) { if (p[i + 3] > 210) { lum += p[i] * .299 + p[i + 1] * .587 + p[i + 2] * .114; count++; } }
-        const mean = count ? lum / count : 125, s = strength / 100;
-        const exposure = clamp((145 - mean) * .38, -15, 25) * s, contrast = 1 + .12 * s, saturation = 1 + .07 * s, sharp = .16 * s;
-        const orig = new Uint8ClampedArray(p);
-        for (let y = 0; y < h; y++)for (let x = 0; x < w; x++) {
-          const i = (y * w + x) * 4; if (orig[i + 3] === 0) continue;
-          const r = orig[i], g = orig[i + 1], b = orig[i + 2], l = .299 * r + .587 * g + .114 * b;
-          const left = i - 4, right = i + 4, up = i - w * 4, down = i + w * 4;
-          const canSharp = x > 0 && y > 0 && x < w - 1 && y < h - 1 && orig[i + 3] > 240 && orig[left + 3] > 240 && orig[right + 3] > 240 && orig[up + 3] > 240 && orig[down + 3] > 240;
-          for (let k = 0; k < 3; k++) {
-            const v = orig[i + k], detail = canSharp ? v - (orig[left + k] + orig[right + k] + orig[up + k] + orig[down + k]) / 4 : 0;
-            p[i + k] = clamp((l + (v - l) * saturation - 128) * contrast + 128 + exposure + clamp(detail, -25, 25) * sharp, 0, 255);
+        const s = clamp(strength / 100); if (!s) return p;
+        const orig = new Uint8ClampedArray(p), n = w * h, lum = new Uint8Array(n);
+        const hist = new Uint32Array(256);
+        const Y = (r, g, b) => Math.round((77 * r + 150 * g + 29 * b) / 256);
+        let count = 0, noiseSum = 0, noiseCount = 0;
+        for (let q = 0; q < n; q++) {
+          const i = q * 4, v = Y(orig[i], orig[i + 1], orig[i + 2]); lum[q] = v;
+          // The segmentation alpha excludes the backdrop when it is available.
+          if (orig[i + 3] > 225 && (q % 5 === 0)) { hist[v]++; count++; }
+        }
+        const percentile = target => {
+          if (!count) return 128;
+          const wanted = count * target; let seen = 0;
+          for (let v = 0; v < 256; v++) { seen += hist[v]; if (seen >= wanted) return v; }
+          return 255;
+        };
+        const p10 = percentile(.10), median = percentile(.50), p90 = percentile(.90);
+        for (let y = 1; y < h - 1; y += 5) for (let x = 1; x < w - 1; x += 5) {
+          const q = y * w + x, j = q * 4;
+          if (orig[j + 3] < 240 || orig[j - 1] < 240 || orig[j + 7] < 240 || orig[j - w * 4 + 3] < 240 || orig[j + w * 4 + 3] < 240) continue;
+          const d = Math.abs(lum[q] - (lum[q - 1] + lum[q + 1] + lum[q - w] + lum[q + w]) / 4);
+          if (d < 11) { noiseSum += d; noiseCount++; }
+        }
+        const noise = noiseCount ? noiseSum / noiseCount : 2;
+        const exposure = clamp((139 - median) * .22, -10, 22) * s;
+        const contrast = 1 + clamp((145 - (p90 - p10)) / 390, 0, .16) * s;
+        const shadow = clamp((50 - p10) * .21, 0, 11) * s;
+        const highlight = clamp((p90 - 224) * .32, 0, 9) * s;
+        const noiseThreshold = clamp(noise * 2.1, 3, 11);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const q = y * w + x, i = q * 4, alpha = orig[i + 3]; if (!alpha) continue;
+          const l = lum[q], norm = l / 255;
+          // Avoid changing nearly transparent pixels and edges independently of the matte.
+          const maskWeight = alpha / 255;
+          let delta = (((l - 128) * contrast + 128 - l) + exposure * (1 - Math.pow(norm, 2))
+            + shadow * (1 - norm) * (1 - norm) - highlight * norm * norm) * maskWeight;
+          if (x > 0 && x < w - 1 && y > 0 && y < h - 1 && alpha > 240 && orig[i - 1] > 240 && orig[i + 7] > 240 && orig[i - w * 4 + 3] > 240 && orig[i + w * 4 + 3] > 240) {
+            const avg = (lum[q - 1] + lum[q + 1] + lum[q - w] + lum[q + w]) / 4, detail = l - avg, ad = Math.abs(detail);
+            // Smooth weak sensor noise only, sharpen actual edges with a soft cap.
+            if (ad <= noiseThreshold) delta -= detail * .28 * s;
+            else delta += Math.sign(detail) * Math.min(8, (ad - noiseThreshold) * .22) * s;
           }
+          delta = clamp(delta, -23, 29);
+          // Add the same luminance adjustment to RGB, protecting hue and skin colour.
+          const lo = Math.min(orig[i], orig[i + 1], orig[i + 2]), hi = Math.max(orig[i], orig[i + 1], orig[i + 2]);
+          delta = clamp(delta, -lo, 255 - hi);
+          for (let k = 0; k < 3; k++)p[i + k] = orig[i + k] + delta;
+          p[i + 3] = alpha;
         }
         return p;
       }
       function enhancedSource() {
         const src = imageSource(); if (!src || !state.enhanced || state.strength === 0) return src;
         const cache = state.enhanceCache; if (cache?.src === src && cache.strength === state.strength) return cache.canvas;
-        const c = downsample(src, 1600), ctx = c.getContext("2d", { willReadFrequently: true }), im = ctx.getImageData(0, 0, c.width, c.height);
+        const c = downsample(src, 1800), ctx = c.getContext("2d", { willReadFrequently: true }), im = ctx.getImageData(0, 0, c.width, c.height);
         enhancePixels(im.data, c.width, c.height, state.strength); ctx.putImageData(im, 0, 0);
         // Rendering uses original source coordinates, so retain geometry across enhancement.
         state.enhanceCache = { src, strength: state.strength, canvas: c }; return c;
       }
       function calcGeometry() {
-        const img = imageSource(); if (!img) return null;
-        const sx = img.width * state.trim.left / 100, sy = img.height * state.trim.top / 100, sw = img.width * (1 - (state.trim.left + state.trim.right) / 100), sh = img.height * (1 - (state.trim.top + state.trim.bottom) / 100);
+        const img = state.image; if (!img) return null;
+        // Work in original photo coordinates even when the AI layer changes.
+        const sx = 0, sy = 0, sw = img.width, sh = img.height;
         const base = Math.max(W / sw, H / sh), scale = base * state.zoom, w = sw * scale, h = sh * scale;
         state.panX = clamp(state.panX, -Math.max(0, (w - W) / 2), Math.max(0, (w - W) / 2)); state.panY = clamp(state.panY, -Math.max(0, (h - H) / 2), Math.max(0, (h - H) / 2));
         return { sx, sy, sw, sh, w, h, x: (W - w) / 2 + state.panX, y: (H - h) / 2 + state.panY };
@@ -8202,11 +9008,25 @@
       }
       function scheduleCrop() { if (renderFrame) return; renderFrame = requestAnimationFrame(() => { renderFrame = 0; if (open()) drawCrop(); }); }
       function fitCrop() { state.zoom = 1; state.panX = 0; state.panY = 0; scheduleCrop(); }
-      window.q2pPassportZoom = delta => { if (!state.image) return; state.zoom = clamp(state.zoom + delta, 1, 4); scheduleCrop(); };
-      window.q2pPassportAutoFit = () => { if (!state.image) return; fitCrop(); message("Photo frame mein fit ho gayi.", "success"); };
-      window.q2pPassportResetCrop = () => { fitCrop(); message("Photo position reset ho gayi."); };
-      function resetEdges() { state.trim = blankTrim(); for (const key of sides) { $("q2pTrim" + key).value = 0; $("q2pTrim" + key + "Value").textContent = "0%"; } fitCrop(); }
-      window.q2pPassportResetEdges = resetEdges;
+      function canCrop() { return open() && !!state.image && state.step === "edit" && state.tab === "crop" && !state.exporting; }
+      function stopCropGestures() {
+        const ids = [...state.pointers.keys()];
+        state.pointers.clear(); state.dragStart = null; state.pinchStart = 0;
+        for (const id of ids) {
+          try { if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id); } catch (_) { }
+        }
+      }
+      function syncCropMode() {
+        const locked = state.tab !== "crop";
+        stage.dataset.locked = String(locked);
+        const indicator = $("q2pPassportPositionState");
+        indicator.dataset.locked = String(locked);
+        indicator.textContent = locked ? "Position locked" : "Crop mode";
+        cropCanvas.setAttribute("aria-label", locked ? "Passport photo preview, position locked" : "Editable passport photo preview");
+      }
+      window.q2pPassportZoom = delta => { if (!canCrop()) return; state.zoom = clamp(state.zoom + delta, 1, 4); scheduleCrop(); };
+      window.q2pPassportAutoFit = () => { if (!canCrop()) return; fitCrop(); message("Photo frame mein fit ho gayi.", "success"); };
+      window.q2pPassportResetCrop = () => { if (!canCrop()) return; fitCrop(); };
       // Portrait output at 300 DPI: A4 and 4×6 are different physical papers.
       // A4: six standard-size photos per row. 4×6: three per row from the top.
       // Only the 10-photo 4×6 layout needs a uniformly smaller photo to fit.
@@ -8269,19 +9089,24 @@
       }
       if (typeof ResizeObserver !== "undefined") { const ro = new ResizeObserver(resizeCanvas); ro.observe($("q2pPassportCropWell")); ro.observe($("q2pPassportSheetWell")); } else window.addEventListener("resize", resizeCanvas);
       function changeTab(tab) {
+        if (!["crop", "background", "enhance"].includes(tab) || state.exporting) return;
+        if (state.tab === "crop" && state.image) calcGeometry();
+        stopCropGestures();
         state.tab = tab;
+        syncCropMode();
         root.querySelectorAll("[data-ps-tab]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.psTab === tab)));
         root.querySelectorAll("[data-ps-panel]").forEach(el => el.hidden = el.dataset.psPanel !== tab);
         if (tab !== "enhance" && state.compare) { state.compare = false; syncControls(); }
         scheduleCrop(); requestAnimationFrame(resizeCanvas);
       }
       root.querySelectorAll("[data-ps-tab]").forEach(b => b.addEventListener("click", () => changeTab(b.dataset.psTab)));
+      root.querySelector("[data-ps-crop-next]").addEventListener("click", () => changeTab("background"));
       function showStep(next) {
         if (state.exporting) return;
         if (next !== "upload" && !state.image) { message("Pehle photo upload karein.", "error"); return; }
         if (next === "review" && state.aiBusy) { message("BG removal complete hone dein, phir preview dekhein."); return; }
         if (next === "upload" && state.step !== "upload") { generation++; aiJob++; state.aiBusy = false; state.loading = false; }
-        state.step = next; state.compare = false; state.pointers.clear(); state.dragStart = null; state.pinchStart = 0;
+        stopCropGestures(); state.step = next; state.compare = false; syncCropMode();
         for (const name of ["upload", "edit", "review"]) $("q2pPassportStep" + name[0].toUpperCase() + name.slice(1)).hidden = name !== next;
         const order = ["upload", "edit", "review"], idx = order.indexOf(next);
         root.querySelectorAll("[data-ps-progress]").forEach(el => { const i = order.indexOf(el.dataset.psProgress); el.classList.toggle("active", i === idx); el.classList.toggle("done", i < idx); if (i === idx) el.setAttribute("aria-current", "step"); else el.removeAttribute("aria-current"); });
@@ -8318,26 +9143,31 @@
         getModule().catch(() => { });
       }
       function resetAppearance() {
-        state.foreground = null; state.bgMode = "original"; state.bg = "#ffffff"; state.enhanced = false; state.compare = false; state.strength = 60; state.enhanceCache = null;
-        $("q2pPassportStrength").value = 60; syncSwatches(); resetEdges(); bgStatus("Plain background jaldi remove hoga; complex photo ke liye AI use karein.");
+        state.foreground = null; state.bgMode = "original"; state.bg = "#ffffff"; state.enhanced = !!state.image; state.compare = false; state.strength = 60; state.enhanceCache = null;
+        $("q2pPassportStrength").value = 60; syncSwatches(); fitCrop(); bgStatus("AI Refine photo upload ke baad auto-start hoga.");
       }
       async function loadImageFile(file) {
         if (!file || state.loading || state.exporting) return;
         if (!/^image\/(jpeg|png|webp)$/i.test(file.type) && ! /\.(jpe?g|png|webp)$/i.test(file.name)) { message("JPG, PNG ya WebP photo chunein.", "error"); return; }
         if (file.size > 30 * 1024 * 1024) { message("30 MB se chhoti photo chunein.", "error"); return; }
-        const token = ++generation; ++aiJob; state.aiBusy = false; state.loading = true; syncControls(); message("Photo ready ho rahi hai...");
+        const token = ++generation; ++aiJob; state.aiBusy = false; state.loading = true; stopCropGestures(); syncControls(); message("Photo ready ho rahi hai...");
+        let readyForAI = false;
         try {
           const img = await decodeBlob(file); if (!alive(token)) return;
           const scale = Math.min(1, 2200 / Math.max(img.naturalWidth, img.naturalHeight)), c = makeCanvas(img.naturalWidth * scale, img.naturalHeight * scale), ctx = c.getContext("2d"); ctx.imageSmoothingQuality = "high"; ctx.drawImage(img, 0, 0, c.width, c.height);
-          state.image = c; resetAppearance(); changeTab("crop"); showStep("edit"); message("Photo add ho gayi. Crop, BG ya Enhance chunein.", "success");
+          state.image = c; resetAppearance(); changeTab("crop"); showStep("edit"); readyForAI = true;
           if (file.type === "image/png" || file.type === "image/webp") {
             const thumb = downsample(c, 120), pixels = thumb.getContext("2d").getImageData(0, 0, thumb.width, thumb.height).data; let transparent = 0;
             for (let j = 3; j < pixels.length; j += 4)if (pixels[j] < 32) transparent++;
-            if (transparent > pixels.length / 4 * .10) { state.foreground = c; state.bgMode = "alpha"; bgStatus("Photo mein transparent background pehle se hai.", true); }
+            if (transparent > pixels.length / 4 * .10) { state.foreground = c; state.bgMode = "alpha"; bgStatus("Transparent BG ready hai.", "success"); readyForAI = false; }
           }
-          setTimeout(() => { if (alive(token)) warmModule(); }, 250);
         } catch (err) { if (alive(token)) { console.warn("Passport photo decode error", err); message("Photo open nahi hui. Dusri photo try karein.", "error"); } }
-        finally { if (alive(token)) { state.loading = false; syncControls(); } }
+        finally {
+          if (alive(token)) {
+            state.loading = false; syncControls();
+            if (readyForAI) void removeBackground();
+          }
+        }
       }
       for (const id of ["q2pPassportInput", "q2pPassportCamera"]) { $(id).addEventListener("change", e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) loadImageFile(f); }); }
       const drop = $("q2pPassportDrop"); drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("drag-over"); }); drop.addEventListener("dragleave", () => drop.classList.remove("drag-over")); drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("drag-over"); if (e.dataTransfer?.files[0]) loadImageFile(e.dataTransfer.files[0]); });
@@ -8347,59 +9177,97 @@
       }
       function setColor(value) {
         if (!/^#[0-9a-f]{6}$/i.test(value)) return; state.bg = value; syncSwatches(); scheduleCrop();
-        if (!state.foreground && !state.aiBusy) bgStatus("Color select ho gaya. Background badalne ke liye Remove BG dabayein.");
+        if (!state.foreground && !state.aiBusy && state.aiStatus !== "error") bgStatus("Color select ho gaya. AI Refine se background badlein.");
       }
       $("q2pPassportSwatches").addEventListener("click", e => { const b = e.target.closest("[data-bg]"); if (b) setColor(b.dataset.bg); });
       $("q2pPassportCustomColor").addEventListener("input", e => setColor(e.target.value));
       function setForeground(canvas, kind) {
         state.foreground = canvas; state.bgMode = kind; state.enhanceCache = null; state.compare = false; scheduleCrop(); syncControls();
-        bgStatus(kind === "ai" ? "AI background remove ho gaya. Color chunein aur edges check karein." : kind === "alpha" ? "Transparent background ready hai. Color chunein." : "Quick BG ready. Hair / edges check karein; zarurat ho to AI Refine karein.", true);
+        bgStatus("AI Refine complete. Background color chunein.", "success");
       }
-      async function removeBackground(forceAI = false) {
-        if (!state.image || state.aiBusy || state.exporting) return;
-        // Existing results are reused for instant color changes.
-        if (!forceAI && state.foreground) { bgStatus("Background ready hai. Naya color chunein ya AI Refine karein.", true); return; }
-        const token = generation, job = ++aiJob, original = state.image; state.aiBusy = true; syncControls(); message(); bgStatus("Background check ho raha hai...");
+      function aiErrorText(err, phase) {
+        const reason = String(err?.message || "");
+        if (navigator.onLine === false) return "AI Refine nahi hua: internet connection check karein.";
+        if (/timed out/i.test(reason)) return "AI Refine mein zyada time lag gaya. Dobara try karein.";
+        if (/mask invalid|aspect mismatch/i.test(reason)) return "AI photo ka background detect nahi kar paaya. Clear photo try karein.";
+        if (phase === "module" || /fetch|network|import|download|asset/i.test(reason)) return "AI model load nahi hua. Internet check karke AI Refine retry karein.";
+        return "AI photo process nahi kar paaya. Original photo safe hai. AI Refine retry karein.";
+      }
+      function preferredAIModels() {
+        const network = navigator.connection, ram = Number(navigator.deviceMemory || 0);
+        const constrained = network?.saveData || /^(slow-2g|2g|3g)$/.test(network?.effectiveType || "") || (ram > 0 && ram <= 2);
+        return constrained ? ["isnet_quint8"] : ["isnet_fp16", "isnet_quint8"];
+      }
+      async function runAIModel(remove, original, model, token, job) {
+        const name = model === "isnet_fp16" ? "HD" : "Lite";
+        const small = downsample(original, model === "isnet_fp16" ? 1280 : 1024);
+        const input = await toBlob(small, "image/png");
+        if (!alive(token, job)) return null;
+        let lastUpdate = 0, progressText = "";
+        bgStatus("AI " + name + " Refine ho raha hai…", "busy");
+        const blob = await deadline(remove(input, {
+          model, device: "cpu", output: { format: "image/png", quality: 1 },
+          progress: (key, current, total) => {
+            if (!alive(token, job) || !state.aiBusy || Date.now() - lastUpdate < 150) return;
+            lastUpdate = Date.now();
+            const text = total > 0 && current >= 0 && current < total ? "AI " + name + " assets: " + Math.round(current / total * 100) + "%" : "AI " + name + " photo refine kar raha hai…";
+            if (text !== progressText) { progressText = text; bgStatus(text, "busy"); }
+          }
+        }), model === "isnet_fp16" ? 150000 : 120000, "AI processing");
+        if (!alive(token, job)) return null;
+        const result = await decodeBlob(blob); if (!alive(token, job)) return null;
+        if (Math.abs(result.naturalWidth / result.naturalHeight - small.width / small.height) > .025) throw new Error("AI output aspect mismatch");
+        const alpha = makeCanvas(result.naturalWidth, result.naturalHeight), ctx = alpha.getContext("2d"); ctx.drawImage(result, 0, 0);
+        return applyMask(original, validateAndRefineMatte(original, alpha));
+      }
+      async function removeBackground() {
+        if (!state.image || state.aiBusy || state.loading || state.exporting || state.step !== "edit") return;
+        const token = generation, job = ++aiJob, original = state.image;
+        let phase = "module";
+        state.aiBusy = true; bgStatus("AI taiyaar ho raha hai. Aap edit kar sakte hain.", "busy"); syncControls();
         try {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
           if (!alive(token, job)) return;
-          if (!forceAI) {
-            const quick = quickMask(original);
-            if (quick) { setForeground(quick.alreadyTransparent ? original : applyMask(original, quick.alpha), quick.alreadyTransparent ? "alpha" : "quick"); return; }
-          }
-          bgStatus("AI model load ho raha hai. Pehli baar download mein time lag sakta hai.");
+          bgStatus("AI engine load ho raha hai…", "busy");
           let mod; const pending = getModule();
           try { mod = await deadline(pending, 35000, "AI module"); } catch (err) { if (modulePromise === pending) modulePromise = null; throw err; }
           if (!alive(token, job)) return;
           const remove = typeof mod.removeBackground === "function" ? mod.removeBackground : mod.default;
           if (typeof remove !== "function") throw new Error("AI engine unavailable");
-          // A small inference image saves decoding/matting work; apply its mask to the original.
-          const small = downsample(original, 1024), input = await toBlob(small, "image/png");
-          if (!alive(token, job)) return;
-          let lastUpdate = 0, progressText = "";
-          const blob = await deadline(remove(input, {
-            model: "small", output: { format: "image/png" }, progress: (key, current, total) => {
-              if (!alive(token, job) || !state.aiBusy || Date.now() - lastUpdate < 120) return; lastUpdate = Date.now();
-              const text = total > 0 && current >= 0 && current < total ? "AI assets load: " + Math.round(current / total * 100) + "% (current file)" : "AI photo process kar raha hai...";
-              if (text !== progressText) { progressText = text; bgStatus(text); }
+          phase = "processing"; let lastError;
+          const models = preferredAIModels();
+          for (let i = 0; i < models.length; i++) {
+            if (!alive(token, job)) return;
+            try {
+              const result = await runAIModel(remove, original, models[i], token, job);
+              if (!result || !alive(token, job)) return;
+              setForeground(result, "ai");
+              bgStatus(models[i] === "isnet_fp16" ? "AI HD Refine complete." : "AI Lite Refine complete.", "success");
+              return;
+            } catch (err) {
+              lastError = err;
+              if (!alive(token, job)) return;
+              // Don't launch another inference if the previous one timed out and
+              // could still be running, or if the internet is offline.
+              if (i === models.length - 1 || navigator.onLine === false || /timed out/i.test(String(err?.message))) throw err;
+              bgStatus("HD model nahi chala. Lite AI try ho raha hai…", "busy");
+              console.warn("AI HD fallback", err);
             }
-          }), 120000, "AI processing");
-          if (!alive(token, job)) return;
-          const result = await decodeBlob(blob); if (!alive(token, job)) return;
-          const ratio = result.naturalWidth / result.naturalHeight;
-          if (Math.abs(ratio - small.width / small.height) > .025) throw new Error("AI output aspect mismatch");
-          const alpha = makeCanvas(result.naturalWidth, result.naturalHeight), ctx = alpha.getContext("2d"); ctx.drawImage(result, 0, 0);
-          const probe = downsample(alpha, 100), pixels = probe.getContext("2d").getImageData(0, 0, probe.width, probe.height).data; let hidden = 0, visible = 0;
-          for (let i = 3; i < pixels.length; i += 4) { if (pixels[i] < 32) hidden++; if (pixels[i] > 180) visible++; }
-          if (hidden < probe.width * probe.height * .025 || visible < probe.width * probe.height * .08) throw new Error("AI mask invalid");
-          setForeground(applyMask(original, alpha), "ai");
+          }
+          throw lastError || new Error("AI model failed");
         } catch (err) {
-          if (alive(token, job)) { console.warn("Passport BG removal error", err); bgStatus(state.foreground ? "AI Refine nahi ho paaya. Quick result abhi bhi ready hai." : "AI load/processing nahi hui. Internet check karein aur dobara try karein."); message("BG removal complete nahi hui. Original photo safe hai.", "error"); }
+          if (alive(token, job)) { console.warn("Passport AI Refine error", err); bgStatus(aiErrorText(err, phase), "error"); }
         } finally { if (alive(token, job)) { state.aiBusy = false; syncControls(); } }
       }
-      window.q2pPassportRemoveBackground = () => removeBackground(false);
-      $("q2pPassportRemoveBg").onclick = () => removeBackground(false); $("q2pPassportRefineBg").onclick = () => removeBackground(true);
-      $("q2pPassportRestoreBg").onclick = () => { state.foreground = null; state.bgMode = "original"; state.enhanceCache = null; state.compare = false; bgStatus("Original background restore ho gaya."); scheduleCrop(); syncControls(); };
+      window.q2pPassportRemoveBackground = () => removeBackground();
+      $("q2pPassportRefineBg").onclick = () => removeBackground();
+      $("q2pPassportRestoreBg").onclick = () => {
+        if (state.exporting || !state.image) return;
+        // Ignore late results from any AI run the customer has skipped.
+        ++aiJob; state.aiBusy = false;
+        state.foreground = null; state.bgMode = "original"; state.enhanceCache = null; state.compare = false;
+        bgStatus("Original BG selected.", "idle"); scheduleCrop(); syncControls();
+      };
       window.q2pPassportEnhancePhoto = () => { if (!state.image) return; state.enhanced = !state.enhanced; state.compare = false; state.enhanceCache = null; syncControls(); scheduleCrop(); message(state.enhanced ? "Natural photo enhancement ON." : "Original appearance restore ho gayi.", "success"); };
       $("q2pPassportEnhance").onclick = window.q2pPassportEnhancePhoto;
       $("q2pPassportStrength").addEventListener("input", e => {
@@ -8410,35 +9278,39 @@
       function point(e) { const r = stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
       stage.addEventListener("dblclick", () => window.q2pPassportAutoFit());
       stage.addEventListener("pointerdown", e => {
-        if (!state.image) return; e.preventDefault(); stage.setPointerCapture(e.pointerId); state.pointers.set(e.pointerId, point(e));
+        if (!canCrop()) return; e.preventDefault();
+        try { stage.setPointerCapture(e.pointerId); } catch (_) { }
+        state.pointers.set(e.pointerId, point(e));
         if (state.pointers.size === 1) state.dragStart = { point: point(e), panX: state.panX, panY: state.panY };
         if (state.pointers.size === 2) { const [a, b] = [...state.pointers.values()]; state.pinchStart = Math.hypot(a.x - b.x, a.y - b.y); state.zoomStart = state.zoom; }
       });
       stage.addEventListener("pointermove", e => {
-        if (!state.pointers.has(e.pointerId)) return;
+        if (!canCrop() || !state.pointers.has(e.pointerId)) return;
         state.pointers.set(e.pointerId, point(e));
         if (state.pointers.size === 1 && state.dragStart) { const p = point(e), s = state.dragStart; state.panX = s.panX + p.x - s.point.x; state.panY = s.panY + p.y - s.point.y; }
         else if (state.pointers.size === 2 && state.pinchStart > 0) { const [a, b] = [...state.pointers.values()]; state.zoom = clamp(state.zoomStart * Math.hypot(a.x - b.x, a.y - b.y) / state.pinchStart, 1, 4); }
         scheduleCrop();
       });
       for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) stage.addEventListener(ev, e => {
+        if (!state.pointers.has(e.pointerId)) return;
         state.pointers.delete(e.pointerId); state.pinchStart = 0;
         if (state.pointers.size === 1) { const p = [...state.pointers.values()][0]; state.dragStart = { point: p, panX: state.panX, panY: state.panY }; } else state.dragStart = null;
       });
-      for (const key of sides) $("q2pTrim" + key).addEventListener("input", e => { state.trim[key.toLowerCase()] = Number(e.target.value); $("q2pTrim" + key + "Value").textContent = e.target.value + "%"; scheduleCrop(); });
       function clearState() {
-        generation++; aiJob++; clearTimeout(enhanceTimer); if (renderFrame) cancelAnimationFrame(renderFrame); renderFrame = 0; state = fresh();
+        generation++; aiJob++; stopCropGestures(); clearTimeout(enhanceTimer); if (renderFrame) cancelAnimationFrame(renderFrame); renderFrame = 0; state = fresh();
         cropCtx.clearRect(0, 0, W, H); sheetCanvas.width = 600; sheetCanvas.height = 900;
         $("q2pPassportInput").value = ""; $("q2pPassportCamera").value = "";
       }
       window.q2pPassportOpen = () => {
         const cfg = window.q2pPassportConfig;
+        if (shopPrinterType === "BW") { window.q2pToast?.("Passport Photo ke liye Colour printer chahiye.", "error"); return; }
         if (!cfg?.enabled || !cfg.options?.length) { window.q2pToast?.("Is shop par Passport Photo service available nahi hai.", "error"); return; }
         if (typeof ensureUploadAllowed === "function" && !ensureUploadAllowed()) return;
         if (open()) return;
         clearState(); state.selected = cfg.options.find(o => o.key === "4x6")?.key || cfg.options[0].key; state.quantity = firstQuantity(selectedOption());
         oldOverflow = document.body.style.overflow; document.body.style.overflow = "hidden"; root.classList.add("open"); root.setAttribute("aria-hidden", "false");
         resetAppearance(); changeTab("crop"); showStep("upload"); $("q2pPassportTitle").focus();
+        warmModule();
       };
       window.q2pPassportClose = () => {
         if (!open() || state.exporting) return;
@@ -8449,6 +9321,7 @@
       window.q2pPassportUseSheet = async () => {
         const opt = selectedOption(), price = cost(opt);
         if (state.exporting || state.aiBusy || !state.image || !opt || price === null) return;
+        if (shopPrinterType === "BW") { message("Passport Photo ke liye Colour printer chahiye.", "error"); return; }
         if (typeof ensureUploadAllowed === "function" && !ensureUploadAllowed()) { window.q2pPassportClose(); return; }
         state.exporting = true; syncControls(); const btn = $("q2pPassportContinue"); btn.textContent = "Print sheet ready ho rahi hai...";
         try {

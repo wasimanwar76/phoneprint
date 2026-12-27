@@ -1,821 +1,858 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Subscription Verifying Payment - Quick2Print</title>
 
-    <link rel="shortcut icon" href="./favicon.png" type="image/x-icon" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscription Verifying Payment - Quick2Print</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              q2p: "#211B8F",
-              q2pdark: "#17135F",
-              q2pyellow: "#FFB800",
-              q2pcyan: "#00B8D9",
-              q2pmagenta: "#E83E8C",
-            },
+  <link rel="shortcut icon" href="./favicon.png" type="image/x-icon" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            q2p: "#211B8F",
+            q2pdark: "#17135F",
+            q2pyellow: "#FFB800",
+            q2pcyan: "#00B8D9",
+            q2pmagenta: "#E83E8C",
           },
         },
-      };
-    </script>
+      },
+    };
+  </script>
 
-    <script src="./block.js"></script>
+  <script src="./block.js"></script>
 
-    <style>
-      body {
-        font-family:
-          Inter,
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          sans-serif;
-      }
+  <style>
+    body {
+      font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
 
-      .success-circle {
-        animation: pop 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-      }
+    .success-circle {
+      animation: pop 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
 
-      .success-check {
-        stroke-dasharray: 80;
-        stroke-dashoffset: 80;
-        animation: draw 0.7s 0.35s ease forwards;
-      }
+    .success-check {
+      stroke-dasharray: 80;
+      stroke-dashoffset: 80;
+      animation: draw 0.7s 0.35s ease forwards;
+    }
 
-      .ring {
-        animation: pulseRing 2s ease-out infinite;
-      }
+    .ring {
+      animation: pulseRing 2s ease-out infinite;
+    }
 
-      @keyframes pop {
-        0% {
-          transform: scale(0.55);
-          opacity: 0;
-        }
-        70% {
-          transform: scale(1.08);
-        }
-        100% {
-          transform: scale(1);
-          opacity: 1;
-        }
-      }
-
-      @keyframes draw {
-        to {
-          stroke-dashoffset: 0;
-        }
-      }
-
-      @keyframes pulseRing {
-        0% {
-          transform: scale(0.9);
-          opacity: 0.65;
-        }
-        70%,
-        100% {
-          transform: scale(1.18);
-          opacity: 0;
-        }
-      }
-
-      .card {
-        animation: cardIn 0.55s 0.12s ease both;
-      }
-
-      @keyframes cardIn {
-        from {
-          transform: translateY(18px);
-          opacity: 0;
-        }
-        to {
-          transform: translateY(0);
-          opacity: 1;
-        }
-      }
-
-      /* Quick2Print full-page verification loader */
-      .q2p-loader {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        background: rgba(248, 250, 252, 0.97);
-        backdrop-filter: blur(8px);
-        transition:
-          opacity 0.3s ease,
-          visibility 0.3s ease;
-      }
-      .q2p-loader.is-hidden {
+    @keyframes pop {
+      0% {
+        transform: scale(0.55);
         opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
       }
-      .q2p-loader-card {
-        width: min(100%, 360px);
-        border: 1px solid #e2e8f0;
-        border-radius: 24px;
-        background: #fff;
-        padding: 30px 24px;
-        text-align: center;
-        box-shadow: 0 24px 70px rgba(33, 27, 143, 0.12);
+
+      70% {
+        transform: scale(1.08);
       }
-      .q2p-loader-orbit {
-        position: relative;
-        width: 76px;
-        height: 76px;
-        margin: 0 auto 20px;
-        border: 5px solid #e0e7ff;
-        border-top-color: #211b8f;
-        border-right-color: #00b8d9;
-        border-radius: 50%;
-        animation: q2pSpin 0.9s linear infinite;
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
       }
-      .q2p-loader-orbit::after {
-        content: "";
-        position: absolute;
-        inset: 13px;
-        border: 3px solid #ffb800;
-        border-bottom-color: transparent;
-        border-radius: 50%;
-        animation: q2pSpin 1.3s linear infinite reverse;
+    }
+
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0;
       }
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.65;
+      }
+
+      70%,
+      100% {
+        transform: scale(1.18);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      animation: cardIn 0.55s 0.12s ease both;
+    }
+
+    @keyframes cardIn {
+      from {
+        transform: translateY(18px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Quick2Print full-page verification loader */
+    .q2p-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(248, 250, 252, 0.97);
+      backdrop-filter: blur(8px);
+      transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+    }
+
+    .q2p-loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .q2p-loader-card {
+      width: min(100%, 360px);
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      background: #fff;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(33, 27, 143, 0.12);
+    }
+
+    .q2p-loader-orbit {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 20px;
+      border: 5px solid #e0e7ff;
+      border-top-color: #211b8f;
+      border-right-color: #00b8d9;
+      border-radius: 50%;
+      animation: q2pSpin 0.9s linear infinite;
+    }
+
+    .q2p-loader-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 13px;
+      border: 3px solid #ffb800;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      animation: q2pSpin 1.3s linear infinite reverse;
+    }
+
+    .q2p-loader-dot {
+      width: 8px;
+      height: 8px;
+      display: inline-block;
+      margin: 0 3px;
+      border-radius: 50%;
+      background: #211b8f;
+      animation: q2pBounce 1s ease-in-out infinite;
+    }
+
+    .q2p-loader-dot:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .q2p-loader-dot:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes q2pSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes q2pBounce {
+
+      0%,
+      60%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.45;
+      }
+
+      30% {
+        transform: translateY(-5px);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .q2p-loader-orbit,
+      .q2p-loader-orbit::after,
       .q2p-loader-dot {
-        width: 8px;
-        height: 8px;
-        display: inline-block;
-        margin: 0 3px;
-        border-radius: 50%;
-        background: #211b8f;
-        animation: q2pBounce 1s ease-in-out infinite;
+        animation: none;
       }
-      .q2p-loader-dot:nth-child(2) {
-        animation-delay: 0.15s;
-      }
-      .q2p-loader-dot:nth-child(3) {
-        animation-delay: 0.3s;
-      }
-      @keyframes q2pSpin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @keyframes q2pBounce {
-        0%,
-        60%,
-        100% {
-          transform: translateY(0);
-          opacity: 0.45;
-        }
-        30% {
-          transform: translateY(-5px);
-          opacity: 1;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .q2p-loader-orbit,
-        .q2p-loader-orbit::after,
-        .q2p-loader-dot {
-          animation: none;
-        }
-        .q2p-loader {
-          transition: none;
-        }
-      }
-    </style>
-  </head>
 
-  <body class="min-h-screen bg-slate-50 text-slate-900">
-    <div
-      id="pageLoader"
-      class="q2p-loader"
-      role="status"
-      aria-live="polite"
-      aria-label="Verifying payment"
-    >
-      <div class="q2p-loader-card">
-        <div class="q2p-loader-orbit" aria-hidden="true"></div>
-        <p class="text-xs font-black uppercase tracking-[0.22em] text-q2p">
-          Quick2Print
-        </p>
-        <h2 id="loaderTitle" class="mt-3 text-xl font-extrabold text-slate-900">
-          Verifying your payment
-        </h2>
-        <p id="loaderMessage" class="mt-2 text-sm leading-6 text-slate-500">
-          Securely checking your transaction with Cashfree. Please wait.
-        </p>
-        <div class="mt-5" aria-hidden="true">
-          <span class="q2p-loader-dot"></span
-          ><span class="q2p-loader-dot"></span
-          ><span class="q2p-loader-dot"></span>
-        </div>
-        <p class="mt-4 text-[11px] font-medium text-slate-400">
-          Please don’t refresh or close this page.
-        </p>
+      .q2p-loader {
+        transition: none;
+      }
+    }
+  </style>
+  <style id="q2p-payment-result-styles">
+    .q2p-result-hero {
+      background: linear-gradient(135deg, #17135f, #302397);
+      color: white;
+      transition: background .2s ease
+    }
+
+    .q2p-result-icon {
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 50%;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1
+    }
+
+    #paymentHeroMessage {
+      color: rgba(255, 255, 255, .87)
+    }
+
+    .q2p-result-hero[data-state="paid"] .q2p-result-icon {
+      background: #059669;
+      border-color: #6ee7b7;
+      animation: q2pResultPop .25s ease-out
+    }
+
+    .q2p-result-hero[data-state="failed"] {
+      background: linear-gradient(135deg, #821d36, #b42342)
+    }
+
+    .q2p-result-hero[data-state="failed"] .q2p-result-icon {
+      background: #fff1f2;
+      color: #b42342;
+      border-color: #fecdd3
+    }
+
+    .q2p-result-hero[data-state="pending"],
+    .q2p-result-hero[data-state="review"] {
+      background: linear-gradient(135deg, #17135f, #302397)
+    }
+
+    .q2p-result-hero[data-state="pending"] .q2p-result-icon,
+    .q2p-result-hero[data-state="review"] .q2p-result-icon {
+      background: #fff0c2;
+      color: #8b5100;
+      border-color: #ffcf54
+    }
+
+    .q2p-status-panel {
+      text-align: center;
+      animation: q2pResultPop .2s ease-out
+    }
+
+    .q2p-status-hint {
+      text-align: left;
+      border: 1px solid #f6dfaa;
+      background: #fffbeb;
+      color: #785009;
+      border-radius: 12px;
+      padding: 10px 12px
+    }
+
+    .q2p-status-panel[data-state="failed"] .q2p-status-hint {
+      background: #fff7f8;
+      border-color: #f2ced6;
+      color: #8f2040
+    }
+
+    .q2p-status-primary,
+    .q2p-status-secondary {
+      min-height: 44px;
+      border-radius: 11px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 12px;
+      cursor: pointer
+    }
+
+    .q2p-status-primary {
+      background: #ffb800;
+      color: #17135f;
+      border: 1px solid #ffb800
+    }
+
+    .q2p-status-secondary {
+      background: #fff;
+      color: #211b8f;
+      border: 1px solid #d9dcee
+    }
+
+    .q2p-status-primary:disabled {
+      opacity: .65;
+      cursor: wait
+    }
+
+    .q2p-status-primary:focus-visible,
+    .q2p-status-secondary:focus-visible {
+      outline: 3px solid #00b8d9;
+      outline-offset: 2px
+    }
+
+    @keyframes q2pResultPop {
+      from {
+        opacity: 0;
+        transform: translateY(5px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @media(max-width:640px) {
+      body>div.min-h-screen {
+        padding-top: 14px;
+        padding-bottom: 14px
+      }
+
+      main>div.mb-8 {
+        margin-bottom: 13px
+      }
+
+      main>div.mb-8 img {
+        width: 165px
+      }
+
+      .q2p-result-hero {
+        padding: 17px 12px
+      }
+
+      .q2p-result-icon {
+        width: 49px;
+        height: 49px;
+        font-size: 26px
+      }
+
+      .card>div:last-child {
+        padding: 15px
+      }
+
+      .q2p-status-panel .mt-5 {
+        margin-top: 13px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .q2p-result-hero,
+      .q2p-result-icon,
+      .q2p-status-panel {
+        transition: none;
+        animation: none !important
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <div id="pageLoader" class="q2p-loader" role="status" aria-live="polite" aria-label="Verifying payment">
+    <div class="q2p-loader-card">
+      <div class="q2p-loader-orbit" aria-hidden="true"></div>
+      <p class="text-xs font-black uppercase tracking-[0.22em] text-q2p">
+        Quick2Print
+      </p>
+      <h2 id="loaderTitle" class="mt-3 text-xl font-extrabold text-slate-900">
+        Verifying your payment
+      </h2>
+      <p id="loaderMessage" class="mt-2 text-sm leading-6 text-slate-500">
+        Securely checking your transaction with Cashfree. Please wait.
+      </p>
+      <div class="mt-5" aria-hidden="true">
+        <span class="q2p-loader-dot"></span><span class="q2p-loader-dot"></span><span class="q2p-loader-dot"></span>
       </div>
+      <p class="mt-4 text-[11px] font-medium text-slate-400">
+        Please don’t refresh or close this page.
+      </p>
     </div>
-    <div class="min-h-screen flex items-center justify-center px-4 py-10">
-      <main class="w-full max-w-2xl">
-        <!-- Brand -->
-        <div class="mb-8 text-center">
-          <!-- Logo -->
-          <div class="flex justify-center">
-            <img
-              src="./logo.png"
-              alt="Quick2Print"
-              class="h-auto w-[230px] object-contain sm:w-[260px]"
-            />
-          </div>
-
-          <!-- Tagline -->
-          <div
-            class="mt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 sm:text-[11px]"
-          >
-            QR <span class="text-q2p">→</span> Upload
-            <span class="text-q2p">→</span> Auto Print
-          </div>
+  </div>
+  <div class="min-h-screen flex items-center justify-center px-4 py-10">
+    <main class="w-full max-w-2xl">
+      <!-- Brand -->
+      <div class="mb-8 text-center">
+        <!-- Logo -->
+        <div class="flex justify-center">
+          <img src="./logo.png" alt="Quick2Print" class="h-auto w-[230px] object-contain sm:w-[260px]" />
         </div>
 
-        <section
-          class="card overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60"
-        >
-          <!-- Success header -->
-          <div
-            class="relative overflow-hidden bg-gradient-to-br from-q2pdark via-q2p to-indigo-700 px-6 py-12 text-center text-white"
-          >
-            <div
-              class="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/10"
-            ></div>
-            <div
-              class="absolute -bottom-20 -left-10 h-44 w-44 rounded-full bg-q2pyellow/10"
-            ></div>
+        <!-- Tagline -->
+        <div class="mt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 sm:text-[11px]">
+          QR <span class="text-q2p">→</span> Upload
+          <span class="text-q2p">→</span> Auto Print
+        </div>
+      </div>
 
-            <div class="relative mx-auto mb-5 h-24 w-24">
-              <div
-                class="ring absolute inset-0 rounded-full border-4 border-emerald-300/40"
-              ></div>
-              <div
-                class="success-circle relative flex h-24 w-24 items-center justify-center rounded-full bg-emerald-500 shadow-lg shadow-emerald-950/20"
-              >
-                <svg
-                  width="52"
-                  height="52"
-                  viewBox="0 0 52 52"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    class="success-check"
-                    d="M14 27L23 36L39 17"
-                    stroke="white"
-                    stroke-width="5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </div>
-            </div>
+      <section class="card overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
+        <!-- Payment status: neutral until verified by the server. -->
+        <div id="paymentHero" data-state="checking" class="q2p-result-hero px-5 py-7 text-center">
+          <div id="paymentHeroIcon" class="q2p-result-icon mx-auto" aria-hidden="true">…</div>
+          <h1 id="paymentHeroTitle" class="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Verifying Payment</h1>
+          <p id="paymentHeroMessage" class="mx-auto mt-2 max-w-md text-sm leading-6">Cashfree se payment status confirm
+            kar rahe hain.</p>
+        </div>
 
-            <h1 class="relative text-3xl font-black tracking-tight sm:text-4xl">
-              Payment Successful
-            </h1>
-            <p
-              class="relative mx-auto mt-3 max-w-md text-sm leading-6 text-indigo-100 sm:text-base"
-            >
-              We are confirming your payment with Cashfree. This page will show
-              success only after server-side verification.
+        <!-- Details -->
+        <div class="p-6 sm:p-8">
+          <div id="loading" class="py-8 text-center">
+            <div class="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-q2p"></div>
+            <p class="mt-3 text-sm font-medium text-slate-500">
+              Loading payment details...
             </p>
           </div>
 
-          <!-- Details -->
-          <div class="p-6 sm:p-8">
-            <div id="loading" class="py-8 text-center">
+          <div id="content" class="hidden">
+            <!-- Activation notice -->
+            <div class="mb-6 flex gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
               <div
-                class="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-q2p"
-              ></div>
-              <p class="mt-3 text-sm font-medium text-slate-500">
-                Loading payment details...
-              </p>
-            </div>
-
-            <div id="content" class="hidden">
-              <!-- Activation notice -->
-              <div
-                class="mb-6 flex gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"
-              >
-                <div
-                  class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white"
-                >
-                  ✓
-                </div>
-                <div>
-                  <p class="font-bold text-emerald-900">
-                    Subscription activated
-                  </p>
-                  <p class="mt-1 text-sm leading-5 text-emerald-700">
-                    Your plan is now active. You can continue to your shop
-                    dashboard.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Main summary -->
-              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                <div class="mb-4 flex items-center justify-between gap-4">
-                  <div>
-                    <p
-                      class="text-xs font-bold uppercase tracking-wider text-slate-400"
-                    >
-                      Subscription Plan
-                    </p>
-                    <p
-                      id="planName"
-                      class="mt-1 text-xl font-black text-q2pdark"
-                    >
-                      —
-                    </p>
-                  </div>
-                  <div class="text-right">
-                    <p
-                      class="text-xs font-bold uppercase tracking-wider text-slate-400"
-                    >
-                      Amount Paid
-                    </p>
-                    <p
-                      id="amount"
-                      class="mt-1 text-xl font-black text-slate-900"
-                    >
-                      ₹—
-                    </p>
-                  </div>
-                </div>
-
-                <div class="grid gap-3 sm:grid-cols-2">
-                  <div class="rounded-xl bg-white p-4">
-                    <p class="text-xs font-semibold text-slate-400">
-                      Payment Status
-                    </p>
-                    <p class="mt-1 font-bold text-emerald-600">VERIFYING</p>
-                  </div>
-
-                  <div class="rounded-xl bg-white p-4">
-                    <p class="text-xs font-semibold text-slate-400">
-                      Payment Method
-                    </p>
-                    <p id="paymentMethod" class="mt-1 font-bold text-slate-800">
-                      Online Payment
-                    </p>
-                  </div>
-
-                  <div class="rounded-xl bg-white p-4">
-                    <p class="text-xs font-semibold text-slate-400">
-                      Subscription Start
-                    </p>
-                    <p id="startDate" class="mt-1 font-bold text-slate-800">
-                      —
-                    </p>
-                  </div>
-
-                  <div class="rounded-xl bg-white p-4">
-                    <p class="text-xs font-semibold text-slate-400">
-                      Subscription End
-                    </p>
-                    <p id="endDate" class="mt-1 font-bold text-slate-800">—</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Transaction details -->
-              <div class="mt-6">
-                <h2
-                  class="mb-3 text-sm font-black uppercase tracking-wider text-slate-500"
-                >
-                  Transaction Details
-                </h2>
-
-                <div
-                  class="divide-y divide-slate-100 rounded-2xl border border-slate-200"
-                >
-                  <div
-                    class="flex items-center justify-between gap-4 px-4 py-3"
-                  >
-                    <span class="text-sm text-slate-500">Shop ID</span>
-                    <span
-                      id="shopId"
-                      class="max-w-[65%] truncate text-right text-sm font-bold text-slate-800"
-                      >—</span
-                    >
-                  </div>
-
-                  <div
-                    class="flex items-center justify-between gap-4 px-4 py-3"
-                  >
-                    <span class="text-sm text-slate-500"
-                      >Cashfree Order ID</span
-                    >
-                    <span
-                      id="orderId"
-                      class="max-w-[65%] truncate text-right text-xs font-semibold text-slate-700"
-                      >—</span
-                    >
-                  </div>
-
-                  <div
-                    class="flex items-center justify-between gap-4 px-4 py-3"
-                  >
-                    <span class="text-sm text-slate-500">Payment ID</span>
-                    <span
-                      id="paymentId"
-                      class="max-w-[65%] truncate text-right text-xs font-semibold text-slate-700"
-                      >—</span
-                    >
-                  </div>
-
-                  <div
-                    class="flex items-center justify-between gap-4 px-4 py-3"
-                  >
-                    <span class="text-sm text-slate-500">Transaction Date</span>
-                    <span
-                      id="paymentDate"
-                      class="text-right text-sm font-semibold text-slate-700"
-                      >—</span
-                    >
-                  </div>
-                </div>
-              </div>
-
-              <!-- Buttons -->
-              <div class="mt-7 grid gap-3 sm:grid-cols-2">
-                <button
-                  id="dashboardBtn"
-                  type="button"
-                  class="flex items-center justify-center gap-2 rounded-xl bg-q2pdark px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-indigo-200 transition hover:bg-q2p"
-                >
-                  Go to Dashboard
-                  <span>→</span>
-                </button>
-
-                <button
-                  type="button"
-                  onclick="window.print()"
-                  class="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-extrabold text-slate-700 transition hover:bg-slate-50"
-                >
-                  Print Receipt
-                </button>
-              </div>
-
-              <p class="mt-6 text-center text-xs leading-5 text-slate-400">
-                Keep this page or your transaction details for your records. If
-                you have any issue with your subscription, contact Quick2Print
-                support.
-              </p>
-            </div>
-
-            <!-- Fallback -->
-            <div id="fallback" class="hidden py-8 text-center">
-              <div
-                class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-600"
-              >
+                class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
                 ✓
               </div>
-              <h2 class="mt-4 text-xl font-black text-slate-900">
-                Payment Successful
+              <div>
+                <p class="font-bold text-emerald-900">
+                  Subscription activated
+                </p>
+                <p class="mt-1 text-sm leading-5 text-emerald-700">
+                  Your plan is now active. You can continue to your shop
+                  dashboard.
+                </p>
+              </div>
+            </div>
+
+            <!-- Main summary -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <div class="mb-4 flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    Subscription Plan
+                  </p>
+                  <p id="planName" class="mt-1 text-xl font-black text-q2pdark">
+                    —
+                  </p>
+                </div>
+                <div class="text-right">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    Amount Paid
+                  </p>
+                  <p id="amount" class="mt-1 text-xl font-black text-slate-900">
+                    ₹—
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div class="rounded-xl bg-white p-4">
+                  <p class="text-xs font-semibold text-slate-400">
+                    Payment Status
+                  </p>
+                  <p class="mt-1 font-bold text-emerald-600">VERIFYING</p>
+                </div>
+
+                <div class="rounded-xl bg-white p-4">
+                  <p class="text-xs font-semibold text-slate-400">
+                    Payment Method
+                  </p>
+                  <p id="paymentMethod" class="mt-1 font-bold text-slate-800">
+                    Online Payment
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-white p-4">
+                  <p class="text-xs font-semibold text-slate-400">
+                    Subscription Start
+                  </p>
+                  <p id="startDate" class="mt-1 font-bold text-slate-800">
+                    —
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-white p-4">
+                  <p class="text-xs font-semibold text-slate-400">
+                    Subscription End
+                  </p>
+                  <p id="endDate" class="mt-1 font-bold text-slate-800">—</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transaction details -->
+            <div class="mt-6">
+              <h2 class="mb-3 text-sm font-black uppercase tracking-wider text-slate-500">
+                Transaction Details
               </h2>
-              <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
-                Your payment was successful. Please open your dashboard to view
-                the updated subscription.
-              </p>
-              <button
-                type="button"
-                onclick="goToDashboard()"
-                class="mt-6 rounded-xl bg-q2pdark px-6 py-3 text-sm font-extrabold text-white hover:bg-q2p"
-              >
+
+              <div class="divide-y divide-slate-100 rounded-2xl border border-slate-200">
+                <div class="flex items-center justify-between gap-4 px-4 py-3">
+                  <span class="text-sm text-slate-500">Shop ID</span>
+                  <span id="shopId" class="max-w-[65%] truncate text-right text-sm font-bold text-slate-800">—</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-4 px-4 py-3">
+                  <span class="text-sm text-slate-500">Cashfree Order ID</span>
+                  <span id="orderId"
+                    class="max-w-[65%] truncate text-right text-xs font-semibold text-slate-700">—</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-4 px-4 py-3">
+                  <span class="text-sm text-slate-500">Payment ID</span>
+                  <span id="paymentId"
+                    class="max-w-[65%] truncate text-right text-xs font-semibold text-slate-700">—</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-4 px-4 py-3">
+                  <span class="text-sm text-slate-500">Transaction Date</span>
+                  <span id="paymentDate" class="text-right text-sm font-semibold text-slate-700">—</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="mt-7 grid gap-3 sm:grid-cols-2">
+              <button id="dashboardBtn" type="button"
+                class="flex items-center justify-center gap-2 rounded-xl bg-q2pdark px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-indigo-200 transition hover:bg-q2p">
                 Go to Dashboard
+                <span>→</span>
+              </button>
+
+              <button type="button" onclick="window.print()"
+                class="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-extrabold text-slate-700 transition hover:bg-slate-50">
+                Print Receipt
               </button>
             </div>
+
+            <p class="mt-6 text-center text-xs leading-5 text-slate-400">
+              Keep this page or your transaction details for your records. If
+              you have any issue with your subscription, contact Quick2Print
+              support.
+            </p>
           </div>
-        </section>
 
-        <p class="mt-6 text-center text-xs font-medium text-slate-400">
-          © <span id="year"></span> Quick2Print. All rights reserved.
-        </p>
-      </main>
-    </div>
+          <!-- Clear failure, expiry, and pending states. No premature success notice. -->
+          <div id="fallback" class="hidden q2p-status-panel" role="status" aria-live="polite">
+            <div id="fallbackHint" class="q2p-status-hint text-sm leading-5"></div>
+            <p id="fallbackReference" class="mt-3 text-xs text-slate-500 break-all"></p>
+            <div class="mt-5 grid gap-2 sm:grid-cols-2">
+              <button id="retryVerificationBtn" type="button" class="q2p-status-primary"
+                onclick="runVerification()">Check Payment Status</button>
+              <button type="button" class="q2p-status-secondary" onclick="goToDashboard()">Go to Dashboard</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <script>
-      /*
-       * Quick2Print Subscription Payment Success
-       *
-       * SECURITY FLOW:
-       * Cashfree -> this page -> backend /verify -> Cashfree API check
-       * -> amount/order validation -> DB payment_status=PAID
-       * -> shops subscription activated -> success UI displayed.
-       *
-       * IMPORTANT:
-       * Do not trust amount, plan, payment_id, status, or dates from
-       * Cashfree/browser query parameters. They are display hints only.
-       * The backend is the source of truth.
-       */
+      <p class="mt-6 text-center text-xs font-medium text-slate-400">
+        © <span id="year"></span> Quick2Print. All rights reserved.
+      </p>
+    </main>
+  </div>
 
-      const PAYMENT_API = "https://quick2print-payment-subscription.vercel.app";
+  <script>
+    /*
+     * Quick2Print Subscription Payment Success
+     *
+     * SECURITY FLOW:
+     * Cashfree -> this page -> backend /verify -> Cashfree API check
+     * -> amount/order validation -> DB payment_status=PAID
+     * -> shops subscription activated -> success UI displayed.
+     *
+     * IMPORTANT:
+     * Do not trust amount, plan, payment_id, status, or dates from
+     * Cashfree/browser query parameters. They are display hints only.
+     * The backend is the source of truth.
+     */
 
-      const DASHBOARD_URL = "https://www.quick2print.in/dashboard.html";
+    const PAYMENT_API = "https://quick2print-payment-subscription.vercel.app";
 
-      const $ = (id) => document.getElementById(id);
+    const DASHBOARD_URL = "https://www.quick2print.in/dashboard.html";
 
-      function getParam(...names) {
-        const params = new URLSearchParams(window.location.search);
-        for (const name of names) {
-          const value = params.get(name);
-          if (value !== null && value !== "") return value;
-        }
-        return "";
+    const $ = (id) => document.getElementById(id);
+
+    function getParam(...names) {
+      const params = new URLSearchParams(window.location.search);
+      for (const name of names) {
+        const value = params.get(name);
+        if (value !== null && value !== "") return value;
       }
+      return "";
+    }
 
-      function setText(id, value) {
-        const el = $(id);
-        if (el) el.textContent = value ?? "—";
+    function setText(id, value) {
+      const el = $(id);
+      if (el) el.textContent = value ?? "—";
+    }
+
+    function updatePageLoader(title, message) {
+      const titleEl = $("loaderTitle");
+      const messageEl = $("loaderMessage");
+      if (titleEl && title) titleEl.textContent = title;
+      if (messageEl && message) messageEl.textContent = message;
+    }
+
+    function hidePageLoader() {
+      const loader = $("pageLoader");
+      if (loader) {
+        loader.classList.add("is-hidden");
+
       }
+    }
 
-      function updatePageLoader(title, message) {
-        const titleEl = $("loaderTitle");
-        const messageEl = $("loaderMessage");
-        if (titleEl && title) titleEl.textContent = title;
-        if (messageEl && message) messageEl.textContent = message;
-      }
+    function formatAmount(value) {
+      if (value === null || value === undefined || value === "") return "₹—";
+      const n = Number(value);
+      if (!Number.isFinite(n)) return "₹" + value;
+      return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 2,
+      }).format(n);
+    }
 
-      function hidePageLoader() {
-        const loader = $("pageLoader");
-        if (loader) {
-          loader.classList.add("is-hidden");
-          window.setTimeout(() => loader.remove(), 350);
-        }
-      }
-
-      function formatAmount(value) {
-        if (value === null || value === undefined || value === "") return "₹—";
-        const n = Number(value);
-        if (!Number.isFinite(n)) return "₹" + value;
-        return new Intl.NumberFormat("en-IN", {
-          style: "currency",
-          currency: "INR",
-          maximumFractionDigits: 2,
-        }).format(n);
-      }
-
-      function formatDate(value) {
-        if (!value) return "—";
-        const d = new Date(value);
-        if (Number.isNaN(d.getTime())) return "—";
-        return d.toLocaleString("en-IN", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-      }
-
-      function dashboardUrl(shopId) {
-        const params = new URLSearchParams();
-        if (shopId) params.set("shop_id", shopId);
-        return (
-          DASHBOARD_URL + (params.toString() ? "?" + params.toString() : "")
-        );
-      }
-
-      function showVerificationState(title, message) {
-        document
-          .querySelector(".card h1")
-          ?.replaceChildren(document.createTextNode(title));
-        const subtitle = document
-          .querySelector(".card h1")
-          ?.parentElement?.querySelector("p");
-        if (subtitle) subtitle.textContent = message;
-        updatePageLoader(title, message);
-      }
-
-      function showError(message) {
-        hidePageLoader();
-        $("loading").classList.add("hidden");
-        $("content").classList.add("hidden");
-        $("fallback").classList.remove("hidden");
-
-        const fallbackTitle = $("fallback").querySelector("h2");
-        const fallbackText = $("fallback").querySelector("p");
-
-        if (fallbackTitle) fallbackTitle.textContent = "Payment Not Confirmed";
-        if (fallbackText) {
-          fallbackText.textContent =
-            message ||
-            "We could not confirm this payment yet. Please do not make another payment until you check your dashboard or contact support.";
-        }
-
-        const fallbackIcon = $("fallback").querySelector("div");
-        if (fallbackIcon) {
-          fallbackIcon.className =
-            "mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-2xl text-amber-600";
-          fallbackIcon.textContent = "!";
-        }
-
-        showVerificationState(
-          "Payment Verification",
-          "Your subscription is not marked PAID until Cashfree confirms the transaction.",
-        );
-      }
-
-      async function apiVerify(subscriptionId, shopId) {
-        const response = await fetch(`${PAYMENT_API}/api/subscription/verify`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ subscriptionId, shopId }),
-        });
-
-        const result = await response.json().catch(() => ({}));
-
-        if (!response.ok || !result.success) {
-          const error = new Error(
-            result.message || "Payment verification failed.",
-          );
-          error.code = result?.error?.code || "";
-          throw error;
-        }
-
-        return result;
-      }
-
-      async function apiGetSubscription(subscriptionId, shopId) {
-        if (!subscriptionId || !shopId) {
-          throw new Error(
-            "Subscription ID and Shop ID are required to load the receipt.",
-          );
-        }
-        const url = new URL(
-          `${PAYMENT_API}/api/subscription/${encodeURIComponent(subscriptionId)}`,
-        );
-        url.searchParams.set("shop_id", shopId);
-        const response = await fetch(url.toString());
-
-        const result = await response.json().catch(() => ({}));
-
-        if (!response.ok || !result.success) {
-          throw new Error(
-            result.message || "Unable to load verified subscription details.",
-          );
-        }
-
-        return result.data;
-      }
-
-      async function verifyWithRetry(subscriptionId, shopId) {
-        const maxAttempts = 10;
-        const delayMs = 3000;
-
-        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-          try {
-            showVerificationState(
-              attempt === 1 ? "Verifying Payment" : "Confirming Payment",
-              `Checking Cashfree payment status securely (${attempt}/${maxAttempts}).`,
-            );
-
-            const result = await apiVerify(subscriptionId, shopId);
-            const status = String(
-              result?.data?.payment_status || "",
-            ).toUpperCase();
-
-            if (status === "PAID") return result;
-
-            if (status === "FAILED" || status === "EXPIRED") {
-              const err = new Error(
-                result.message || `Payment ${status.toLowerCase()}.`,
-              );
-              err.code = status;
-              throw err;
-            }
-
-            if (attempt < maxAttempts) {
-              await new Promise((resolve) => setTimeout(resolve, delayMs));
-            }
-          } catch (error) {
-            if (
-              error?.code === "PAYMENT_EXPIRED" ||
-              error?.code === "PAYMENT_AMOUNT_MISMATCH" ||
-              error?.code === "FAILED" ||
-              error?.code === "EXPIRED"
-            ) {
-              throw error;
-            }
-
-            if (attempt >= maxAttempts) throw error;
-            await new Promise((resolve) => setTimeout(resolve, delayMs));
-          }
-        }
-
-        throw new Error("Payment confirmation is taking longer than expected.");
-      }
-
-      async function loadSuccessData() {
-        setText("year", new Date().getFullYear());
-
-        const subscriptionId = getParam("subscription_id", "subscriptionId");
-        const shopId = getParam("shop_id", "shopId");
-
-        if (!subscriptionId || !shopId) {
-          throw new Error(
-            "Invalid payment return. Subscription ID or Shop ID is missing.",
-          );
-        }
-
-        /*
-         * NEVER show the success content before this call succeeds.
-         * The backend contacts Cashfree directly and updates Supabase.
-         */
-        await verifyWithRetry(subscriptionId, shopId);
-
-        /*
-         * Fetch canonical DB data AFTER verification. This prevents
-         * the success page from trusting browser/Cashfree query values.
-         */
-        const subscription = await apiGetSubscription(subscriptionId, shopId);
-
-        if (String(subscription.shop_id) !== String(shopId)) {
-          throw new Error(
-            "This payment session does not belong to the selected shop.",
-          );
-        }
-
-        if (String(subscription.payment_status).toUpperCase() !== "PAID") {
-          throw new Error(
-            "Payment verification completed without a PAID subscription record.",
-          );
-        }
-
-        const planName = subscription.plan_name || subscription.plan_id || "—";
-
-        setText("planName", planName);
-        setText("amount", formatAmount(subscription.amount));
-        setText("paymentId", subscription.cashfree_payment_id);
-        setText("orderId", subscription.cashfree_order_id);
-        setText("startDate", formatDate(subscription.started_at));
-        setText("endDate", formatDate(subscription.expires_at));
-        setText(
-          "paymentMethod",
-          subscription.payment_method || "Online Payment",
-        );
-        setText("paymentDate", formatDate(subscription.created_at));
-        setText("shopId", subscription.shop_id);
-
-        showVerificationState(
-          "Payment Successful",
-          "Cashfree has confirmed your payment and your Quick2Print subscription is now active.",
-        );
-
-        const status = document.querySelector(
-          "#content p.font-bold.text-emerald-600",
-        );
-        if (status) status.textContent = "PAID";
-
-        $("loading").classList.add("hidden");
-        $("content").classList.remove("hidden");
-        hidePageLoader();
-
-        $("dashboardBtn").onclick = () => {
-          window.location.href = dashboardUrl(subscription.shop_id);
-        };
-      }
-
-      $("dashboardBtn").addEventListener("click", () => {
-        const shopId = getParam("shop_id", "shopId");
-        const loader = $("pageLoader");
-        if (loader) {
-          loader.classList.remove("is-hidden");
-          updatePageLoader(
-            "Opening dashboard",
-            "Taking you to your Quick2Print shop dashboard.",
-          );
-        }
-        window.location.href = dashboardUrl(shopId);
+    function formatDate(value) {
+      if (!value) return "—";
+      const d = new Date(value);
+      if (Number.isNaN(d.getTime())) return "—";
+      return d.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
       });
+    }
 
-      (async function init() {
-        try {
-          await loadSuccessData();
-        } catch (error) {
-          console.error("[Q2P SUCCESS VERIFICATION]", error);
-          showError(
-            error?.message ||
-              "We could not confirm your payment. Please check your dashboard or contact Quick2Print support.",
-          );
-        }
-      })();
-    </script>
-  </body>
+    function dashboardUrl(shopId) {
+      const params = new URLSearchParams();
+      if (shopId) params.set("shop_id", shopId);
+      return (
+        DASHBOARD_URL + (params.toString() ? "?" + params.toString() : "")
+      );
+    }
+
+    const Q2P_VERIFY_WINDOW_MS = 4400;
+    let verificationBusy = false;
+
+    function showVerificationState(title, message, state = "checking") {
+      setText("paymentHeroTitle", title);
+      setText("paymentHeroMessage", message);
+      $("paymentHero").dataset.state = state;
+      setText("paymentHeroIcon", { checking: "…", paid: "✓", failed: "×", pending: "!", review: "!" }[state] || "!");
+      updatePageLoader(title, message);
+    }
+
+    function paymentIssue(code, message) {
+      const error = new Error(message || code);
+      error.code = String(code || "").toUpperCase();
+      return error;
+    }
+
+    function paymentStatusCode(value) {
+      const status = String(value || "").trim().toUpperCase().replace(/[- ]+/g, "_");
+      if (["FAILED", "PAYMENT_FAILED", "FAILURE", "DECLINED", "PAYMENT_DECLINED"].includes(status)) return "FAILED";
+      if (["EXPIRED", "PAYMENT_EXPIRED", "ORDER_EXPIRED"].includes(status)) return "EXPIRED";
+      if (["CANCELLED", "CANCELED", "PAYMENT_CANCELLED", "PAYMENT_CANCELED", "USER_DROPPED", "PAYMENT_USER_DROPPED"].includes(status)) return "CANCELLED";
+      if (status === "PAYMENT_AMOUNT_MISMATCH") return "REVIEW";
+      return status;
+    }
+
+    function showError(error) {
+      const code = paymentStatusCode(error?.code);
+      const outcomes = {
+        FAILED: { state: "failed", badge: "PAYMENT FAILED", title: "Payment Failed", message: "Cashfree ne payment unsuccessful confirm ki hai.", hint: "Agar amount debit hua hai, status dobara check karein. Bina confirmation ke duplicate payment na karein." },
+        EXPIRED: { state: "failed", badge: "SESSION EXPIRED", title: "Payment Session Expired", message: "Is payment session ki validity khatam ho gayi hai.", hint: "Dashboard par payment status check karein. Agar amount debit nahi hua hai, wahan se naya payment start kar sakte hain." },
+        CANCELLED: { state: "failed", badge: "PAYMENT CANCELLED", title: "Payment Cancelled", message: "Cashfree ke record mein payment complete nahi hui.", hint: "Agar amount debit hua hai, pehle payment status check karein. Dashboard par apni subscription verify karein." },
+        REVIEW: { state: "review", badge: "PAYMENT REVIEW REQUIRED", title: "Payment Needs Review", message: "Payment details mein mismatch mila. Automatic activation complete nahi hui.", hint: "Quick2Print support ko payment reference dein. Dobara payment na karein jab tak status clear na ho." },
+        INVALID_LINK: { state: "review", badge: "INVALID PAYMENT LINK", title: "Payment Link Invalid", message: "Subscription ID ya Shop ID missing hai.", hint: "Dashboard se original subscription payment open karein. Is link se payment verify nahi ho sakta." },
+        SHOP_MISMATCH: { state: "review", badge: "VERIFICATION ISSUE", title: "Payment Verification Issue", message: "Payment record selected shop se match nahi karta.", hint: "Quick2Print support ko payment reference dein. Dobara payment na karein." },
+        NETWORK: { state: "pending", badge: "CONNECTION ISSUE", title: "Payment Status Unavailable", message: "Payment server se connection nahi ho saka.", hint: "Internet check karke Check Payment Status dabayein. Amount debit hua hai toh dobara payment na karein." }
+      };
+      const outcome = outcomes[code] || { state: "pending", badge: "CONFIRMATION PENDING", title: "Payment Confirmation Pending", message: "Cashfree ya subscription server ne abhi final status confirm nahi kiya hai.", hint: "Check Payment Status se isi transaction ko verify karein. Agar amount debit hua hai, doosra payment na karein." };
+      hidePageLoader();
+      $("loading").classList.add("hidden");
+      $("content").classList.add("hidden");
+      $("fallback").classList.remove("hidden");
+      $("fallback").dataset.state = outcome.state;
+      setText("fallbackHint", outcome.hint);
+      const ref = getParam("subscription_id", "subscriptionId");
+      setText("fallbackReference", ref ? "Subscription reference: " + ref : "");
+      $("retryVerificationBtn").classList.toggle("hidden", code === "INVALID_LINK");
+      showVerificationState(outcome.title, outcome.message, outcome.state);
+    }
+
+    // Time limit covers both response headers and JSON, sharing one deadline.
+    // Aborting the browser request does NOT imply the payment failed.
+    async function paymentJson(url, options, deadline) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) throw paymentIssue("PENDING", "Payment confirmation is pending.");
+      const controller = new AbortController();
+      let timer;
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => { reject(paymentIssue("PENDING", "Payment confirmation is pending.")); controller.abort(); }, remaining);
+      });
+      try {
+        return await Promise.race([(async () => {
+          const response = await fetch(url, { ...options, signal: controller.signal });
+          const result = await response.json();
+          return { response, result };
+        })(), timeout]);
+      } catch (error) {
+        if (error?.code === "PENDING" || Date.now() >= deadline) throw paymentIssue("PENDING", "Payment confirmation is pending.");
+        throw paymentIssue("NETWORK", "Unable to reach payment server.");
+      } finally { clearTimeout(timer); }
+    }
+
+    async function apiVerify(subscriptionId, shopId, deadline) {
+      const { response, result } = await paymentJson(`${PAYMENT_API}/api/subscription/verify`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subscriptionId, shopId })
+      }, deadline);
+      // Only machine-readable server outcomes can produce a terminal failure.
+      const status = paymentStatusCode(result?.data?.payment_status);
+      const code = paymentStatusCode(result?.error?.code || result?.code);
+      for (const outcome of [status, code]) {
+        if (["FAILED", "EXPIRED", "CANCELLED", "REVIEW"].includes(outcome)) throw paymentIssue(outcome);
+      }
+      if (!response.ok || !result?.success) {
+        if (response.status >= 500) throw paymentIssue("NETWORK");
+        throw paymentIssue("PENDING");
+      }
+      return result;
+    }
+
+    async function apiGetSubscription(subscriptionId, shopId, deadline) {
+      const url = new URL(`${PAYMENT_API}/api/subscription/${encodeURIComponent(subscriptionId)}`);
+      url.searchParams.set("shop_id", shopId);
+      const { response, result } = await paymentJson(url.toString(), {}, deadline);
+      if (!response.ok || !result?.success || !result.data) throw paymentIssue("PENDING");
+      return result.data;
+    }
+
+    async function verifyWithRetry(subscriptionId, shopId, deadline) {
+      // At most two sequential checks; no ten-attempt blocking spinner.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const result = await apiVerify(subscriptionId, shopId, deadline);
+        if (paymentStatusCode(result?.data?.payment_status) === "PAID") return result;
+        if (attempt === 0 && deadline - Date.now() > 1200) {
+          await new Promise(resolve => setTimeout(resolve, 450));
+        } else break;
+      }
+      throw paymentIssue("PENDING");
+    }
+
+    async function loadSuccessData(deadline) {
+      setText("year", new Date().getFullYear());
+
+      const subscriptionId = getParam("subscription_id", "subscriptionId");
+      const shopId = getParam("shop_id", "shopId");
+
+      if (!subscriptionId || !shopId) {
+        throw paymentIssue("INVALID_LINK");
+      }
+
+      /*
+       * NEVER show the success content before this call succeeds.
+       * The backend contacts Cashfree directly and updates Supabase.
+       */
+      await verifyWithRetry(subscriptionId, shopId, deadline);
+
+      /*
+       * Fetch canonical DB data AFTER verification. This prevents
+       * the success page from trusting browser/Cashfree query values.
+       */
+      const subscription = await apiGetSubscription(subscriptionId, shopId, deadline);
+
+      if (String(subscription.shop_id) !== String(shopId)) {
+        throw paymentIssue("SHOP_MISMATCH");
+      }
+
+      if (String(subscription.payment_status).toUpperCase() !== "PAID") {
+        throw paymentIssue("PENDING");
+      }
+
+      const planName = subscription.plan_name || subscription.plan_id || "—";
+
+      setText("planName", planName);
+      setText("amount", formatAmount(subscription.amount));
+      setText("paymentId", subscription.cashfree_payment_id);
+      setText("orderId", subscription.cashfree_order_id);
+      setText("startDate", formatDate(subscription.started_at));
+      setText("endDate", formatDate(subscription.expires_at));
+      setText(
+        "paymentMethod",
+        subscription.payment_method || "Online Payment",
+      );
+      setText("paymentDate", formatDate(subscription.created_at));
+      setText("shopId", subscription.shop_id);
+
+      showVerificationState(
+        "Payment Successful",
+        "Cashfree ne payment confirm kar di hai. Aapki subscription active hai.",
+        "paid"
+      );
+
+      const status = document.querySelector(
+        "#content p.font-bold.text-emerald-600",
+      );
+      if (status) status.textContent = "PAID";
+
+      $("loading").classList.add("hidden");
+      $("fallback").classList.add("hidden");
+      $("content").classList.remove("hidden");
+      hidePageLoader();
+
+    }
+
+    function goToDashboard() {
+      window.location.href = dashboardUrl(getParam("shop_id", "shopId"));
+    }
+    $("dashboardBtn").addEventListener("click", goToDashboard);
+
+    async function runVerification() {
+      if (verificationBusy) return;
+      verificationBusy = true;
+      const deadline = Date.now() + Q2P_VERIFY_WINDOW_MS;
+      $("retryVerificationBtn").disabled = true;
+      $("fallback").classList.add("hidden");
+      $("content").classList.add("hidden");
+      $("loading").classList.remove("hidden");
+      $("pageLoader").classList.remove("is-hidden");
+      showVerificationState("Verifying Payment", "Cashfree se payment status confirm kar rahe hain.");
+      try { await loadSuccessData(deadline); }
+      catch (error) {
+        console.error("[Q2P payment verification]", error?.code || error?.message);
+        showError(error);
+      } finally {
+        verificationBusy = false;
+        $("retryVerificationBtn").disabled = false;
+      }
+    }
+    runVerification();
+  </script>
+</body>
+
 </html>

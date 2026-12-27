@@ -1529,17 +1529,973 @@
     }
   </style>
   <style>
-    .passport-setting-disabled {
-      opacity: .38 !important;
-      filter: blur(1.2px) grayscale(.35);
-      pointer-events: none !important;
-      user-select: none;
-      transition: opacity .2s ease, filter .2s ease;
+    /* Passport pricing — scoped to the existing Quick2Print settings card. */
+    #passport-photo-settings [hidden] {
+      display: none !important
     }
 
-    .passport-setting-active {
-      border-color: rgba(33, 27, 143, .45) !important;
-      box-shadow: 0 8px 24px rgba(33, 27, 143, .08);
+    #passport-photo-settings .passport-rate::-webkit-inner-spin-button,
+    #passport-photo-settings .passport-rate::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0
+    }
+
+    #passport-photo-settings .passport-rate {
+      appearance: textfield;
+      -moz-appearance: textfield
+    }
+
+    #passport-photo-settings .passport-sheet-card {
+      min-width: 0;
+      border: 1.5px solid #e5e7f1;
+      border-radius: 18px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s
+    }
+
+    #passport-photo-settings .passport-setting-active {
+      border-color: #211b8f !important;
+      box-shadow: 0 5px 18px #211b8f12
+    }
+
+    #passport-photo-settings .passport-sheet-head {
+      padding: 13px 14px;
+      background: linear-gradient(135deg, #f5f3ff, #fff);
+      border-bottom: 1px solid #e8e8f4;
+      display: flex;
+      align-items: center;
+      gap: 11px
+    }
+
+    #passport-photo-settings .passport-sheet-head.a4 {
+      background: linear-gradient(135deg, #eefbff, #fff)
+    }
+
+    #passport-photo-settings .passport-sheet-icon {
+      width: 38px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: #fff;
+      border: 1.5px solid #dcdcf3;
+      border-radius: 9px;
+      color: #211b8f
+    }
+
+    #passport-photo-settings .passport-sheet-title {
+      font-size: 14px;
+      line-height: 1.25;
+      font-weight: 850;
+      color: #17135f
+    }
+
+    #passport-photo-settings .passport-sheet-sub {
+      font-size: 11px;
+      line-height: 1.4;
+      color: #64748b;
+      margin-top: 3px
+    }
+
+    #passport-photo-settings .passport-publish-badge {
+      flex: none;
+      font-size: 10px;
+      font-weight: 850;
+      padding: 5px 8px;
+      border-radius: 99px;
+      background: #f1f5f9;
+      color: #64748b;
+      white-space: nowrap
+    }
+
+    #passport-photo-settings .passport-publish-badge.on {
+      background: #211b8f;
+      color: #fff
+    }
+
+    #passport-photo-settings .passport-sheet-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px
+    }
+
+    #passport-photo-settings .passport-label {
+      font-size: 11px;
+      font-weight: 750;
+      color: #475569
+    }
+
+    #passport-photo-settings .passport-rates-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #e8eaf1;
+      padding: 3px 0 8px
+    }
+
+    #passport-photo-settings .passport-rate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      padding: 7px 0;
+      border-bottom: 1px solid #f0f1f6
+    }
+
+    #passport-photo-settings .passport-rate-row:last-child {
+      border-bottom: 0
+    }
+
+    #passport-photo-settings .passport-rate-count {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #17135f;
+      font-size: 13px;
+      font-weight: 800
+    }
+
+    #passport-photo-settings .passport-qty-tile {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      border-radius: 8px;
+      background: #efeeff;
+      color: #211b8f;
+      font-size: 12px;
+      font-weight: 850
+    }
+
+    #passport-photo-settings .passport-rate-wrap {
+      position: relative;
+      width: min(45%, 132px);
+      min-width: 88px;
+      flex: none
+    }
+
+    #passport-photo-settings .passport-rate-wrap>span {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      font-weight: 850;
+      color: #211b8f;
+      pointer-events: none
+    }
+
+    #passport-photo-settings .passport-rate-wrap>.q-input {
+      font-size: 14px;
+      min-height: 40px !important;
+      padding: 8px 9px 8px 29px !important;
+      width: 100%;
+      font-weight: 800;
+      text-align: right;
+      border-radius: 10px
+    }
+
+    #passport-photo-settings input.passport-rate:invalid {
+      border-color: #dc2626
+    }
+
+    #passport-photo-settings .passport-default-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid #e0def6;
+      border-radius: 8px;
+      background: #f6f4ff;
+      color: #211b8f;
+      padding: 6px 9px;
+      font-size: 11px;
+      line-height: 1.3;
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    #passport-photo-settings .passport-default-btn:hover:not(:disabled) {
+      background: #eae7ff
+    }
+
+    #passport-photo-settings .passport-default-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    #passport-photo-settings .passport-availability {
+      display: flex;
+      flex-direction: column;
+      gap: 5px
+    }
+
+    #passport-photo-settings .passport-availability select {
+      font-size: 12px;
+      min-height: 41px;
+      padding: 8px 12px
+    }
+
+    #passport-photo-settings .passport-pricing-status {
+      font-size: 11px;
+      line-height: 1.4;
+      font-weight: 650;
+      color: #64748b
+    }
+
+    #passport-photo-settings .passport-pricing-status.error {
+      color: #b91c1c;
+      font-weight: 750
+    }
+
+    #passport-photo-settings .passport-pricing-status.success {
+      color: #211b8f;
+      font-weight: 750
+    }
+
+    #passport-photo-settings .passport-configured-count {
+      font-size: 10px;
+      color: #64748b;
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    @media(max-width:420px) {
+      #passport-photo-settings .passport-sheet-body {
+        padding: 11px
+      }
+
+      #passport-photo-settings .passport-sheet-head {
+        padding: 11px
+      }
+
+      #passport-photo-settings .passport-rate-row {
+        gap: 7px
+      }
+
+      #passport-photo-settings .passport-rate-count {
+        gap: 6px;
+        font-size: 12px
+      }
+
+      #passport-photo-settings .passport-qty-tile {
+        width: 28px;
+        height: 28px
+      }
+
+      #passport-photo-settings .passport-default-btn {
+        font-size: 10px;
+        padding: 5px 7px
+      }
+    }
+  </style>
+  <style id="q-plan-picker-styles">
+    /* All picker rules are isolated from the rest of the dashboard. */
+    #renew-plan-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10010;
+      display: grid;
+      place-items: center;
+      padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      box-sizing: border-box;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: contain;
+      font-family: inherit;
+      color: #17135f;
+      line-height: 1.35;
+      isolation: isolate;
+    }
+
+    #renew-plan-modal *,
+    #q2p-subscription-redirect-loader * {
+      box-sizing: border-box;
+    }
+
+    #renew-plan-modal .q-plan-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 8, 58, .62);
+      animation: qPlanFade .18s ease-out both;
+    }
+
+    #renew-plan-modal .q-plan-sheet {
+      position: relative;
+      width: min(var(--q-plan-sheet-max, 1120px), 100%);
+      max-height: 100%;
+      min-width: 0;
+      min-height: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      background: #fff;
+      border: 1px solid #e6e8f2;
+      border-radius: 22px;
+      box-shadow: 0 24px 70px rgba(9, 8, 58, .28);
+      animation: qPlanEnter .24s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    #renew-plan-modal .q-plan-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 17px 20px 14px;
+      border-bottom: 1px solid #e8e9f2;
+    }
+
+    #renew-plan-modal .q-plan-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    #renew-plan-modal .q-plan-emblem {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border-radius: 13px;
+      background: #fff2c7;
+      color: #211b8f;
+    }
+
+    #renew-plan-modal .q-plan-emblem svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    #renew-plan-modal h3,
+    #renew-plan-modal h4,
+    #renew-plan-modal p {
+      margin: 0;
+    }
+
+    #renew-plan-modal h3 {
+      font-size: clamp(18px, 2.4vw, 25px);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      overflow-wrap: anywhere;
+    }
+
+    #renew-plan-modal #renew-plan-subtitle {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    #renew-plan-modal button,
+    #q2p-subscription-redirect-loader button {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      transition: background .15s ease, box-shadow .15s ease, transform .15s ease;
+    }
+
+    #renew-plan-modal button:focus-visible,
+    #q2p-subscription-redirect-loader :focus-visible {
+      outline: 3px solid #00a9c7;
+      outline-offset: 3px;
+    }
+
+    #renew-plan-modal button:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+    #renew-plan-modal .q-plan-close {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #f0f1f9;
+      color: #17135f;
+    }
+
+    #renew-plan-modal .q-plan-close svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    #renew-plan-modal .q-plan-close:hover {
+      background: #e5e7f4;
+    }
+
+    #renew-plan-modal .q-plan-content {
+      padding: 14px 16px;
+      background: #f6f7fd;
+    }
+
+    #renew-plan-grid,
+    #renew-plan-modal .q-plan-skeletons {
+      display: grid;
+      grid-template-columns: repeat(var(--q-plan-columns, 4), minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    #renew-plan-modal .q-plan-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid #e0e3ef;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 3px 10px rgba(23, 19, 95, .05);
+      animation: qPlanEnter .22s ease-out both;
+    }
+
+    #renew-plan-modal .q-plan-card[data-current="true"] {
+      border: 1.5px solid #211b8f;
+      background: linear-gradient(160deg, #f6f5ff, #fff 65%);
+      box-shadow: 0 0 0 2px rgba(33, 27, 143, .08);
+    }
+
+    #renew-plan-modal .q-plan-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    #renew-plan-modal .q-plan-name {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -.025em;
+      overflow-wrap: anywhere;
+    }
+
+    #renew-plan-modal .q-plan-current {
+      font-size: 10px;
+      font-weight: 750;
+      line-height: 1.25;
+      border-radius: 7px;
+      background: #edeafd;
+      color: #211b8f;
+      padding: 4px 6px;
+      flex: none;
+    }
+
+    #renew-plan-modal .q-plan-price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 7px;
+    }
+
+    #renew-plan-modal .q-plan-price strong {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 850;
+      letter-spacing: -.055em;
+      color: #17135f;
+      overflow-wrap: anywhere;
+    }
+
+    #renew-plan-modal .q-plan-price span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      overflow-wrap: anywhere;
+    }
+
+    #renew-plan-modal .q-plan-features {
+      display: grid;
+      gap: 7px;
+      list-style: none;
+      padding: 11px 0 0;
+      margin: 0;
+      border-top: 1px solid #eef0f7;
+      color: #48536a;
+      font-size: 12px;
+    }
+
+    #renew-plan-modal .q-plan-features li {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    #renew-plan-modal .q-plan-features li::before {
+      content: "✓";
+      font-size: 12px;
+      font-weight: 800;
+      color: #00867d;
+      flex: none;
+    }
+
+    #renew-plan-modal .q-plan-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 41px;
+      width: 100%;
+      padding: 9px 10px;
+      margin-top: auto;
+      background: #211b8f;
+      color: white;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    #renew-plan-modal .q-plan-card[data-current="true"] .q-plan-action {
+      background: #ffb800;
+      color: #17135f;
+    }
+
+    #renew-plan-modal .q-plan-action:not(:disabled):hover {
+      filter: brightness(1.06);
+      box-shadow: 0 4px 12px rgba(33, 27, 143, .16);
+    }
+
+    #renew-plan-modal .q-plan-action:not(:disabled):active {
+      transform: scale(.98);
+    }
+
+    #renew-plan-modal .q-plan-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 8px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: #fff;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    #renew-plan-modal .q-plan-footer svg {
+      width: 15px;
+      height: 15px;
+      flex: none;
+      color: #00867d;
+    }
+
+    #renew-plan-modal .q-plan-footer strong {
+      color: #17135f;
+    }
+
+    #renew-plan-modal .q-plan-methods {
+      border-left: 1px solid #dfe2ef;
+      padding-left: 8px;
+    }
+
+    #renew-plan-modal .q-plan-loading-label,
+    #renew-plan-modal .q-plan-payment-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #211b8f;
+    }
+
+    #renew-plan-modal .q-plan-loading-label {
+      margin-bottom: 12px;
+    }
+
+    #renew-plan-modal .q-plan-spinner,
+    #q2p-subscription-redirect-loader .q-plan-spinner {
+      flex: none;
+      display: inline-block;
+      width: 17px;
+      height: 17px;
+      border: 2px solid #c8c6ee;
+      border-top-color: #211b8f;
+      border-radius: 50%;
+      animation: qPlanSpin .7s linear infinite;
+    }
+
+    #renew-plan-modal .q-plan-action .q-plan-spinner {
+      width: 15px;
+      height: 15px;
+      border-color: currentColor;
+      border-right-color: transparent;
+    }
+
+    #renew-plan-modal .q-plan-skeleton {
+      border-radius: 16px;
+      background: white;
+      border: 1px solid #e0e3ef;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    #renew-plan-modal .q-plan-skeleton i {
+      display: block;
+      border-radius: 8px;
+      height: 15px;
+      background: linear-gradient(100deg, #ebeef6 20%, #f9faff 50%, #ebeef6 80%);
+      background-size: 200% 100%;
+      animation: qPlanShimmer 1.25s ease-in-out infinite;
+    }
+
+    #renew-plan-modal .q-plan-skeleton i:nth-child(1) {
+      width: 58%;
+    }
+
+    #renew-plan-modal .q-plan-skeleton i:nth-child(2) {
+      height: 30px;
+      width: 76%;
+    }
+
+    #renew-plan-modal .q-plan-skeleton i:nth-child(3) {
+      height: 60px;
+    }
+
+    #renew-plan-modal .q-plan-skeleton i:nth-child(4) {
+      height: 40px;
+    }
+
+    #renew-plan-modal .q-plan-state {
+      grid-column: 1/-1;
+      border: 1px solid #e0e3ef;
+      border-radius: 14px;
+      background: white;
+      padding: 18px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    #renew-plan-modal .q-plan-state p {
+      font-size: 12px;
+      color: #64748b;
+      margin: 6px 0 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #renew-plan-modal .q-plan-state .q-plan-action {
+      width: auto;
+      min-width: 125px;
+      margin: 0 auto;
+    }
+
+    #renew-plan-modal .q-plan-payment-error {
+      margin-top: 8px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #9f1239;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #renew-plan-modal .q-plan-payment-status {
+      margin-top: 9px;
+      text-align: center;
+    }
+
+    @keyframes qPlanFade {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes qPlanEnter {
+      from {
+        opacity: 0;
+        transform: translateY(7px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes qPlanSpin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes qPlanShimmer {
+      to {
+        background-position: -200% 0
+      }
+    }
+
+    @media (min-width:720px) and (max-width:999px) {
+
+      #renew-plan-grid,
+      #renew-plan-modal .q-plan-skeletons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      #renew-plan-modal .q-plan-card {
+        gap: 7px;
+        padding: 12px;
+      }
+
+      #renew-plan-modal .q-plan-price strong {
+        font-size: 27px;
+      }
+
+      #renew-plan-modal .q-plan-features {
+        gap: 4px;
+        padding-top: 7px;
+      }
+    }
+
+    @media (max-width:719px) {
+      #renew-plan-modal .q-plan-sheet {
+        width: min(560px, 100%);
+        border-radius: 16px;
+      }
+
+      #renew-plan-modal .q-plan-header {
+        padding: 9px 11px;
+      }
+
+      #renew-plan-modal .q-plan-emblem {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+      }
+
+      #renew-plan-modal .q-plan-emblem svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      #renew-plan-modal .q-plan-heading {
+        gap: 8px;
+      }
+
+      #renew-plan-modal .q-plan-content {
+        padding: 8px;
+      }
+
+      #renew-plan-grid,
+      #renew-plan-modal .q-plan-skeletons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      #renew-plan-modal .q-plan-sheet[data-plan-count="1"] #renew-plan-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #renew-plan-modal .q-plan-card {
+        gap: 6px;
+        padding: 10px 9px;
+        border-radius: 11px;
+      }
+
+      #renew-plan-modal .q-plan-card-top {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 3px;
+      }
+
+      #renew-plan-modal .q-plan-name {
+        font-size: 15px;
+      }
+
+      #renew-plan-modal .q-plan-current {
+        font-size: 9px;
+        padding: 3px 4px;
+      }
+
+      #renew-plan-modal .q-plan-price {
+        gap: 1px 4px;
+      }
+
+      #renew-plan-modal .q-plan-price strong {
+        font-size: 23px;
+        line-height: 1.15;
+      }
+
+      #renew-plan-modal .q-plan-price span {
+        font-size: 10px;
+      }
+
+      #renew-plan-modal .q-plan-features {
+        gap: 4px;
+        padding-top: 6px;
+        font-size: 11px;
+        line-height: 1.3;
+      }
+
+      #renew-plan-modal .q-plan-features li {
+        gap: 4px;
+      }
+
+      #renew-plan-modal .q-plan-action {
+        width: 100%;
+        min-height: 38px;
+        padding: 7px 6px;
+        font-size: 12px;
+      }
+
+      #renew-plan-modal .q-plan-footer {
+        padding: 8px 8px;
+        font-size: 10px;
+        gap: 4px 6px;
+      }
+
+      #renew-plan-modal .q-plan-skeleton {
+        padding: 10px;
+        gap: 8px;
+      }
+
+      #renew-plan-modal .q-plan-skeleton i:nth-child(1) {
+        height: 14px;
+        width: 60%;
+      }
+
+      #renew-plan-modal .q-plan-skeleton i:nth-child(2) {
+        height: 23px;
+        width: 80%;
+      }
+
+      #renew-plan-modal .q-plan-skeleton i:nth-child(3) {
+        height: 39px;
+      }
+
+      #renew-plan-modal .q-plan-skeleton i:nth-child(4) {
+        height: 36px;
+      }
+    }
+
+    @media (max-width:359px) {
+      #renew-plan-modal .q-plan-emblem {
+        display: none
+      }
+
+      #renew-plan-modal #renew-plan-subtitle {
+        font-size: 11px
+      }
+
+      #renew-plan-modal .q-plan-card {
+        padding: 8px 7px;
+        gap: 5px
+      }
+
+      #renew-plan-modal .q-plan-price strong {
+        font-size: 21px
+      }
+
+      #renew-plan-modal .q-plan-methods {
+        border: 0;
+        padding: 0
+      }
+    }
+
+    @media (max-height:480px) and (min-width:560px) {
+
+      #renew-plan-grid,
+      #renew-plan-modal .q-plan-skeletons {
+        grid-template-columns: repeat(var(--q-plan-columns, 4), minmax(0, 1fr));
+      }
+
+      #renew-plan-modal .q-plan-header {
+        padding: 7px 12px
+      }
+
+      #renew-plan-modal .q-plan-content {
+        padding: 7px 10px
+      }
+
+      #renew-plan-modal .q-plan-card {
+        padding: 8px;
+        gap: 5px
+      }
+
+      #renew-plan-modal .q-plan-features {
+        gap: 3px;
+        padding-top: 5px
+      }
+
+      #renew-plan-modal .q-plan-footer {
+        padding: 6px 10px
+      }
+    }
+
+    #q2p-subscription-redirect-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10020;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      background: rgba(9, 8, 58, .65);
+    }
+
+    #q2p-subscription-redirect-loader .q-plan-redirect-card {
+      background: #fff;
+      text-align: center;
+      padding: 22px 18px;
+      border-radius: 20px;
+      width: min(380px, 100%);
+      box-shadow: 0 24px 70px rgba(9, 8, 58, .3);
+      animation: qPlanEnter .22s ease-out both;
+    }
+
+    #q2p-subscription-redirect-loader .q-plan-spinner {
+      width: 36px;
+      height: 36px;
+      border-width: 3px;
+      margin-bottom: 9px;
+    }
+
+    #q2p-subscription-redirect-loader h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: #17135f;
+    }
+
+    #q2p-subscription-redirect-loader p {
+      margin: 7px 0 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    #q2p-subscription-redirect-loader a {
+      display: block;
+      margin-top: 14px;
+      background: #ffb800;
+      color: #17135f;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      #renew-plan-modal *,
+      #q2p-subscription-redirect-loader * {
+        animation: none !important;
+        transition: none !important
+      }
     }
   </style>
 </head>
@@ -1851,9 +2807,7 @@
                 </button>
               </div>
 
-              <a href="./download/Quick2Print Agent Setup 1.3.0.exe"
-                download="Quick2Print-Agent.exe"
-                download
+              <a href="./download/Quick2Print Agent Setup 1.3.0.exe" download="Quick2Print-Agent.exe" download
                 class="q-btn q-btn-yellow w-full py-4 sm:py-5 text-base sm:text-lg gap-3">
                 <span class="text-xl">⬇️</span> Download &amp; Install
               </a>
@@ -2070,6 +3024,11 @@
                     <p id="subscription-plan-price" class="mt-1 text-lg font-bold text-[#FFB800]">
                       ₹0
                     </p>
+                    <button id="subscription-renew-button" type="button" onclick="quick2PrintRenewPlan()"
+                      aria-haspopup="dialog" aria-controls="renew-plan-modal"
+                      class="hidden q-btn q-btn-yellow mt-3 px-5 py-2.5 text-sm">
+                      Renew Plan
+                    </button>
                   </div>
                 </div>
 
@@ -2216,129 +3175,60 @@
                 </div>
               </div>
 
-              <div class="mt-5 flex flex-wrap gap-3">
-                <button id="subscription-renew-button" type="button" onclick="quick2PrintRenewPlan()"
-                  class="hidden q-btn q-btn-yellow px-5 py-3 text-sm">
-                  Renew Plan
-                </button>
-              </div>
+
             </div>
           </section>
 
-          <!-- ======================= RENEW PLAN MODAL =======================
-               Opened/closed by quick2PrintRenewPlan() / closeRenewPlanModal().
-               The plan cards inside #renew-plan-grid are rendered by JS. -->
-          <div id="renew-plan-modal" class="fixed inset-0 z-[9999] hidden" role="dialog" aria-modal="true"
-            aria-labelledby="renew-plan-title" aria-hidden="true">
-            <div class="absolute inset-0 bg-[#09083A]/60 backdrop-blur-sm" onclick="closeRenewPlanModal()"></div>
-
-            <div class="relative flex min-h-full items-center justify-center p-3 sm:p-6">
-              <div
-                class="relative flex w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_80px_rgba(9,8,58,0.3)]"
-                style="animation: popIn 0.35s var(--ease)">
-                <!-- Header -->
-                <div class="border-b border-slate-200 px-5 py-5 sm:px-8 sm:py-6">
-                  <div class="flex items-start justify-between gap-4">
-                    <div class="flex items-start gap-4">
-                      <div
-                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFB800]/20 text-[#B77900]">
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                          aria-hidden="true">
-                          <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M20 7h-9m9 0-3-3m3 3-3 3M4 17h9m-9 0 3 3m-3-3 3-3" />
-                        </svg>
-                      </div>
-                      <div>
-                        <p class="text-sm font-semibold text-[#00A9C7]">
-                          Quick2Print
-                        </p>
-                        <h3 id="renew-plan-title"
-                          class="mt-0.5 font-heading text-xl font-semibold text-[#17135F] sm:text-2xl">
-                          Renew your subscription
-                        </h3>
-                        <p class="mt-1.5 max-w-xl text-sm leading-6 text-slate-600">
-                          Pick a plan to keep your shop running without
-                          interruption. You'll choose how to pay on the next
-                          step.
-                        </p>
-                      </div>
-                    </div>
-                    <button type="button" onclick="closeRenewPlanModal()" aria-label="Close"
-                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:rotate-90 hover:bg-slate-100 hover:text-slate-700">
-                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                        aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18" />
-                      </svg>
-                    </button>
+          <!-- Subscription plan picker: lifted to body when opened so the dashboard never clips it. -->
+          <div id="renew-plan-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="renew-plan-title"
+            aria-hidden="true">
+            <div class="q-plan-backdrop" onclick="closeRenewPlanModal()"></div>
+            <div class="q-plan-sheet" tabindex="-1">
+              <header class="q-plan-header">
+                <div class="q-plan-heading">
+                  <span class="q-plan-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 2 3 14h8l-1 8 11-12h-8l1-8Z" />
+                    </svg></span>
+                  <div>
+                    <h3 id="renew-plan-title">Choose your subscription</h3>
+                    <p id="renew-plan-subtitle">Apne shop ke liye plan choose karein.</p>
                   </div>
                 </div>
-
-                <!-- Content: loading → error → grid -->
-                <div class="max-h-[72vh] overflow-y-auto bg-[#F6F7FD] px-4 py-5 sm:px-8 sm:py-7">
-                  <div id="renew-plan-loading"
-                    class="flex min-h-[300px] flex-col items-center justify-center text-center" role="status"
-                    aria-live="polite">
-                    <div
-                      class="h-10 w-10 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#211B8F] motion-reduce:animate-none">
-                    </div>
-                    <p class="mt-5 text-sm font-semibold text-[#17135F]">
-                      Loading subscription plans
-                    </p>
-                    <p class="mt-1 text-sm text-slate-500">
-                      This will only take a moment.
-                    </p>
-                  </div>
-
-                  <div id="renew-plan-error" class="hidden rounded-xl border border-red-200 bg-white p-5" role="alert">
-                    <div class="flex items-start gap-4">
-                      <div
-                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600">
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                          aria-hidden="true">
-                          <circle cx="12" cy="12" r="9"></circle>
-                          <path stroke-linecap="round" d="M12 8v4m0 4h.01"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <p class="font-semibold text-red-700">
-                          Couldn't load plans
-                        </p>
-                        <p id="renew-plan-error-message" class="mt-1 text-sm leading-6 text-slate-600"></p>
-                        <p class="mt-2 text-sm leading-6 text-slate-500">
-                          Check your connection and Supabase table
-                          permissions, then retry.
-                        </p>
-                        <button type="button" onclick="loadRenewPlans()" class="q-btn mt-4 px-4 py-2.5 text-sm">
-                          Retry loading plans
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div id="renew-plan-grid" class="hidden grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
-                </div>
-
-                <!-- Footer -->
-                <div class="border-t border-slate-200 bg-white px-5 py-4 sm:px-8">
-                  <div class="flex flex-col items-center justify-between gap-2 sm:flex-row">
-                    <div class="flex items-center gap-2.5">
-                      <svg class="h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                          d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4" />
-                      </svg>
-                      <p class="text-xs text-slate-600">
-                        <span class="font-semibold text-slate-800">Secure payment</span>
-                        processed by Cashfree
-                      </p>
-                    </div>
-                    <p class="text-xs text-slate-500">
-                      Pay with UPI, cards or net banking
-                    </p>
+                <button id="renew-plan-close" class="q-plan-close" type="button" onclick="closeRenewPlanModal()"
+                  aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18" />
+                  </svg></button>
+              </header>
+              <div class="q-plan-content">
+                <div id="renew-plan-loading" role="status" aria-live="polite">
+                  <div class="q-plan-loading-label"><span class="q-plan-spinner" aria-hidden="true"></span> Plans load
+                    ho rahe hain...</div>
+                  <div class="q-plan-skeletons" aria-hidden="true">
+                    <div class="q-plan-skeleton"><i></i><i></i><i></i><i></i></div>
+                    <div class="q-plan-skeleton"><i></i><i></i><i></i><i></i></div>
+                    <div class="q-plan-skeleton"><i></i><i></i><i></i><i></i></div>
+                    <div class="q-plan-skeleton"><i></i><i></i><i></i><i></i></div>
                   </div>
                 </div>
+                <div id="renew-plan-error" class="hidden q-plan-state" role="alert">
+                  <strong>Plans load nahi hue</strong>
+                  <p id="renew-plan-error-message"></p>
+                  <button type="button" class="q-plan-action" onclick="loadRenewPlans(true)">Dobara try karein</button>
+                </div>
+                <div id="renew-plan-grid" class="hidden" aria-label="Subscription plans"></div>
+                <div id="renew-plan-payment-error" class="hidden q-plan-payment-error" role="alert"></div>
+                <div id="renew-plan-payment-status" class="hidden q-plan-payment-status" role="status"
+                  aria-live="polite"><span class="q-plan-spinner" aria-hidden="true"></span><span
+                    id="renew-plan-payment-text">Secure checkout prepare ho raha hai...</span></div>
               </div>
+              <footer class="q-plan-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg><span>Secure payment by <strong>Cashfree</strong></span><span class="q-plan-methods">UPI · Cards ·
+                  Net banking</span></footer>
             </div>
           </div>
         </section>
@@ -3128,88 +4018,184 @@
             </div>
           </div>
 
-          <!-- Passport photo settings -->
+          <!-- Passport photo settings: independent shop prices per quantity -->
           <div class="q-card q-static overflow-hidden" id="passport-photo-settings">
             <div
-              class="px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-[#F5F0FF] to-white flex items-center gap-3">
+              class="px-5 sm:px-6 py-5 border-b border-gray-100 bg-gradient-to-r from-[#F5F0FF] to-white flex items-center gap-3">
               <div class="w-10 h-10 rounded-xl bg-[#211B8F]/10 text-[#211B8F] flex items-center justify-center">
                 <i data-lucide="contact" class="w-5 h-5"></i>
               </div>
               <div>
                 <h3 class="font-heading font-bold text-lg sm:text-xl text-[#17135F]">Passport Photo Settings</h3>
-                <p class="text-xs sm:text-sm text-gray-500 font-semibold mt-0.5">Enable the service, choose available
-                  sheet sizes and set your price per sheet.</p>
+                <p class="text-xs sm:text-sm text-gray-500 font-semibold mt-0.5">Har photo quantity ka alag total price
+                  set karein.</p>
               </div>
             </div>
-            <div class="p-5 sm:p-6 space-y-5">
+            <div class="p-4 sm:p-6 space-y-4">
               <div
                 class="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                   <p class="font-extrabold text-sm text-[#17135F]">Passport Photo Service</p>
-                  <p class="text-xs text-slate-600 mt-1">Master switch. Turn this ON to show passport photo ordering to
-                    customers.</p>
+                  <p class="text-xs text-slate-600 mt-1">ON karke customer ke liye ek sheet size available karein.</p>
                 </div>
                 <select id="settings-passport-enabled" class="q-input sm:max-w-[180px] font-extrabold"
-                  aria-label="Passport photo service status">
+                  aria-label="Passport photo service status" disabled>
                   <option value="false">OFF</option>
                   <option value="true">ON</option>
                 </select>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="passport-sheet-options">
-                <div id="passport-4x6-card"
-                  class="rounded-2xl border-2 border-slate-100 bg-white p-5 space-y-3 transition-all duration-200">
-                  <div class="flex items-center justify-between gap-2">
-                    <div>
-                      <p class="font-extrabold text-[#17135F]">Small · 4 × 6 inch</p>
-                      <p class="text-xs text-slate-500 mt-1">Compact passport photo sheet</p>
+                <div id="passport-4x6-card" class="passport-sheet-card">
+                  <div class="passport-sheet-head ">
+                    <div class="passport-sheet-icon"><i data-lucide="image" class="w-5 h-5"></i></div>
+                    <div class="flex-1 min-w-0">
+                      <p class="passport-sheet-title">4 × 6 inch</p>
+                      <p class="passport-sheet-sub">Small photo sheet</p>
                     </div>
-                    <span class="rounded-full bg-amber-50 text-amber-700 px-3 py-1 text-[10px] font-black">SMALL</span>
+                    <span class="passport-publish-badge" id="passport-4x6-publish">OFF</span>
                   </div>
-                  <label for="settings-passport-4x6-enabled"
-                    class="block text-xs font-bold text-slate-600">Availability</label>
-                  <select id="settings-passport-4x6-enabled" class="q-input w-full font-bold">
-                    <option value="false">OFF — Not available</option>
-                    <option value="true">ON — Available</option>
-                  </select>
-                  <label for="settings-passport-4x6-price" class="block text-xs font-bold text-slate-600">Price per
-                    sheet</label>
-                  <div class="relative"><span
-                      class="absolute left-4 top-1/2 -translate-y-1/2 font-black text-[#17135F]">₹</span>
-                    <input id="settings-passport-4x6-price" type="number" min="0" step="1" inputmode="decimal"
-                      class="q-input w-full pl-9 font-extrabold text-lg" placeholder="30" value="30" />
+                  <div class="passport-sheet-body">
+                    <div class="passport-availability">
+                      <label for="settings-passport-4x6-enabled" class="passport-label">Customer availability</label>
+                      <select id="settings-passport-4x6-enabled" class="q-input w-full font-bold" disabled>
+                        <option value="false">OFF — Not available</option>
+                        <option value="true">ON — Available</option>
+                      </select>
+                    </div>
+                    <div class="passport-rates-head">
+                      <div>
+                        <p class="passport-label" style="color:#17135F">Quantity-wise price</p>
+                        <p class="passport-configured-count" id="passport-4x6-rate-count">0/4 rates set</p>
+                      </div>
+                      <button type="button" class="passport-default-btn" data-passport-reset="4x6" disabled><i
+                          data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Default rates</button>
+                    </div>
+                    <div aria-label="4 × 6 inch quantity prices">
+                      <label class="passport-rate-row" for="settings-passport-4x6-price-3">
+                        <span class="passport-rate-count"><span
+                            class="passport-qty-tile">3</span><span>Photos</span></span>
+                        <span class="passport-rate-wrap"><span aria-hidden="true">₹</span><input
+                            class="q-input passport-rate" id="settings-passport-4x6-price-3" type="number" min="0"
+                            max="99999999.99" step="0.01" inputmode="decimal" placeholder="3" data-passport-sheet="4x6"
+                            data-passport-quantity="3" aria-label="4 × 6 inch, 3 photos ka total price"
+                            disabled /></span>
+                      </label>
+                      <label class="passport-rate-row" for="settings-passport-4x6-price-6">
+                        <span class="passport-rate-count"><span
+                            class="passport-qty-tile">6</span><span>Photos</span></span>
+                        <span class="passport-rate-wrap"><span aria-hidden="true">₹</span><input
+                            class="q-input passport-rate" id="settings-passport-4x6-price-6" type="number" min="0"
+                            max="99999999.99" step="0.01" inputmode="decimal" placeholder="6" data-passport-sheet="4x6"
+                            data-passport-quantity="6" aria-label="4 × 6 inch, 6 photos ka total price"
+                            disabled /></span>
+                      </label>
+                      <label class="passport-rate-row" for="settings-passport-4x6-price-9">
+                        <span class="passport-rate-count"><span
+                            class="passport-qty-tile">9</span><span>Photos</span></span>
+                        <span class="passport-rate-wrap"><span aria-hidden="true">₹</span><input
+                            class="q-input passport-rate" id="settings-passport-4x6-price-9" type="number" min="0"
+                            max="99999999.99" step="0.01" inputmode="decimal" placeholder="9" data-passport-sheet="4x6"
+                            data-passport-quantity="9" aria-label="4 × 6 inch, 9 photos ka total price"
+                            disabled /></span>
+                      </label>
+                      <label class="passport-rate-row" for="settings-passport-4x6-price-10">
+                        <span class="passport-rate-count"><span
+                            class="passport-qty-tile">10</span><span>Photos</span></span>
+                        <span class="passport-rate-wrap"><span aria-hidden="true">₹</span><input
+                            class="q-input passport-rate" id="settings-passport-4x6-price-10" type="number" min="0"
+                            max="99999999.99" step="0.01" inputmode="decimal" placeholder="10" data-passport-sheet="4x6"
+                            data-passport-quantity="10" aria-label="4 × 6 inch, 10 photos ka total price"
+                            disabled /></span>
+                      </label>
+                    </div>
                   </div>
-                  <p class="text-[11px] text-slate-500">Default price: ₹30 per 4 × 6 inch sheet.</p>
                 </div>
-                <div id="passport-a4-card"
-                  class="rounded-2xl border-2 border-slate-100 bg-white p-5 space-y-3 transition-all duration-200">
-                  <div class="flex items-center justify-between gap-2">
-                    <div>
-                      <p class="font-extrabold text-[#17135F]">A4 Sheet</p>
-                      <p class="text-xs text-slate-500 mt-1">Full-size passport photo sheet</p>
+                <div id="passport-a4-card" class="passport-sheet-card">
+                  <div class="passport-sheet-head a4">
+                    <div class="passport-sheet-icon"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+                    <div class="flex-1 min-w-0">
+                      <p class="passport-sheet-title">A4 Sheet</p>
+                      <p class="passport-sheet-sub">210 × 297 mm · 6 photos per row</p>
                     </div>
-                    <span class="rounded-full bg-sky-50 text-sky-700 px-3 py-1 text-[10px] font-black">A4</span>
+                    <span class="passport-publish-badge" id="passport-a4-publish">OFF</span>
                   </div>
-                  <label for="settings-passport-a4-enabled"
-                    class="block text-xs font-bold text-slate-600">Availability</label>
-                  <select id="settings-passport-a4-enabled" class="q-input w-full font-bold">
-                    <option value="false">OFF — Not available</option>
-                    <option value="true">ON — Available</option>
-                  </select>
-                  <label for="settings-passport-a4-price" class="block text-xs font-bold text-slate-600">Price per
-                    sheet</label>
-                  <div class="relative"><span
-                      class="absolute left-4 top-1/2 -translate-y-1/2 font-black text-[#17135F]">₹</span>
-                    <input id="settings-passport-a4-price" type="number" min="0" step="1" inputmode="decimal"
-                      class="q-input w-full pl-9 font-extrabold text-lg" placeholder="Enter A4 price" />
+                  <div class="passport-sheet-body">
+                    <div class="passport-availability">
+                      <label for="settings-passport-a4-enabled" class="passport-label">Customer availability</label>
+                      <select id="settings-passport-a4-enabled" class="q-input w-full font-bold" disabled>
+                        <option value="false">OFF — Not available</option>
+                        <option value="true">ON — Available</option>
+                      </select>
+                    </div>
+                    <div class="passport-rates-head">
+                      <div>
+                        <p class="passport-label" style="color:#17135F">Quantity-wise price</p>
+                        <p class="passport-configured-count" id="passport-a4-rate-count">0/5 rates set</p>
+                      </div>
+                      <button type="button" class="passport-default-btn" data-passport-reset="a4" disabled><i
+                          data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Default rates</button>
+                    </div>
+                    <div aria-label="A4 Sheet quantity prices">
+                      <label class="passport-rate-row" for="settings-passport-a4-price-6">
+                        <span class="passport-rate-count"><span
+                            class="passport-qty-tile">6</span><span>Photos</span></span>
+                        <span class="passport-rate-wrap"><span aria-hidden="true">₹</span><input
+                            class="q-input passport-rate" id="settings-passport-a4-price-6" type="number" min="0"
+                            max="99999999.99" step="0.01" inputmode="decimal" placeholder="6" data-passport-sheet="a4"
+                            data-passport-quantity="6" aria-label="A4 Sheet, 6 photos ka total price" disabled /></span>
+                      </label>
+                      <label class="passport-rate-row" for="settings-passport-a4-price-12">
+                        <span class="passport-rate-count"><span
+                            class="passport-qty-tile">12</span><span>Photos</span></span>
+                        <span class="passport-rate-wrap"><span aria-hidden="true">₹</span><input
+                            class="q-input passport-rate" id="settings-passport-a4-price-12" type="number" min="0"
+                            max="99999999.99" step="0.01" inputmode="decimal" placeholder="12" data-passport-sheet="a4"
+                            data-passport-quantity="12" aria-label="A4 Sheet, 12 photos ka total price"
+                            disabled /></span>
+                      </label>
+                      <label class="passport-rate-row" for="settings-passport-a4-price-18">
+                        <span class="passport-rate-count"><span
+                            class="passport-qty-tile">18</span><span>Photos</span></span>
+                        <span class="passport-rate-wrap"><span aria-hidden="true">₹</span><input
+                            class="q-input passport-rate" id="settings-passport-a4-price-18" type="number" min="0"
+                            max="99999999.99" step="0.01" inputmode="decimal" placeholder="18" data-passport-sheet="a4"
+                            data-passport-quantity="18" aria-label="A4 Sheet, 18 photos ka total price"
+                            disabled /></span>
+                      </label>
+                      <label class="passport-rate-row" for="settings-passport-a4-price-24">
+                        <span class="passport-rate-count"><span
+                            class="passport-qty-tile">24</span><span>Photos</span></span>
+                        <span class="passport-rate-wrap"><span aria-hidden="true">₹</span><input
+                            class="q-input passport-rate" id="settings-passport-a4-price-24" type="number" min="0"
+                            max="99999999.99" step="0.01" inputmode="decimal" placeholder="24" data-passport-sheet="a4"
+                            data-passport-quantity="24" aria-label="A4 Sheet, 24 photos ka total price"
+                            disabled /></span>
+                      </label>
+                      <label class="passport-rate-row" for="settings-passport-a4-price-30">
+                        <span class="passport-rate-count"><span
+                            class="passport-qty-tile">30</span><span>Photos</span></span>
+                        <span class="passport-rate-wrap"><span aria-hidden="true">₹</span><input
+                            class="q-input passport-rate" id="settings-passport-a4-price-30" type="number" min="0"
+                            max="99999999.99" step="0.01" inputmode="decimal" placeholder="30" data-passport-sheet="a4"
+                            data-passport-quantity="30" aria-label="A4 Sheet, 30 photos ka total price"
+                            disabled /></span>
+                      </label>
+                    </div>
                   </div>
-                  <p class="text-[11px] text-slate-500">Set the price when you enable A4.</p>
                 </div>
               </div>
-              <div class="flex items-start gap-3 rounded-2xl border border-cyan-100 bg-cyan-50/70 p-4">
-                <i data-lucide="info" class="w-5 h-5 text-cyan-700 shrink-0 mt-0.5"></i>
-                <p class="text-xs leading-relaxed text-slate-600">Customers can order passport photos only when the
-                  master service and at least one sheet size are ON. Prices are charged per sheet. Save your settings to
-                  publish the changes.</p>
+              <div class="flex flex-col gap-2 rounded-2xl border border-cyan-100 bg-cyan-50/70 p-4">
+                <div class="flex items-start gap-3">
+                  <i data-lucide="info" class="w-5 h-5 text-[#0092AD] shrink-0 mt-0.5"></i>
+                  <p class="text-xs leading-relaxed text-slate-600">Har amount selected quantity ka total hai, per-photo
+                    rate nahi. Blank price ka matlab quantity available nahi hai. Default rates mein quantity ke barabar
+                    price set hota hai. Neeche <b>Save Profile</b> dabayein.</p>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <p id="passport-pricing-status" class="passport-pricing-status" role="status" aria-live="polite">
+                    Prices load ho rahe hain...</p>
+                  <button type="button" id="passport-pricing-retry" class="passport-default-btn" hidden>Retry</button>
+                </div>
               </div>
             </div>
           </div>
@@ -6493,6 +7479,60 @@
 
       const shopId = loggedInShop.shop_id;
 
+      const PASSPORT_PRICE_GROUPS = [
+        { key: "4x6", title: "4 × 6 inch", quantities: [3, 6, 9, 10] },
+        { key: "a4", title: "A4", quantities: [6, 12, 18, 24, 30] },
+      ];
+      const PASSPORT_PRICE_FIELDS = PASSPORT_PRICE_GROUPS.flatMap(group => group.quantities.map(quantity => ({
+        sheet: group.key, title: group.title, quantity,
+        column: "passport_photo_" + group.key + "_price_" + quantity,
+        id: "settings-passport-" + group.key + "-price-" + quantity
+      })));
+      const PASSPORT_PRICE_COLUMNS = PASSPORT_PRICE_FIELDS.map(field => field.column);
+      let passportPricingReady = false, passportPricingLoading = true, passportPricingSaving = false;
+      function passportPricingStatus(text, kind = "") {
+        const status = document.getElementById("passport-pricing-status");
+        status.textContent = text; status.className = "passport-pricing-status" + (kind ? " " + kind : "");
+      }
+      function passportPriceValue(input) {
+        if (input.validity.badInput) return { valid: false, value: null };
+        const raw = input.value.trim();
+        if (raw === "") return { valid: true, value: null };
+        const value = Number(raw);
+        if (!Number.isFinite(value) || value < 0 || value > 99999999.99 || Math.abs(value * 100 - Math.round(value * 100)) > 0.00001) return { valid: false, value: null };
+        return { valid: true, value: Math.round(value * 100) / 100 };
+      }
+      function updatePassportRateCounts() {
+        for (const group of PASSPORT_PRICE_GROUPS) {
+          const count = PASSPORT_PRICE_FIELDS.filter(f => f.sheet === group.key).filter(f => {
+            const price = passportPriceValue(document.getElementById(f.id)); return price.valid && price.value !== null;
+          }).length;
+          document.getElementById("passport-" + group.key + "-rate-count").textContent = count + "/" + group.quantities.length + " rates set";
+        }
+      }
+      async function loadPassportPrices() {
+        passportPricingReady = false; passportPricingLoading = true;
+        const retry = document.getElementById("passport-pricing-retry"); retry.hidden = true;
+        passportPricingStatus("Prices load ho rahe hain...");
+        applyPassportPhotoSettingsState();
+        try {
+          const { data, error } = await supabaseClient.from("shops").select(PASSPORT_PRICE_COLUMNS.join(", ")).eq("shop_id", shopId).single();
+          if (error || !data) throw error || new Error("Shop prices missing");
+          for (const field of PASSPORT_PRICE_FIELDS) {
+            const price = data[field.column];
+            document.getElementById(field.id).value = price === null || price === undefined ? "" : String(price);
+          }
+          passportPricingReady = true;
+          passportPricingStatus("Shop ke saved prices load ho gaye.", "success");
+        } catch (error) {
+          console.warn("Passport quantity pricing load failed:", error);
+          passportPricingStatus("Quantity prices load nahi hue. Naye Supabase price columns check karein, phir Retry dabayein. Baaki settings save kar sakte hain.", "error");
+          retry.hidden = false;
+        } finally {
+          passportPricingLoading = false; applyPassportPhotoSettingsState(); updatePassportRateCounts();
+        }
+      }
+
       console.log("Logged-in Shop:", loggedInShop);
       console.log("Shop ID:", shopId);
 
@@ -6522,9 +7562,7 @@
               qr_token,
               passport_photo_enabled,
               passport_photo_4x6_enabled,
-              passport_photo_4x6_price,
-              passport_photo_a4_enabled,
-              passport_photo_a4_price
+              passport_photo_a4_enabled
             `,
             )
             .eq("shop_id", shopId)
@@ -6612,13 +7650,12 @@
             String(data.passport_photo_enabled ?? false);
           document.getElementById("settings-passport-4x6-enabled").value =
             String(data.passport_photo_4x6_enabled ?? true);
-          document.getElementById("settings-passport-4x6-price").value =
-            data.passport_photo_4x6_price ?? 30;
           document.getElementById("settings-passport-a4-enabled").value =
             String(data.passport_photo_a4_enabled ?? false);
-          document.getElementById("settings-passport-a4-price").value =
-            data.passport_photo_a4_price ?? "";
           applyPassportPhotoSettingsState();
+          // New rates are fetched separately. Ordinary settings remain usable if
+          // the quantity-price migration has not yet been applied.
+          loadPassportPrices();
 
           /* Printer and payment preferences */
           const printerType = ["BW", "BW_COLOR"].includes(data.printer_type)
@@ -6665,61 +7702,51 @@
      SAVE SHOP PROFILE
   ----------------------------------------- */
 
-      // Passport Photo settings: master switch + mutually exclusive sheet sizes.
+      // Preserve the existing master switch and mutually exclusive availability.
+      // Prices themselves can be prepared for either size without publishing it.
       function applyPassportPhotoSettingsState() {
         const master = document.getElementById("settings-passport-enabled");
         const smallSelect = document.getElementById("settings-passport-4x6-enabled");
         const a4Select = document.getElementById("settings-passport-a4-enabled");
-        const smallPrice = document.getElementById("settings-passport-4x6-price");
-        const a4Price = document.getElementById("settings-passport-a4-price");
-        const options = document.getElementById("passport-sheet-options");
-        const smallCard = document.getElementById("passport-4x6-card");
-        const a4Card = document.getElementById("passport-a4-card");
-        if (!master || !smallSelect || !a4Select || !options) return;
-
-        const serviceOn = master.value === "true";
-        const smallOn = serviceOn && smallSelect.value === "true";
-        const a4On = serviceOn && a4Select.value === "true";
-
-        options.classList.toggle("passport-setting-disabled", !serviceOn);
-        smallSelect.disabled = !serviceOn || a4On;
-        a4Select.disabled = !serviceOn || smallOn;
-        if (smallCard) {
-          smallCard.classList.toggle("passport-setting-disabled", !serviceOn || a4On);
-          smallCard.classList.toggle("passport-setting-active", smallOn);
+        if (!master || !smallSelect || !a4Select) return;
+        const canEdit = passportPricingReady && !passportPricingLoading && !passportPricingSaving;
+        const serviceOn = master.value === "true", smallOn = serviceOn && smallSelect.value === "true", a4On = serviceOn && a4Select.value === "true";
+        master.disabled = !canEdit;
+        // If legacy data ever has both ON, allow correction (do not lock both).
+        smallSelect.disabled = !canEdit || !serviceOn || (a4On && !smallOn);
+        a4Select.disabled = !canEdit || !serviceOn || (smallOn && !a4On);
+        for (const [key, on] of [["4x6", smallOn], ["a4", a4On]]) {
+          document.getElementById("passport-" + key + "-card").classList.toggle("passport-setting-active", on);
+          const badge = document.getElementById("passport-" + key + "-publish");
+          badge.textContent = on ? "ON" : "OFF"; badge.classList.toggle("on", on);
         }
-        if (a4Card) {
-          a4Card.classList.toggle("passport-setting-disabled", !serviceOn || smallOn);
-          a4Card.classList.toggle("passport-setting-active", a4On);
-        }
-        if (smallPrice) smallPrice.disabled = !smallOn;
-        if (a4Price) a4Price.disabled = !a4On;
+        for (const field of PASSPORT_PRICE_FIELDS) document.getElementById(field.id).disabled = !canEdit;
+        document.querySelectorAll("#passport-photo-settings [data-passport-reset]").forEach(b => b.disabled = !canEdit);
       }
-
-      document.getElementById("settings-passport-enabled")?.addEventListener("change", () => {
-        const master = document.getElementById("settings-passport-enabled");
-        if (master.value !== "true") {
-          // Turning the service OFF clears the active sheet selection.
+      document.getElementById("settings-passport-enabled").addEventListener("change", () => {
+        if (document.getElementById("settings-passport-enabled").value !== "true") {
           document.getElementById("settings-passport-4x6-enabled").value = "false";
           document.getElementById("settings-passport-a4-enabled").value = "false";
         }
         applyPassportPhotoSettingsState();
       });
-
-      document.getElementById("settings-passport-4x6-enabled")?.addEventListener("change", (event) => {
-        if (event.target.value === "true") {
-          document.getElementById("settings-passport-a4-enabled").value = "false";
-        }
+      document.getElementById("settings-passport-4x6-enabled").addEventListener("change", event => {
+        if (event.target.value === "true") document.getElementById("settings-passport-a4-enabled").value = "false";
         applyPassportPhotoSettingsState();
       });
-
-      document.getElementById("settings-passport-a4-enabled")?.addEventListener("change", (event) => {
-        if (event.target.value === "true") {
-          document.getElementById("settings-passport-4x6-enabled").value = "false";
-        }
+      document.getElementById("settings-passport-a4-enabled").addEventListener("change", event => {
+        if (event.target.value === "true") document.getElementById("settings-passport-4x6-enabled").value = "false";
         applyPassportPhotoSettingsState();
       });
-
+      for (const field of PASSPORT_PRICE_FIELDS) document.getElementById(field.id).addEventListener("input", () => {
+        updatePassportRateCounts(); passportPricingStatus("Changes save karne ke liye Save Profile dabayein.");
+      });
+      document.querySelectorAll("#passport-photo-settings [data-passport-reset]").forEach(button => button.addEventListener("click", () => {
+        if (!passportPricingReady || passportPricingLoading) return;
+        for (const field of PASSPORT_PRICE_FIELDS.filter(f => f.sheet === button.dataset.passportReset)) document.getElementById(field.id).value = String(field.quantity);
+        updatePassportRateCounts(); passportPricingStatus("Default prices set ho gaye. Save Profile dabayein.", "success");
+      }));
+      document.getElementById("passport-pricing-retry").addEventListener("click", () => loadPassportPrices());
       applyPassportPhotoSettingsState();
 
       saveBtn.addEventListener("click", async () => {
@@ -6748,12 +7775,11 @@
         const colorPrice = Number(
           document.getElementById("settings-color-price").value,
         );
+        const savePassportSettings = passportPricingReady && !passportPricingLoading;
         const passportEnabled = document.getElementById("settings-passport-enabled").value === "true";
         const passport4x6Enabled = document.getElementById("settings-passport-4x6-enabled").value === "true";
-        const passport4x6Price = Number(document.getElementById("settings-passport-4x6-price").value);
         const passportA4Enabled = document.getElementById("settings-passport-a4-enabled").value === "true";
-        const passportA4PriceRaw = document.getElementById("settings-passport-a4-price").value.trim();
-        const passportA4Price = passportA4PriceRaw === "" ? null : Number(passportA4PriceRaw);
+        const passportPrices = {};
         const printerType = document.querySelector(
           'input[name="settings-printer-type"]:checked',
         )?.value;
@@ -6789,21 +7815,24 @@
           showMessage("Valid Color Print Cost enter karein.", "error");
           return;
         }
-        if (passportEnabled && passport4x6Enabled && (!Number.isFinite(passport4x6Price) || passport4x6Price < 0)) {
-          showMessage("Please enter a valid 4 × 6 sheet price.", "error");
-          return;
-        }
-        if (passportA4Price !== null && (!Number.isFinite(passportA4Price) || passportA4Price < 0)) {
-          showMessage("Please enter a valid A4 sheet price.", "error");
-          return;
-        }
-        if (passportEnabled && passport4x6Enabled === passportA4Enabled) {
-          showMessage("Select exactly one sheet size: Small (4 × 6) or A4.", "error");
-          return;
-        }
-        if (passportEnabled && passportA4Enabled && passportA4Price === null) {
-          showMessage("Please set the A4 price before enabling the A4 sheet.", "error");
-          return;
+        if (savePassportSettings) {
+          for (const field of PASSPORT_PRICE_FIELDS) {
+            const input = document.getElementById(field.id), price = passportPriceValue(input);
+            if (!price.valid) {
+              const msg = field.title + " · " + field.quantity + " photos ke liye valid price enter karein (0 ya usse zyada, max 2 decimal places).";
+              passportPricingStatus(msg, "error"); showMessage(msg, "error"); input.focus(); return;
+            }
+            passportPrices[field.column] = price.value;
+          }
+          if (passportEnabled && passport4x6Enabled === passportA4Enabled) {
+            const msg = "Passport Photo ke liye ek sheet size ON karein: 4 × 6 ya A4.";
+            passportPricingStatus(msg, "error"); showMessage(msg, "error"); return;
+          }
+          if (passportEnabled) {
+            const enabledSheet = passport4x6Enabled ? "4x6" : "a4";
+            const anyRate = PASSPORT_PRICE_FIELDS.some(f => f.sheet === enabledSheet && passportPrices[f.column] !== null);
+            if (!anyRate) { const msg = "Enabled sheet mein kam se kam ek quantity ka price set karein."; passportPricingStatus(msg, "error"); showMessage(msg, "error"); return; }
+          }
         }
         if (!["BW", "BW_COLOR"].includes(printerType)) {
           showMessage("Printer type select karein.", "error");
@@ -6820,6 +7849,7 @@
 
         const originalHTML = saveBtn.innerHTML;
 
+        if (savePassportSettings) { passportPricingSaving = true; applyPassportPhotoSettingsState(); }
         saveBtn.disabled = true;
 
         saveBtn.innerHTML = `
@@ -6856,11 +7886,12 @@
               /* Shop capabilities */
               printer_type: printerType,
               payment_method: paymentMethod,
-              passport_photo_enabled: passportEnabled,
-              passport_photo_4x6_enabled: passport4x6Enabled,
-              passport_photo_4x6_price: passport4x6Price,
-              passport_photo_a4_enabled: passportA4Enabled,
-              passport_photo_a4_price: passportA4Price,
+              ...(savePassportSettings ? {
+                passport_photo_enabled: passportEnabled,
+                passport_photo_4x6_enabled: passport4x6Enabled,
+                passport_photo_a4_enabled: passportA4Enabled,
+                ...passportPrices,
+              } : {}),
 
               updated_at: new Date().toISOString(),
             })
@@ -6881,9 +7912,7 @@
                   qr_token,
                   passport_photo_enabled,
                   passport_photo_4x6_enabled,
-                  passport_photo_4x6_price,
-                  passport_photo_a4_enabled,
-                  passport_photo_a4_price
+                  passport_photo_a4_enabled${savePassportSettings ? ", " + PASSPORT_PRICE_COLUMNS.join(", ") : ""}
                 `,
             )
             .single();
@@ -6892,6 +7921,7 @@
             console.error("Update shop profile error:", error);
 
             showMessage(error.message || "Profile update failed.", "error");
+            if (savePassportSettings) passportPricingStatus("Prices save nahi hue. Dobara try karein.", "error");
 
             return;
           }
@@ -6914,9 +7944,7 @@
             payment_method: data.payment_method,
             passport_photo_enabled: data.passport_photo_enabled,
             passport_photo_4x6_enabled: data.passport_photo_4x6_enabled,
-            passport_photo_4x6_price: data.passport_photo_4x6_price,
             passport_photo_a4_enabled: data.passport_photo_a4_enabled,
-            passport_photo_a4_price: data.passport_photo_a4_price,
           };
           if (typeof window.q2pUpdateQrPreferencePreview === "function") {
             window.q2pUpdateQrPreferencePreview(
@@ -6936,13 +7964,19 @@
         --------------------------------------- */
 
           showMessage("Profile successfully update ho gaya.", "success");
+          if (savePassportSettings) {
+            passportPricingStatus("Passport Photo prices successfully save ho gaye.", "success");
+            updatePassportRateCounts();
+          }
 
           console.log("Updated loggedInShop:", updatedShop);
         } catch (error) {
           console.error("Unexpected profile update error:", error);
 
           showMessage("Profile update nahi ho paya.", "error");
+          if (savePassportSettings) passportPricingStatus("Prices save nahi hue. Dobara try karein.", "error");
         } finally {
+          passportPricingSaving = false; applyPassportPhotoSettingsState();
           saveBtn.disabled = false;
 
           saveBtn.innerHTML = originalHTML;
@@ -7806,312 +8840,204 @@
         (!isFreePlan && active) || (!isFreePlan && !expired),
       );
 
-      button.textContent = isFreePlan ? "Choose a Plan" : "Renew Plan";
+      button.textContent = isFreePlan ? "Buy Subscription" : "Renew Plan";
+      if (!button.classList.contains("hidden")) q2pWarmRenewPlans();
     }
 
-    function closeRenewPlanModal() {
-      const modal = document.getElementById("renew-plan-modal");
+    // Keep the catalogue in memory briefly and reuse a single in-flight request.
+    const q2pPlanCacheMs = 60000;
+    let q2pPlanCacheTime = 0, q2pPlanRequest = null, q2pPlanWarmTimer = null;
+    let q2pPlanReady = false;
+    let q2pPlanBusy = false, q2pPayPlanId = null, q2pPlanFocus = null, q2pPlanInert = [], q2pPlanOldOverflow = "";
+    let q2pPlanLoadToken = 0;
+    const q2pPlanEl = id => document.getElementById(id);
+    const q2pPlanOpen = () => { const modal = q2pPlanEl("renew-plan-modal"); return !!modal && !modal.classList.contains("hidden"); };
 
-      if (modal) {
-        modal.classList.add("hidden");
+    function q2pFetchRenewPlans(force = false) {
+      if (q2pPlanRequest) return q2pPlanRequest;
+      if (!force && q2pPlanCacheTime && Date.now() - q2pPlanCacheTime < q2pPlanCacheMs) return Promise.resolve(renewPlans);
+      q2pPlanRequest = (async () => {
+        if (typeof supabaseClient === "undefined" || !supabaseClient || typeof supabaseClient.from !== "function") throw new Error("Dashboard connection unavailable. Please refresh and retry.");
+        const controller = new AbortController();
+        let timer;
+        const timeout = new Promise((_, reject) => {
+          timer = window.setTimeout(() => { controller.abort(); reject(new Error("Plan request timed out.")); }, 12000);
+        });
+        let query = supabaseClient.from("plans")
+          .select("plan_id,name,price_inr,max_printers,max_prints_per_year,support_level,duration_months,duration_label")
+          .order("price_inr", { ascending: true });
+        if (typeof query.abortSignal === "function") query = query.abortSignal(controller.signal);
+        const { data, error } = await Promise.race([Promise.resolve(query), timeout]).finally(() => clearTimeout(timer));
+        if (error) throw new Error(error.message || "Could not read the plans table.");
+        renewPlans = (Array.isArray(data) ? data : [])
+          .filter(plan => Number.isFinite(Number(plan.price_inr)) && Number(plan.price_inr) > 0)
+          .map(plan => ({ ...plan, plan_id: String(plan.plan_id || ""), name: String(plan.name || "Quick2Print Plan"), price_inr: Number(plan.price_inr) }))
+          .filter(plan => plan.plan_id);
+        q2pPlanCacheTime = Date.now();
+        return renewPlans;
+      })().finally(() => { q2pPlanRequest = null; });
+      return q2pPlanRequest;
+    }
 
-        modal.setAttribute("aria-hidden", "true");
+    function q2pWarmRenewPlans() {
+      if (q2pPlanWarmTimer || q2pPlanRequest || (q2pPlanCacheTime && Date.now() - q2pPlanCacheTime < q2pPlanCacheMs)) return;
+      q2pPlanWarmTimer = window.setTimeout(() => {
+        q2pPlanWarmTimer = null;
+        if (!document.hidden && navigator.onLine !== false) q2pFetchRenewPlans().catch(() => { });
+      }, 500);
+    }
+
+    function closeRenewPlanModal(redirecting = false) {
+      const modal = q2pPlanEl("renew-plan-modal");
+      if (!modal || modal.classList.contains("hidden") || (q2pPlanBusy && !redirecting)) return;
+      modal.classList.add("hidden");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = q2pPlanOldOverflow;
+      for (const [element, previous] of q2pPlanInert) element.inert = previous;
+      q2pPlanInert = [];
+      q2pPlanLoadToken++;
+      if (!redirecting) q2pPlanFocus?.focus({ preventScroll: true });
+    }
+
+    function q2pPlanCards() {
+      const grid = q2pPlanEl("renew-plan-grid");
+      const currentPlanId = String(subscriptionShop?.plan_id || "").toLowerCase();
+      const shown = renewPlans;
+      const columns = Math.max(1, Math.min(4, shown.length));
+      grid.style.setProperty("--q-plan-columns", String(columns));
+      const sheet = q2pPlanEl("renew-plan-modal").querySelector(".q-plan-sheet");
+      sheet.style.setProperty("--q-plan-sheet-max", columns === 1 ? "420px" : columns === 2 ? "660px" : columns === 3 ? "900px" : "1120px");
+      sheet.dataset.planCount = String(shown.length);
+      if (!shown.length) {
+        grid.innerHTML = '<div class="q-plan-state"><strong>Abhi koi paid plan available nahi hai.</strong><p>Thodi der baad dobara check karein.</p><button type="button" class="q-plan-action" onclick="loadRenewPlans(true)">Refresh</button></div>';
+      } else {
+        grid.innerHTML = shown.map((plan, index) => {
+          const isCurrent = plan.plan_id.toLowerCase() === currentPlanId;
+          const duration = plan.duration_label || (plan.duration_months ? `${plan.duration_months} Months` : "—");
+          const printers = plan.max_printers ? `${q2pFormatNumber(plan.max_printers)} printer${Number(plan.max_printers) === 1 ? "" : "s"}` : "Unlimited printers";
+          const prints = plan.max_prints_per_year ? `${q2pFormatNumber(plan.max_prints_per_year)} prints/year` : "Unlimited printing";
+          const isPaying = q2pPlanBusy && q2pPayPlanId === plan.plan_id;
+          return `<article class="q-plan-card" data-current="${isCurrent}">
+            <div class="q-plan-card-top"><h4 class="q-plan-name">${q2pEscapeHtml(plan.name)}</h4>${isCurrent ? '<span class="q-plan-current">Current plan</span>' : ""}</div>
+            <div class="q-plan-price"><strong>${q2pFormatINR(plan.price_inr)}</strong><span>/ ${q2pEscapeHtml(duration)}</span></div>
+            <ul class="q-plan-features"><li>${q2pEscapeHtml(printers)}</li><li>${q2pEscapeHtml(prints)}</li><li>${q2pEscapeHtml(q2pFormatPlanSupport(plan.support_level))}</li></ul>
+            <button type="button" class="q-plan-action" data-plan-index="${index}" ${q2pPlanBusy ? "disabled" : ""}>${isPaying ? '<span class="q-plan-spinner" aria-hidden="true"></span> Wait...' : isCurrent ? "Renew Plan" : "Choose Plan"}<span aria-hidden="true">${isPaying ? "" : "›"}</span></button>
+          </article>`;
+        }).join("");
+        grid.querySelectorAll("[data-plan-index]").forEach(button => button.addEventListener("click", () => {
+          const selected = renewPlans[Number(button.dataset.planIndex)];
+          if (selected) startQuick2PrintRenewal(selected.plan_id);
+        }));
       }
+    }
 
-      document.body.classList.remove("overflow-hidden");
-
-      const trigger = document.getElementById("subscription-renew-button");
-
-      trigger?.focus({ preventScroll: true });
+    function q2pFormatPlanSupport(value) {
+      const label = String(value || "Standard support").trim().replace(/[_-]+/g, " ").replace(/\bwhatsapp\b/ig, "WhatsApp");
+      return label ? label.charAt(0).toUpperCase() + label.slice(1) : "Standard support";
     }
 
     function q2pRenderRenewPlans() {
-      const grid = document.getElementById("renew-plan-grid");
-
-      const loading = document.getElementById("renew-plan-loading");
-
-      if (!grid) return;
-
-      loading?.classList.add("hidden");
-
+      if (!q2pPlanOpen() || !q2pPlanReady) return;
+      const grid = q2pPlanEl("renew-plan-grid");
+      q2pPlanEl("renew-plan-loading").classList.add("hidden");
       grid.classList.remove("hidden");
-
-      if (!renewPlans.length) {
-        grid.innerHTML = `
-
-            <div class="sm:col-span-2 lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-8 text-center">
-
-              <p class="font-bold text-[#17135F]">No plans are currently available.</p>
-
-              <p class="mt-1 text-sm text-slate-500">Please try again later.</p>
-
-            </div>`;
-
-        return;
-      }
-
-      const currentPlanId = String(
-        subscriptionShop?.plan_id || "",
-      ).toLowerCase();
-
-      grid.innerHTML = renewPlans
-
-        .map((plan) => {
-          const planId = q2pEscapeHtml(plan.plan_id);
-
-          const name = q2pEscapeHtml(plan.name);
-
-          const price = q2pFormatINR(plan.price_inr);
-
-          const duration = q2pEscapeHtml(
-            plan.duration_label ||
-            (plan.duration_months ? `${plan.duration_months} Months` : "—"),
-          );
-
-          const printers = plan.max_printers
-            ? `${q2pFormatNumber(plan.max_printers)} printer${Number(plan.max_printers) === 1 ? "" : "s"}`
-            : "Unlimited printers";
-
-          const prints = plan.max_prints_per_year
-            ? `${q2pFormatNumber(plan.max_prints_per_year)} prints/year`
-            : "Unlimited printing";
-
-          const support = q2pEscapeHtml(
-            plan.support_level || "Standard support",
-          );
-
-          const isCurrent =
-            String(plan.plan_id || "").toLowerCase() === currentPlanId;
-
-          return `
-
-            <article class="relative flex flex-col rounded-2xl border ${isCurrent ? "border-[#211B8F] ring-2 ring-[#211B8F]/10" : "border-slate-200"} bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-
-              ${isCurrent ? `<span class="absolute right-4 top-4 rounded-full bg-indigo-50 px-2.5 py-1 text-[10px] font-extrabold uppercase text-[#211B8F]">Current plan</span>` : ""}
-
-              <div class="pr-20">
-
-                <p class="text-xs font-extrabold uppercase tracking-wider text-[#00B8D9]">${planId}</p>
-
-                <h4 class="mt-1 text-xl font-extrabold text-[#17135F]">${name}</h4>
-
-              </div>
-
-              <div class="mt-5">
-
-                <span class="text-3xl font-extrabold text-[#17135F]">${price}</span>
-
-                <span class="text-xs text-slate-400"> / ${duration}</span>
-
-              </div>
-
-              <div class="mt-5 space-y-2 text-xs text-slate-600">
-
-                <div>✓ ${q2pEscapeHtml(printers)}</div>
-
-                <div>✓ ${q2pEscapeHtml(prints)}</div>
-
-                <div>✓ ${support}</div>
-
-              </div>
-
-              <button type="button"
-
-                onclick="startQuick2PrintRenewal('${q2pEscapeHtml(plan.plan_id)}')"
-
-                class="mt-6 w-full rounded-xl bg-[#17135F] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-[#211B8F]">
-
-                ${isCurrent ? "Renew This Plan" : "Choose Plan"}
-
-              </button>
-
-            </article>`;
-        })
-
-        .join("");
+      q2pPlanCards();
     }
 
-    async function loadRenewPlans() {
-      const grid = document.getElementById("renew-plan-grid");
-
-      const loading = document.getElementById("renew-plan-loading");
-
-      const errorBox = document.getElementById("renew-plan-error");
-
-      loading?.classList.remove("hidden");
-
-      grid?.classList.add("hidden");
-
-      errorBox?.classList.add("hidden");
-
+    async function loadRenewPlans(force = false) {
+      const token = ++q2pPlanLoadToken;
+      q2pPlanReady = false;
+      q2pPlanEl("renew-plan-error").classList.add("hidden");
+      q2pPlanEl("renew-plan-payment-error").classList.add("hidden");
+      q2pPlanEl("renew-plan-grid").classList.add("hidden");
+      const loading = q2pPlanEl("renew-plan-loading");
+      // No flicker when the catalogue is already prefetched.
+      loading.classList.toggle("hidden", !force && q2pPlanCacheTime && Date.now() - q2pPlanCacheTime < q2pPlanCacheMs);
       try {
-        if (
-          typeof supabaseClient === "undefined" ||
-          !supabaseClient ||
-          typeof supabaseClient.from !== "function"
-        ) {
-          throw new Error(
-            "Supabase client did not initialize. Refresh the dashboard and try again.",
-          );
-        }
-
-        const { data, error } = await supabaseClient
-
-          .from("plans")
-
-          .select(
-            "plan_id,name,price_inr,max_printers,max_prints_per_year,support_level,duration_months,duration_label",
-          )
-
-          .order("price_inr", { ascending: true });
-
-        if (error) {
-          const friendly = new Error(
-            error.message || "Could not read the plans table.",
-          );
-
-          friendly.code = error.code;
-
-          throw friendly;
-        }
-
-        renewPlans = (Array.isArray(data) ? data : [])
-
-          .filter((plan) => Number(plan.price_inr) > 0)
-
-          .map((plan) => ({
-            ...plan,
-
-            plan_id: String(plan.plan_id || ""),
-
-            name: String(plan.name || "Quick2Print Plan"),
-
-            price_inr: Number(plan.price_inr || 0),
-          }))
-
-          .filter((plan) => plan.plan_id);
-
+        await q2pFetchRenewPlans(force);
+        if (token !== q2pPlanLoadToken || !q2pPlanOpen()) return;
+        q2pPlanReady = true;
         q2pRenderRenewPlans();
       } catch (error) {
+        if (token !== q2pPlanLoadToken || !q2pPlanOpen()) return;
         console.error("Renew plan load failed:", error);
-
-        loading?.classList.add("hidden");
-
-        grid?.classList.add("hidden");
-
-        const message = document.getElementById("renew-plan-error-message");
-
-        if (errorBox) {
-          if (message) {
-            const isRls =
-              /row.level security|permission denied|not allowed|rls/i.test(
-                String(error.message || ""),
-              );
-
-            message.textContent = isRls
-              ? "Supabase blocked reading public.plans. Add a SELECT policy for plans in the Supabase SQL Editor, then tap Retry."
-              : error.message ||
-              "We couldn't load plans. Check your connection and retry.";
-          }
-
-          errorBox.classList.remove("hidden");
-        }
+        loading.classList.add("hidden");
+        const rls = /row.level security|permission denied|not allowed|rls/i.test(String(error.message || ""));
+        q2pPlanEl("renew-plan-error-message").textContent = rls
+          ? "Plans table ka access nahi mila. Shop administrator se contact karke retry karein."
+          : "Internet connection check karke dobara try karein.";
+        q2pPlanEl("renew-plan-error").classList.remove("hidden");
       }
     }
 
     function quick2PrintRenewPlan() {
-      // Open the plan chooser every time the shop owner clicks the subscription
-
-      // action. Previously, a missing/not-yet-loaded subscriptionShop made the
-
-      // guard treat the shop as a paid active plan and silently return.
-
-      const modal = document.getElementById("renew-plan-modal");
-
-      if (!modal) {
-        console.error(
-          "Quick2Print: #renew-plan-modal was not found in the page.",
-        );
-
-        return;
-      }
-
+      const modal = q2pPlanEl("renew-plan-modal");
+      if (!modal || q2pPlanOpen() || q2pPlanBusy) return;
+      q2pPlanFocus = document.activeElement === document.body ? q2pPlanEl("subscription-renew-button") : document.activeElement;
+      if (modal.parentElement !== document.body) document.body.appendChild(modal);
+      q2pPlanOldOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      q2pPlanInert = Array.from(document.body.children).filter(el => el !== modal && !["SCRIPT", "STYLE", "LINK"].includes(el.tagName)).map(el => [el, el.inert]);
+      q2pPlanInert.forEach(([el]) => el.inert = true);
+      const isFree = String(subscriptionShop?.plan_id || "").toLowerCase() === "free";
+      q2pPlanEl("renew-plan-title").textContent = isFree ? "Buy a subscription" : "Renew your subscription";
+      q2pPlanEl("renew-plan-subtitle").textContent = "Apne shop ke liye plan choose karein.";
       modal.classList.remove("hidden");
-
       modal.setAttribute("aria-hidden", "false");
-
-      document.body.classList.add("overflow-hidden");
-
-      const closeButton = modal.querySelector('button[aria-label="Close"]');
-
-      closeButton?.focus({ preventScroll: true });
-
+      q2pPlanEl("renew-plan-close").focus({ preventScroll: true });
       loadRenewPlans();
     }
 
-    // Shows a loader during navigation, with a manual fallback if the browser
-
-    // does not leave this page. Diagnostic logs are intentionally retained.
-
-    function showSubscriptionRedirectLoader(targetUrl) {
-      let el = document.getElementById("q2p-subscription-redirect-loader");
-
-      if (el) el.remove();
-
-      el = document.createElement("div");
-
-      el.id = "q2p-subscription-redirect-loader";
-
-      el.innerHTML = `<div style="position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px"><div style="width:min(440px,100%);background:#fff;border-radius:24px;padding:32px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.25)"><div style="width:58px;height:58px;margin:0 auto 18px;border-radius:18px;background:#211B8F;display:grid;place-items:center"><div style="width:26px;height:26px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:q2pSpin .7s linear infinite"></div></div><h3 style="margin:0;color:#17135F;font:800 20px Inter,Arial,sans-serif">Preparing Secure Checkout</h3><p style="margin:8px 0 0;color:#64748b;font:500 14px/1.6 Inter,Arial,sans-serif">Please wait while we open the Cashfree payment page.</p><p id="q2p-redirect-debug" style="margin:10px 0 0;color:#94a3b8;font:12px/1.5 monospace;overflow-wrap:anywhere">Starting redirect…</p><a id="q2p-manual-payment-link" href="#" style="display:none;margin-top:18px;padding:12px 16px;background:#211B8F;color:white;border-radius:12px;text-decoration:none;font:700 14px Inter,Arial,sans-serif">Continue to payment</a><button id="q2p-retry-payment-redirect" type="button" style="display:none;margin:10px auto 0;padding:9px 14px;border:1px solid #dbe2f0;border-radius:10px;color:#211B8F;background:white;font:600 13px Inter,Arial,sans-serif">Retry redirect</button></div></div><style>@keyframes q2pSpin{to{transform:rotate(360deg)}}</style>`;
-
-      document.body.appendChild(el);
-
-      const link = document.getElementById("q2p-manual-payment-link");
-
-      const retry = document.getElementById("q2p-retry-payment-redirect");
-
-      const debug = document.getElementById("q2p-redirect-debug");
-
-      link.href = targetUrl;
-
-      retry.onclick = () => {
-        console.info("[Q2P subscription] Manual redirect retry", targetUrl);
-
-        window.location.assign(targetUrl);
-      };
-
-      // If navigation fails/gets interrupted, expose a direct link instead of
-
-      // leaving the user stuck on an infinite loader.
-
-      window.setTimeout(() => {
-        if (
-          window.location.href.includes("dashboard.html") ||
-          window.location.href.includes("localhost") ||
-          window.location.href.includes("127.0.0.1")
-        ) {
-          console.error(
-            "[Q2P subscription] Redirect did not complete after 6 seconds.",
-
-            { targetUrl, currentUrl: window.location.href },
-          );
-
-          if (debug)
-            debug.textContent =
-              "Redirect has not completed. Use the button below or check the browser console.";
-
-          link.style.display = "inline-block";
-
-          retry.style.display = "block";
-        }
-      }, 6000);
+    function q2pSetPlanBusy(busy, planId = null) {
+      q2pPlanBusy = busy; q2pPayPlanId = planId;
+      q2pPlanEl("renew-plan-close").disabled = busy;
+      q2pPlanEl("renew-plan-payment-status").classList.toggle("hidden", !busy);
+      if (busy) q2pPlanEl("renew-plan-payment-text").textContent = "Secure checkout prepare ho raha hai...";
+      q2pPlanEl("renew-plan-grid").setAttribute("aria-busy", String(busy));
+      q2pRenderRenewPlans();
     }
 
+    function q2pShowPlanPaymentError(message) {
+      const el = q2pPlanEl("renew-plan-payment-error");
+      el.textContent = message;
+      el.classList.remove("hidden");
+      q2pRenderRenewPlans();
+    }
+
+    // The checkout URL is still returned by the existing payment integration.
+    // If navigation is blocked, continue using the SAME order (no duplicate POST).
+    function showSubscriptionRedirectLoader(targetUrl) {
+      q2pPlanEl("q2p-subscription-redirect-loader")?.remove();
+      const el = document.createElement("div");
+      el.id = "q2p-subscription-redirect-loader";
+      el.setAttribute("role", "dialog");
+      el.setAttribute("aria-modal", "true");
+      el.setAttribute("aria-label", "Opening secure checkout");
+      el.innerHTML = '<div class="q-plan-redirect-card" tabindex="-1" role="status" aria-live="polite"><span class="q-plan-spinner" aria-hidden="true"></span><h3>Opening secure checkout</h3><p id="q2p-redirect-debug">Cashfree payment page open ho raha hai...</p><a id="q2p-manual-payment-link" class="hidden">Continue to payment ›</a></div>';
+      document.body.appendChild(el);
+      el.querySelector(".q-plan-redirect-card").focus({ preventScroll: true });
+      const link = q2pPlanEl("q2p-manual-payment-link");
+      link.href = targetUrl;
+      window.setTimeout(() => {
+        if (!el.isConnected) return;
+        q2pPlanEl("q2p-redirect-debug").textContent = "Page open nahi hua? Isi payment ko continue karein.";
+        link.classList.remove("hidden");
+      }, 5000);
+    }
+
+    // Browsers restoring this dashboard from history must not retain a pending UI.
+    window.addEventListener("pageshow", event => {
+      if (!event.persisted) return;
+      q2pPlanEl("q2p-subscription-redirect-loader")?.remove();
+      if (q2pPlanBusy) q2pSetPlanBusy(false);
+    });
+
     async function startQuick2PrintRenewal(planId) {
+      if (q2pPlanBusy) return;
       const shopId = q2pGetShopId();
 
       if (!shopId) {
-        alert("Shop ID was not found. Please sign in again.");
+        q2pShowPlanPaymentError("Shop ID nahi mila. Dobara sign in karein.");
 
         return;
       }
@@ -8121,26 +9047,22 @@
       );
 
       if (!plan) {
-        alert(
-          "The selected plan is no longer available. Please refresh and try again.",
-        );
+        q2pShowPlanPaymentError("Selected plan available nahi hai. Plans refresh karke try karein.");
 
         return;
       }
 
       if (Number(plan.price_inr) <= 0) {
-        alert("This plan does not require online payment.");
+        q2pShowPlanPaymentError("Is plan ke liye online payment required nahi hai.");
 
         return;
       }
 
-      const buttons = document.querySelectorAll("#renew-plan-grid button");
-
-      buttons.forEach((btn) => {
-        btn.disabled = true;
-
-        btn.classList.add("opacity-60", "cursor-not-allowed");
-      });
+      q2pPlanEl("renew-plan-payment-error").classList.add("hidden");
+      q2pSetPlanBusy(true, plan.plan_id);
+      const slowTimer = window.setTimeout(() => {
+        if (q2pPlanBusy) q2pPlanEl("renew-plan-payment-text").textContent = "Payment server ka response pending hai. Dobara payment start na karein.";
+      }, 4800);
 
       try {
         const response = await fetch(
@@ -8198,7 +9120,7 @@
           targetUrl,
         });
 
-        closeRenewPlanModal();
+        closeRenewPlanModal(true);
 
         showSubscriptionRedirectLoader(targetUrl);
 
@@ -8210,13 +9132,12 @@
       } catch (error) {
         console.error("Renewal payment creation failed:", error);
 
-        alert(error.message || "Unable to start payment. Please try again.");
-
-        buttons.forEach((btn) => {
-          btn.disabled = false;
-
-          btn.classList.remove("opacity-60", "cursor-not-allowed");
-        });
+        q2pPlanEl("q2p-subscription-redirect-loader")?.remove();
+        q2pSetPlanBusy(false);
+        if (!q2pPlanOpen()) quick2PrintRenewPlan();
+        q2pShowPlanPaymentError("Checkout open nahi ho saka. Agar payment initiate hui ho, pehle dashboard par status check karein. " + (error.message || "Thodi der baad dobara try karein."));
+      } finally {
+        clearTimeout(slowTimer);
       }
     }
 
@@ -8227,12 +9148,15 @@
     window.quick2PrintRenewPlan = quick2PrintRenewPlan;
     window.loadSubscriptionDetails = loadSubscriptionDetails;
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        const modal = document.getElementById("renew-plan-modal");
-
-        if (modal && !modal.classList.contains("hidden"))
-          closeRenewPlanModal();
+    document.addEventListener("keydown", event => {
+      if (!q2pPlanOpen()) return;
+      if (event.key === "Escape") { event.preventDefault(); closeRenewPlanModal(); }
+      if (event.key === "Tab") {
+        const modal = q2pPlanEl("renew-plan-modal");
+        const targets = [...modal.querySelectorAll("button:not(:disabled),a[href]")].filter(el => el.getClientRects().length);
+        if (!targets.length) { event.preventDefault(); return; }
+        if (event.shiftKey && (document.activeElement === targets[0] || !modal.contains(document.activeElement))) { event.preventDefault(); targets.at(-1).focus(); }
+        else if (!event.shiftKey && (document.activeElement === targets.at(-1) || !modal.contains(document.activeElement))) { event.preventDefault(); targets[0].focus(); }
       }
     });
 
