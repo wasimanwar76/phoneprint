@@ -2582,6 +2582,56 @@
       }
     }
 
+    .q2p-service-icon svg {
+      width: 30px;
+      height: 30px;
+      flex: none;
+    }
+
+    .q2p-photo-entry {
+      width: min(100%, 440px);
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    @media(max-width:600px) {
+      .q2p-photo-entry:not(.hidden) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: min(100%, 340px);
+        margin: 12px auto 0 !important;
+        padding: 14px 16px;
+        text-align: center;
+        border-radius: 18px;
+      }
+
+      .q2p-photo-entry>span:first-child {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+      }
+
+      .q2p-photo-entry>span:nth-child(2) {
+        flex: none;
+        width: 100%;
+      }
+
+      .q2p-photo-entry>span:nth-child(2)>span:first-child {
+        font-size: 14px;
+      }
+
+      .q2p-photo-entry>span:last-child {
+        display: none;
+      }
+    }
+
+    #q2pPassportEntry.hidden {
+      display: none !important;
+    }
+
     /* Passport Photo Studio — scoped mobile-first UI */
     #q2pPassportModal {
       position: fixed;
@@ -3313,6 +3363,867 @@
         min-height: 40px
       }
     }
+
+
+    /* Mobile-first shared print checkout: normal documents, ID cards and photos. */
+    body:has(#step2:not(.hidden)) {
+      min-height: 100vh !important;
+      min-height: 100dvh !important;
+      justify-content: flex-start;
+      background: #f5f7fc !important;
+    }
+
+    body:has(#step2:not(.hidden))>header {
+      min-height: 52px !important;
+      padding: 6px clamp(10px, 3vw, 24px) !important;
+      flex-shrink: 0;
+      background: #fff !important;
+    }
+
+    body:has(#step2:not(.hidden))>header img {
+      max-height: 38px !important;
+      width: auto !important;
+    }
+
+    #mainContainer:has(#step2:not(.hidden)) {
+      padding: 8px clamp(10px, 3vw, 22px) max(8px, env(safe-area-inset-bottom)) !important;
+      overflow: visible !important;
+    }
+
+    #step2.hidden {
+      display: none !important;
+    }
+
+    #step2:not(.hidden) {
+      --q2p-purple: #211b8f;
+      --q2p-ink: #202347;
+      --q2p-muted: #65708b;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: calc(100vh - 76px);
+      min-height: calc(100dvh - 76px);
+      height: auto;
+      overflow: visible;
+      color: var(--q2p-ink);
+    }
+
+    #step2 *,
+    #step2 *::before,
+    #step2 *::after {
+      box-sizing: border-box;
+    }
+
+    #step2ScrollArea {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 0 0 auto;
+      min-height: 0;
+      overflow: visible;
+    }
+
+    .q2p-shop-summary {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      background: #fff;
+      border: 1px solid #e5e9f5;
+      border-radius: 13px;
+      box-shadow: 0 2px 8px #211b8f05;
+    }
+
+    .q2p-shop-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #eff0ff;
+      color: #211b8f;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+
+    .q2p-shop-mark svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .q2p-shop-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .q2p-shop-copy>span {
+      display: block;
+      color: #65708b;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .q2p-shop-copy h2 {
+      color: #161943;
+      font-family: Outfit, Inter, sans-serif;
+      font-size: clamp(15px, 4vw, 19px);
+      font-weight: 700;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .q2p-shop-open {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 4px;
+      padding: 5px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #16603d;
+      background: #eaf8ef;
+      border: 1px solid #d2eddd;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .q2p-shop-open i {
+      width: 6px;
+      height: 6px;
+      background: #229b62;
+      border-radius: 50%;
+    }
+
+    .q2p-checkout-notice,
+    .q2p-checkout-error,
+    #step2 #shopWarningNotice1 {
+      margin: 0 !important;
+      padding: 7px 9px !important;
+      border-radius: 10px;
+      font-size: 11px;
+      line-height: 1.35;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .q2p-checkout-notice {
+      background: #fff5df;
+      color: #87541b;
+      border: 1px solid #f2dba6;
+    }
+
+    .q2p-checkout-error {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      background: #fff0f0;
+      color: #a12828;
+      border: 1px solid #f2caca;
+    }
+
+    .q2p-checkout-error svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    #step2 .hidden,
+    #step2 [hidden] {
+      display: none !important;
+    }
+
+    #step2 #shopWarningNotice1 p {
+      font-size: 11px !important;
+      line-height: 1.35 !important;
+    }
+
+    .q2p-files-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 2px;
+      min-height: 35px;
+    }
+
+    .q2p-files-heading h3 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #222447;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .q2p-file-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 5px;
+      border-radius: 6px;
+      color: #211b8f;
+      background: #e9eaff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .q2p-add-files {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 35px;
+      padding: 0 11px;
+      gap: 4px;
+      background: #fff;
+      color: #211b8f;
+      border: 1px solid #d5d9f5;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q2p-add-files svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .q2p-add-files:active {
+      background: #e9eaff;
+    }
+
+    #fileCardsContainer.q2p-checkout-files {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      min-height: 0;
+      max-height: max(90px, calc(100dvh - 390px));
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #a6addd transparent;
+    }
+
+    #fileCardsContainer:not(.has-overflow) {
+      scrollbar-width: none;
+    }
+
+    #fileCardsContainer:not(.has-overflow)::-webkit-scrollbar {
+      display: none;
+    }
+
+    #fileCardsContainer.has-overflow {
+      padding-right: 3px;
+    }
+
+    #fileCardsContainer.has-overflow::-webkit-scrollbar {
+      display: block;
+      width: 4px;
+    }
+
+    #fileCardsContainer.has-overflow::-webkit-scrollbar-thumb {
+      background: #a6addd;
+      border-radius: 6px;
+    }
+
+    #fileCardsContainer.has-overflow::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .q2p-print-file {
+      flex: 0 0 auto;
+      background: #fff;
+      border: 1px solid #e1e5f0;
+      border-radius: 12px;
+      padding: 7px 9px 6px;
+    }
+
+    .q2p-file-top {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .q2p-file-kind {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 36px;
+      border-radius: 8px;
+      flex: 0 0 auto;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: -.3px;
+    }
+
+    .q2p-file-kind.pdf {
+      background: #fff0f0;
+      color: #ba3139;
+    }
+
+    .q2p-file-kind.photo {
+      background: #edf0ff;
+      color: #211b8f;
+    }
+
+    .q2p-file-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .q2p-file-name {
+      color: #202347;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .q2p-file-meta {
+      color: #65708b;
+      font-size: 10px;
+      font-weight: 600;
+      margin-top: 2px;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .q2p-file-remove {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      color: #727c93;
+      border-radius: 9px;
+      background: #f5f6fa;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .q2p-file-remove svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .q2p-file-remove:hover {
+      background: #fff0f0;
+      color: #ad292f;
+    }
+
+    .q2p-file-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px solid #eef0f6;
+    }
+
+    .q2p-file-edit {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 7px;
+      background: #eff0ff;
+      color: #211b8f;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .q2p-file-edit svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .q2p-copy-controls {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .q2p-copy-controls>span {
+      font-size: 11px;
+      font-weight: 600;
+      color: #65708b;
+    }
+
+    .q2p-copy-stepper {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border: 1px solid #dfe3f3;
+      border-radius: 9px;
+      background: #f9faff;
+    }
+
+    .q2p-copy-stepper button {
+      display: grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      border-radius: 6px;
+      background: #e9ebff;
+      color: #211b8f;
+      font-size: 19px;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q2p-copy-stepper button:disabled {
+      opacity: .38;
+      cursor: default;
+    }
+
+    .q2p-copy-stepper output {
+      min-width: 25px;
+      text-align: center;
+      font-size: 13px;
+      color: #202347;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q2p-print-options {
+      background: #fff;
+      border: 1px solid #e1e5f0;
+      border-radius: 13px;
+      padding: 9px 10px;
+    }
+
+    .q2p-paper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .q2p-option-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      color: #65708b;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .q2p-option-label svg {
+      width: 16px;
+      height: 16px;
+      color: #211b8f;
+    }
+
+    .q2p-paper-value {
+      min-width: 0;
+      text-align: right;
+      overflow-wrap: anywhere;
+      color: #211b8f;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .q2p-paper-hint {
+      font-size: 11px;
+      line-height: 1.35;
+      margin: 5px 0 0;
+      color: #8b571d;
+    }
+
+    .q2p-print-type {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid #eef0f6;
+    }
+
+    .q2p-print-type h3 {
+      font-size: 11px;
+      font-weight: 600;
+      color: #65708b;
+      margin: 0 0 5px;
+    }
+
+    .q2p-print-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .q2p-print-tabs label {
+      position: relative;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .q2p-print-tabs label>div {
+      min-height: 37px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px;
+      background: #f7f8fc;
+      border: 1px solid #e2e6f0;
+      color: #535e79;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .q2p-print-tabs input:checked+div {
+      background: #eef0ff;
+      border-color: #211b8f;
+      color: #211b8f;
+      box-shadow: inset 0 0 0 1px #211b8f;
+    }
+
+    .q2p-print-tabs input:focus-visible+div {
+      outline: 2px solid #211b8f;
+      outline-offset: 2px;
+    }
+
+    .q2p-mode-mark {
+      width: 12px;
+      height: 12px;
+      border: 1px solid #b9bfd1;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .q2p-mode-mark.bw {
+      background: linear-gradient(90deg, #252947 50%, #fff 50%);
+    }
+
+    .q2p-mode-mark.colour {
+      background: conic-gradient(#2677ef, #2bb677, #ffc43b, #e74b56, #2677ef);
+      border: 0;
+    }
+
+    .q2p-checkout-footer {
+      margin-top: auto;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #payableCard.q2p-payable {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      box-shadow: 0 4px 12px #211b8f12;
+    }
+
+    #payableCard[data-theme="color"] {
+      background: linear-gradient(110deg, #ffcc49, #ffb800) !important;
+      color: #211b8f !important;
+      border-color: #f2b522;
+    }
+
+    #payableCard[data-theme="bw"] {
+      background: linear-gradient(110deg, #211b8f, #3933b7) !important;
+      color: #fff !important;
+    }
+
+    .q2p-pay-left,
+    .q2p-pay-right {
+      min-width: 0;
+    }
+
+    .q2p-pay-left p,
+    .q2p-pay-right>span {
+      font-size: 11px;
+      line-height: 1.3;
+      font-weight: 600;
+      opacity: .83;
+    }
+
+    .q2p-pay-left strong {
+      display: block;
+      font-family: Outfit, Inter, sans-serif;
+      font-size: clamp(24px, 7vw, 32px);
+      line-height: 1.08;
+      font-weight: 800;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q2p-pay-right {
+      text-align: right;
+      max-width: 56%;
+    }
+
+    .q2p-pay-right p {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      margin-top: 3px;
+    }
+
+    .q2p-payment-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .q2p-payment-buttons button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      min-width: 0;
+      padding: 9px 6px;
+      border-radius: 11px;
+      color: #211b8f;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.2;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .q2p-payment-buttons svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .q2p-cash-btn {
+      background: #fff;
+      border: 1.5px solid #cfd3f0;
+    }
+
+    .q2p-upi-btn {
+      background: #ffb800;
+      border: 1.5px solid #ffb800;
+      box-shadow: 0 3px 9px #ffb80026;
+    }
+
+    .q2p-payment-buttons button:disabled,
+    .q2p-payment-buttons button[aria-disabled="true"] {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    #step2 button:focus-visible,
+    .q2p-add-files:focus-within {
+      outline: 2px solid #211b8f;
+      outline-offset: 2px;
+    }
+
+    #step2 button:not(:disabled):active {
+      filter: brightness(.95);
+    }
+
+    @media (min-width: 601px) {
+      #step2:not(.hidden) {
+        gap: 12px;
+      }
+
+      #step2ScrollArea {
+        gap: 10px;
+      }
+
+      .q2p-shop-summary,
+      .q2p-print-options {
+        padding: 13px 15px;
+      }
+
+      .q2p-file-name {
+        font-size: 13px;
+      }
+
+      .q2p-file-meta {
+        font-size: 11px;
+      }
+
+      .q2p-print-file {
+        padding: 10px 12px;
+      }
+
+      .q2p-print-tabs label>div {
+        min-height: 42px;
+        font-size: 13px;
+      }
+
+      .q2p-payment-buttons button {
+        min-height: 50px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .q2p-shop-summary {
+        gap: 6px;
+        padding: 7px 8px;
+      }
+
+      .q2p-shop-mark {
+        width: 29px;
+        height: 29px;
+      }
+
+      .q2p-shop-open {
+        padding: 4px 5px;
+        font-size: 9px;
+      }
+
+      .q2p-payment-buttons button {
+        font-size: 12px;
+      }
+
+      .q2p-payment-buttons svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .q2p-print-tabs label>div {
+        font-size: 10px;
+      }
+    }
+
+    @media (max-height: 620px) and (max-width: 600px) {
+
+      #step2ScrollArea,
+      #step2:not(.hidden) {
+        gap: 6px;
+      }
+
+      .q2p-shop-summary {
+        padding-block: 6px;
+      }
+
+      .q2p-files-heading {
+        min-height: 32px;
+      }
+
+      .q2p-add-files {
+        min-height: 32px;
+      }
+
+      .q2p-print-options {
+        padding-block: 7px;
+      }
+
+      .q2p-print-type {
+        margin-top: 6px;
+        padding-top: 5px;
+      }
+
+      #payableCard.q2p-payable {
+        padding-block: 9px;
+      }
+
+      .q2p-payment-buttons button {
+        min-height: 44px;
+      }
+    }
+
+    /* Non-checkout print states keep the same palette and use less space. */
+    #step3:not(.hidden) {
+      max-width: 480px;
+      margin: 18px auto 0;
+      padding: 8px 0;
+    }
+
+    #processingText {
+      border: 1px solid #e4e7f4;
+      border-radius: 13px;
+      box-shadow: none;
+      color: #211b8f;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    #processingDocument {
+      border: 1px solid #e3e7f4;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px #211b8f0c;
+    }
+
+    #step4:not(.hidden) {
+      max-width: 540px;
+      margin: 0 auto;
+      padding-top: 10px;
+      height: auto;
+    }
+
+    #step4>.manga-shadow {
+      border-radius: 17px;
+      border: 1px solid #e1e5f0;
+      box-shadow: 0 5px 15px #211b8f0a;
+      padding: clamp(14px, 4vw, 24px);
+    }
+
+    #step4>button {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      padding: 11px;
+      margin-top: 12px;
+      border-radius: 11px;
+      background: #211b8f;
+      color: white;
+      text-decoration: none;
+      text-transform: none;
+      letter-spacing: 0;
+      opacity: 1;
+    }
+
+    #step4 .mb-6 {
+      margin-bottom: 12px;
+    }
+
+    #step4 .mb-4 {
+      margin-bottom: 10px;
+    }
+
+    #step4 #receiptShopId,
+    #step4 #receiptCopies {
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+
+    #paymentStatusElement {
+      border: 0;
+      box-shadow: none;
+      margin-top: 12px;
+      border-radius: 10px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #step2 *,
+      #step4>.anim-printer-spit {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -3492,8 +4403,14 @@
       <!-- ID Card Print entry -->
       <button type="button" onclick="openIdBuilder()"
         class="q2p-idcard-entry mt-4 flex w-full items-center gap-3 rounded-2xl border-2 border-[#211B8F]/15 bg-white px-4 py-3 text-left shadow-sm transition-all hover:border-[#211B8F] hover:bg-[#EEF2FF]/60 active:translate-y-0.5">
-        <span
-          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFB800] text-sm font-extrabold text-[#211B8F]">ID</span>
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFB800] q2p-service-icon"><svg
+            width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="3.5" y="7" width="25" height="18" rx="3" fill="#fff" stroke="#211B8F" stroke-width="1.8" />
+            <circle cx="10.5" cy="13.5" r="2.5" fill="#211B8F" />
+            <path d="M6.6 20c0-2.3 1.6-3.7 3.9-3.7s3.9 1.4 3.9 3.7" fill="#9EA8F8" />
+            <path d="M18 12.5h6.5M18 16h6.5M18 19.5h4" stroke="#211B8F" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M11 5.5h10" stroke="#211B8F" stroke-width="1.6" stroke-linecap="round" />
+          </svg></span>
         <span class="min-w-0 flex-1">
           <span class="block text-sm font-extrabold text-[#211B8F]">ID Card Print (A4)</span>
           <span class="mt-0.5 block text-[11px] text-gray-500">PAN, Aadhaar, Voter ID ko A4 par set karein</span>
@@ -3502,9 +4419,16 @@
       </button>
       <!-- Passport Photo Studio entry (shown only when enabled for this shop) -->
       <button id="q2pPassportEntry" type="button" onclick="q2pPassportOpen()"
-        class="hidden mt-3 flex w-full items-center gap-3 rounded-2xl border border-[#D9DDFF] bg-gradient-to-r from-[#EEF2FF] to-white px-4 py-3 text-left shadow-sm transition hover:border-[#2388E8] active:scale-[.99]">
-        <span
-          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[11px] font-extrabold text-[#211B8F]">PHOTO</span>
+        class="q2p-photo-entry hidden mt-3 flex w-full items-center gap-3 rounded-2xl border border-[#D9DDFF] bg-gradient-to-r from-[#EEF2FF] to-white px-4 py-3 text-left shadow-sm transition hover:border-[#2388E8] active:scale-[.99]">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] q2p-service-icon"><svg
+            width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="5.5" y="5" width="21" height="23" rx="2.5" fill="#fff" stroke="#211B8F" stroke-width="1.8" />
+            <rect x="9" y="8.5" width="14" height="15.5" rx="1.5" fill="#BFC9FF" />
+            <circle cx="16" cy="13.4" r="3.2" fill="#211B8F" />
+            <path d="M10.5 23v-2c0-2.8 2.1-4.5 5.5-4.5s5.5 1.7 5.5 4.5v2" fill="#211B8F" />
+            <path d="M2.5 11V4.5H9M23 4.5h6.5V11M2.5 22v6.5H9M23 28.5h6.5V22" stroke="#211B8F" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg></span>
         <span class="min-w-0 flex-1">
           <span class="block text-sm font-extrabold text-[#211B8F]">Passport Photo Studio</span>
           <span class="mt-0.5 block text-[11px] text-[#211B8F]">Background remove karein, crop karein aur print-ready
@@ -3518,138 +4442,104 @@
     <!-- STEP 2 -->
     <!-- ========================================================= -->
 
-    <div id="step2"
-      class="hidden flex flex-col anim-file-fly max-w-sm mx-auto w-full h-[calc(100dvh-105px)] min-h-0 pt-4 overflow-hidden">
-      <div id="step2ScrollArea" class="flex-1 min-h-0 overflow-y-auto" style="-webkit-overflow-scrolling: touch">
-        <div id="shopOptionsNotice"
-          class="hidden mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 text-xs font-semibold leading-5 text-amber-900"
-          role="status" aria-live="polite"></div>
-        <!-- Shop -->
-        <div class="mb-5 px-1">
-          <span class="text-[10px] font-bold opacity-50 uppercase tracking-widest block mb-1">
-            Dukaan
+    <div id="step2" class="hidden q2p-checkout">
+      <div id="step2ScrollArea" class="q2p-order-content">
+        <div class="q2p-shop-summary">
+          <span class="q2p-shop-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"
+              stroke-linecap="round">
+              <path d="M3 9l2-5h14l2 5M3 9v2a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9M5 14v6h14v-6M10 20v-5h4v5" />
+            </svg>
           </span>
-
-          <div class="flex justify-between items-center gap-2">
-            <h2 class="font-heading text-xl font-bold text-ink truncate" id="shopNameDisplay">
-              Raju E-Mitra & Print
-            </h2>
-
-            <span id="shopStatusBadge"
-              class="bg-[#EEF2FF] text-[#211B8F] text-[10px] font-bold px-3 py-1 rounded-full whitespace-nowrap ml-2 shadow-sm border border-[#D9DDFF] shrink-0">
-              Khula hai
-            </span>
+          <div class="q2p-shop-copy"><span>Dukaan</span>
+            <h2 id="shopNameDisplay">Raju E-Mitra &amp; Print</h2>
           </div>
-
-          <div class="border-b-2 border-dashed border-gray-200 mt-4 opacity-50"></div>
+          <span id="shopStatusBadge" class="q2p-shop-open"><i aria-hidden="true"></i>Khula hai</span>
         </div>
 
-        <!-- Step 2 Error -->
-        <div id="step2ErrorBanner"
-          class="hidden mb-4 flex items-start gap-2 bg-red-50 border-2 border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm font-semibold"
-          role="alert">
-          <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c.77-1.333 1.732 3 3.464 3z" />
+        <div id="shopOptionsNotice" class="hidden q2p-checkout-notice" role="status" aria-live="polite"></div>
+        <div id="step2ErrorBanner" class="hidden q2p-checkout-error" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v5m0 3h.01" />
           </svg>
-
-          <span id="step2ErrorText">
-            Kaam poora nahi ho paaya. Dobara try karein.
-          </span>
+          <span id="step2ErrorText">Kaam poora nahi ho paaya. Dobara try karein.</span>
         </div>
 
-        <!-- File Cards -->
-        <div id="fileCardsContainer"
-          class="mb-2 max-h-[170px] overflow-y-auto overflow-x-hidden file-scroll-container pr-2 min-h-0"></div>
-
-        <!-- Add Files -->
-        <label for="fileInputStep2"
-          class="mb-4 flex items-center justify-center gap-2 py-2.5 rounded-lg border-2 border-dashed border-gray-300 text-xs font-bold text-gray-500 cursor-pointer hover:border-[#211B8F] hover:text-[#211B8F] transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-          </svg>
-
-          Aur Files Jodein
-
-          <input type="file" id="fileInputStep2" class="hidden"
-            accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple />
-        </label>
-
-        <!-- Paper Size -->
-        <div class="mb-6 px-1">
-          <label class="text-[11px] font-bold text-gray-500 uppercase tracking-widest block mb-2">
-            Paper Size
+        <div class="q2p-files-heading">
+          <div>
+            <h3>Aapki files <span id="checkoutFileCount" class="q2p-file-count">0</span></h3>
+          </div>
+          <label for="fileInputStep2" class="q2p-add-files">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Aur files
+            <input type="file" id="fileInputStep2" class="hidden"
+              accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple />
           </label>
+        </div>
+        <div id="fileCardsContainer" class="q2p-checkout-files file-scroll-container" role="region"
+          aria-label="Uploaded print files"></div>
 
-          <div class="relative">
-            <select id="paperSizeSelect"
-              class="w-full appearance-none bg-white rounded-lg p-3 font-semibold text-sm text-ink manga-shadow focus:outline-none">
+        <section class="q2p-print-options" aria-label="Print options">
+          <div class="q2p-paper-row">
+            <div class="q2p-option-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"
+                stroke-linecap="round">
+                <rect x="5" y="3" width="14" height="18" rx="2" />
+                <path d="M8 7h8M8 11h8M8 15h5" />
+              </svg>
+              <span>Paper size</span>
+            </div>
+            <span id="paperSizeDisplay" class="q2p-paper-value" aria-live="polite">A4 (210 × 297 mm)</span>
+            <select id="paperSizeSelect" hidden aria-hidden="true" tabindex="-1">
               <option value="A4">A4 (Normal)</option>
             </select>
-
-            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
+          </div>
+          <p id="paperSizeHint" class="hidden q2p-paper-hint" aria-live="polite"></p>
+          <div class="q2p-print-type">
+            <h3>Print type</h3>
+            <div class="q2p-print-tabs" role="radiogroup" aria-label="Print type">
+              <label>
+                <input type="radio" name="colorType" value="BW" class="sr-only" onchange="updateTotal()" />
+                <div><span class="q2p-mode-mark bw"></span>Black &amp; White</div>
+              </label>
+              <label>
+                <input type="radio" name="colorType" value="Color" class="sr-only" checked onchange="updateTotal()" />
+                <div><span class="q2p-mode-mark colour"></span>Colour</div>
+              </label>
             </div>
           </div>
-        </div>
-
-        <!-- Print Type -->
-        <div class="mb-2 px-1">
-          <label class="text-[11px] font-bold text-gray-500 uppercase tracking-widest block mb-2">
-            Print Type
-          </label>
-
-          <div class="flex bg-gray-200 p-1 rounded-lg manga-shadow">
-            <label class="flex-1 cursor-pointer">
-              <input type="radio" name="colorType" value="BW" class="hidden" onchange="updateTotal()" />
-
-              <div class="text-center py-2 rounded-md font-semibold text-sm transition-colors text-gray-600">
-                Black & White
-              </div>
-            </label>
-
-            <label class="flex-1 cursor-pointer">
-              <input type="radio" name="colorType" value="Color" class="hidden" checked onchange="updateTotal()" />
-
-              <div class="text-center py-2 rounded-md font-semibold text-sm transition-colors text-gray-600">
-                Colour
-              </div>
-            </label>
-          </div>
-        </div>
+        </section>
       </div>
 
-      <!-- Payment Footer -->
-      <div class="shrink-0 bg-white pt-3 border-t border-gray-100">
-        <div id="payableCard"
-          class="bg-[#211B8F] text-white rounded-xl p-5 mb-4 manga-shadow flex justify-between items-center transition-all duration-300">
-          <div>
-            <p class="text-xs opacity-70 mb-1">Payable Amount</p>
-
-            <p class="font-heading text-3xl font-bold flex items-center tracking-tight">
-              ₹<span id="totalDisplay">0</span>
-            </p>
+      <div id="checkoutFooter" class="q2p-checkout-footer">
+        <div id="payableCard" class="q2p-payable bg-[#211B8F] text-white" data-theme="color">
+          <div class="q2p-pay-left">
+            <p>Payable amount</p><strong>₹<span id="totalDisplay">0</span></strong>
           </div>
-
-          <div class="text-right">
-            <p class="text-[10px] opacity-70 mb-1">Rate / page</p>
-
-            <p class="font-bold text-sm" id="rateDisplay">₹5 (B&W)</p>
+          <div class="q2p-pay-right"><span id="checkoutPrintCount">0 prints</span>
+            <p id="rateDisplay">₹5 / page (B&amp;W)</p>
           </div>
         </div>
-
-        <!-- Payment -->
-        <div class="grid grid-cols-2 gap-3 pb-4">
-          <button id="cashPayBtn" type="button" onclick="processPayment('CASH')"
-            class="bg-white text-[#211B8F] border-2 border-[#211B8F]/15 font-body text-sm sm:text-base font-semibold py-4 rounded-xl shadow-sm active:translate-y-1 active:shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+        <div class="q2p-payment-buttons">
+          <button id="cashPayBtn" type="button" onclick="processPayment('CASH')" class="q2p-cash-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="6" width="18" height="12" rx="2" />
+              <circle cx="12" cy="12" r="2.5" />
+              <path d="M6 9h.01M18 15h.01" />
+            </svg>
             Dukaan pe Cash
           </button>
-
-          <button id="upiPayBtn" type="button" onclick="processPayment('UPI')"
-            class="bg-[#FFB800] text-[#211B8F] font-body text-sm sm:text-base font-semibold py-4 rounded-xl shadow-lg shadow-[#FFB800]/25 active:translate-y-1 active:shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-            UPI se Pay karein
+          <button id="upiPayBtn" type="button" onclick="processPayment('UPI')" class="q2p-upi-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="6" y="2.5" width="12" height="19" rx="3" />
+              <path d="M10 18h4M9 11l2 2 4-4" />
+            </svg>
+            UPI se Pay
           </button>
         </div>
       </div>
@@ -3804,7 +4694,14 @@
             class="q2p-file-badge png">PNG</span><span><b>PNG Image</b><small>Sirf .png file</small></span></label>
       </div>
       <button type="button" class="q2p-idcard-drawer-option" onclick="q2pOpenIdCardFromFormat()">
-        <span class="q2p-idcard-drawer-icon" aria-hidden="true" style="font-size:13px;font-weight:800">ID</span>
+        <span class="q2p-idcard-drawer-icon q2p-service-icon" aria-hidden="true"><svg width="30" height="30"
+            viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="3.5" y="7" width="25" height="18" rx="3" fill="#fff" stroke="#211B8F" stroke-width="1.8" />
+            <circle cx="10.5" cy="13.5" r="2.5" fill="#211B8F" />
+            <path d="M6.6 20c0-2.3 1.6-3.7 3.9-3.7s3.9 1.4 3.9 3.7" fill="#9EA8F8" />
+            <path d="M18 12.5h6.5M18 16h6.5M18 19.5h4" stroke="#211B8F" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M11 5.5h10" stroke="#211B8F" stroke-width="1.6" stroke-linecap="round" />
+          </svg></span>
         <span class="q2p-idcard-drawer-copy">
           <b>ID Card Print (A4)</b>
           <small>PAN, Aadhaar, Voter ID ko A4 par set karein</small>
@@ -4082,6 +4979,7 @@
       const card = document.getElementById("payableCard");
 
       if (!selected || !card) return;
+      card.dataset.theme = selected.value === "Color" ? "color" : "bw";
 
       if (selected.value === "Color") {
         card.classList.remove("bg-[#211B8F]", "text-white");
@@ -4120,6 +5018,7 @@
       document.getElementById("step2ErrorText").textContent = message;
 
       banner.classList.remove("hidden");
+      scheduleCheckoutLayout();
 
       banner.scrollIntoView({
         behavior: "smooth",
@@ -4129,6 +5028,7 @@
 
     function hideStep2Error() {
       document.getElementById("step2ErrorBanner").classList.add("hidden");
+      scheduleCheckoutLayout();
     }
 
     function showErrorState(title, message) {
@@ -4765,10 +5665,62 @@
     // INIT
     // ============================================================
 
+    const PASSPORT_SHEET_CONFIG = [
+      { key: "4x6", label: "4 × 6 inch · Photo paper", enabledColumn: "passport_photo_4x6_enabled", quantities: [3, 6, 9, 10] },
+      { key: "a4", label: "A4 · 210 × 297 mm", enabledColumn: "passport_photo_a4_enabled", quantities: [6, 12, 18, 24, 30] },
+    ];
+    const passportPriceColumn = (sheet, quantity) => "passport_photo_" + sheet + "_price_" + quantity;
+    const PASSPORT_PRICE_COLUMNS = PASSPORT_SHEET_CONFIG.flatMap(s => s.quantities.map(q => passportPriceColumn(s.key, q)));
+    function parsePassportPrice(value) {
+      if (value === null || value === undefined || value === "" || typeof value === "boolean") return null;
+      const price = Number(value); return Number.isFinite(price) && price >= 0 ? Math.round(price * 100) / 100 : null;
+    }
+    function passportOptionsFromShop(shop, rates) {
+      return PASSPORT_SHEET_CONFIG.filter(s => shop[s.enabledColumn] === true).map(s => {
+        const prices = {};
+        for (const qty of s.quantities) { const val = parsePassportPrice(rates?.[passportPriceColumn(s.key, qty)]); if (val !== null) prices[qty] = val; }
+        return { key: s.key, label: s.label, prices, quantities: s.quantities.filter(q => Object.prototype.hasOwnProperty.call(prices, q)) };
+      }).filter(s => s.quantities.length > 0);
+    }
+    // Passport Photo is an optional service. Its schema must never prevent
+    // a valid shop's ordinary printing page from opening. The legacy single
+    // price columns are not required by the quantity-wise pricing workflow.
+    async function loadPassportConfig(shop) {
+      try {
+        const columns = ["passport_photo_enabled", ...PASSPORT_SHEET_CONFIG.map(s => s.enabledColumn), ...PASSPORT_PRICE_COLUMNS];
+        const { data: settings, error } = await supabaseClient.from("shops")
+          .select(columns.join(", ")).eq("shop_id", shop.shop_id || currentShopId).maybeSingle();
+        if (error) throw error;
+        if (!settings || settings.passport_photo_enabled !== true) return { enabled: false, options: [] };
+        return { enabled: true, options: passportOptionsFromShop(settings, settings) };
+      } catch (error) {
+        console.warn("Passport photo settings unavailable (normal printing remains enabled):", error);
+        return { enabled: false, options: [] };
+      }
+    }
+
+    // Database/query errors and a genuinely missing or unreadable shop row are
+    // different conditions. Never mislabel a missing column as an invalid QR.
+    function shopLookupFailure(error) {
+      const code = String(error?.code || ""), message = String(error?.message || "");
+      if (code === "42703" || code === "PGRST204" || code === "PGRST205" || /column.*does not exist|schema cache|relation.*does not exist/i.test(message)) {
+        return { title: "Shop Configuration Error", message: "Shop database configuration incomplete hai. QR code zaroori nahi galat ho. Shopkeeper se database columns check karwayein." };
+      }
+      if (code === "42501" || code === "PGRST301" || code === "PGRST302" || /permission denied|not authorized|invalid jwt/i.test(message)) {
+        return { title: "Shop Access Error", message: "Shop details read karne ki permission nahi mili. Shopkeeper se database access settings check karwayein." };
+      }
+      if (code === "22P02") return { title: "Invalid QR Format", message: "Shop ID ka format valid nahi hai. Shop ka QR code dobara scan karein." };
+      if (/failed to fetch|network|timeout|connection/i.test(message) || error instanceof TypeError) {
+        return { title: "Connection Error", message: "Shop database se connection nahi ho paaya. Internet check karein aur page reload karein." };
+      }
+      const safeCode = /^[A-Z0-9]{3,12}$/.test(code) ? " (Code: " + code + ")" : "";
+      return { title: "Shop Verification Error", message: "Shop details verify nahi ho payi. Page reload karein ya shopkeeper se contact karein." + safeCode };
+    }
+
     async function init() {
       const urlParams = new URLSearchParams(window.location.search);
 
-      currentShopId = urlParams.get("shop_id");
+      currentShopId = (urlParams.get("shop_id") || "").trim();
 
       if (!currentShopId) {
         showErrorState(
@@ -4786,34 +5738,30 @@
         const { data: shop, error } = await supabaseClient
           .from("shops")
           .select(
-            "shop_id, shop_name, created_at, shop_status, print_price, color_price, total_prints, cashfree_app_id, cashfree_env, plan_id, plan_expires_at, subscription_status, subscription_start, subscription_end, printer_type, payment_method, passport_photo_enabled, passport_photo_4x6_enabled, passport_photo_4x6_price, passport_photo_a4_enabled, passport_photo_a4_price",
+            "shop_id, shop_name, created_at, shop_status, print_price, color_price, total_prints, cashfree_app_id, cashfree_env, plan_id, plan_expires_at, subscription_status, subscription_start, subscription_end, printer_type, payment_method",
           )
           .eq("shop_id", currentShopId)
-          .single();
+          .maybeSingle();
 
-        if (error || !shop) {
+        if (error) {
           console.error("Shop lookup error:", error);
-
+          const failure = shopLookupFailure(error);
+          showErrorState(failure.title, failure.message);
+          return;
+        }
+        if (!shop) {
+          console.warn("No readable shop row for the requested Shop ID.");
           showErrorState(
-            "Shop Not Found",
-            "This QR code does not match any shop. Please scan the shop's QR code again.",
+            "Shop Not Available",
+            "Is Shop ID ka record nahi mila ya database read permission nahi hai. QR dobara scan karein; agar ID correct hai, shopkeeper se database access check karwayein.",
           );
-
           return;
         }
 
-        // Passport Photo Studio availability and pricing are shop-specific.
-        window.q2pPassportConfig = {
-          enabled: shop.passport_photo_enabled === true,
-          options: [
-            { key: "4x6", label: "Small · 4 × 6 inch", enabled: shop.passport_photo_4x6_enabled === true, price: Number(shop.passport_photo_4x6_price) },
-            { key: "a4", label: "A4 · 210 × 297 mm", enabled: shop.passport_photo_a4_enabled === true, price: Number(shop.passport_photo_a4_price) }
-          ].filter(option => option.enabled && Number.isFinite(option.price) && option.price >= 0)
-        };
+        // Load separately configured shop-specific quantity prices.
+        window.q2pPassportConfig = await loadPassportConfig(shop);
         const passportEntry = document.getElementById("q2pPassportEntry");
-        if (passportEntry && window.q2pPassportConfig.enabled && window.q2pPassportConfig.options.length) {
-          passportEntry.classList.remove("hidden");
-        }
+        if (passportEntry) passportEntry.classList.toggle("hidden", !(window.q2pPassportConfig.enabled && window.q2pPassportConfig.options.length));
 
         // ------------------------------------------------------
         // 1. SHOP STATUS VALIDATION
@@ -5242,6 +6190,7 @@
           file: item.processingFile,
           pages: item.pages,
           copies: 1,
+          ...(window.q2pPassportInjecting && window.q2pPassportOrder ? { passportPhoto: { ...window.q2pPassportOrder } } : {}),
           removedPages: [],
           uploaded: false,
           storagePath: null,
@@ -5342,166 +6291,125 @@
     // RENDER FILES
     // ============================================================
 
+    function paperSizeForItem(item) {
+      return item?.passportPhoto?.sheet === "4x6" ? "4x6" : "A4";
+    }
+
+    function orderPaperSizes(items = filesList) {
+      return [...new Set(items.map(paperSizeForItem))];
+    }
+
+    function syncOrderPaperSize() {
+      const select = document.getElementById("paperSizeSelect");
+      const hint = document.getElementById("paperSizeHint");
+      if (!select) return;
+      const sizes = orderPaperSizes();
+      const mixed = sizes.length > 1;
+      const value = mixed ? "MIXED" : (sizes[0] || "A4");
+      const labels = { A4: "A4 (210 × 297 mm)", "4x6": "4 × 6 inch (101.6 × 152.4 mm)", MIXED: "A4 + 4 × 6 inch" };
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = labels[value];
+      select.replaceChildren(option);
+      select.value = value;
+      const hasPassport = filesList.some(item => !!item.passportPhoto);
+      select.disabled = hasPassport;
+      select.setAttribute("aria-label", "Paper size");
+      const display = document.getElementById("paperSizeDisplay");
+      if (display) display.textContent = labels[value];
+      if (hint) {
+        hint.textContent = mixed
+          ? "Alag paper sizes: Cash chunein, ya UPI ke liye alag orders banayein."
+          : "";
+        hint.classList.toggle("hidden", !mixed);
+      }
+    }
+
+    let checkoutFitFrame = null;
+    function fitCheckoutLayout() {
+      const checkout = document.getElementById("step2");
+      const content = document.getElementById("step2ScrollArea");
+      const list = document.getElementById("fileCardsContainer");
+      const footer = document.getElementById("checkoutFooter");
+      const main = document.getElementById("mainContainer");
+      if (!checkout || !content || !list || !footer || !main || checkout.classList.contains("hidden")) return;
+      const viewport = Math.min(window.innerHeight, window.visualViewport?.height || window.innerHeight);
+      const top = checkout.getBoundingClientRect().top + window.scrollY;
+      const bottomPad = parseFloat(getComputedStyle(main).paddingBottom) || 0;
+      const available = Math.max(0, Math.floor(viewport - top - bottomPad));
+      const gap = parseFloat(getComputedStyle(checkout).rowGap) || 0;
+      const fixed = Math.ceil(content.getBoundingClientRect().height - list.getBoundingClientRect().height + footer.getBoundingClientRect().height + gap);
+      // Keep at least one complete file card readable. On an extremely short
+      // screen or with long errors, allow natural page overflow rather than
+      // clipping essential information. Ordinary screens scroll only the list.
+      const firstCard = list.firstElementChild;
+      const minList = firstCard ? Math.ceil(firstCard.getBoundingClientRect().height) + 2 : 0;
+      const maxList = Math.max(minList, available - fixed - 2);
+      const minHeight = available + "px", maxHeight = maxList + "px";
+      if (checkout.style.minHeight !== minHeight) checkout.style.minHeight = minHeight;
+      if (list.style.maxHeight !== maxHeight) list.style.maxHeight = maxHeight;
+      list.classList.toggle("has-overflow", list.scrollHeight > list.clientHeight + 1);
+    }
+
+    function scheduleCheckoutLayout() {
+      if (checkoutFitFrame !== null) return;
+      checkoutFitFrame = requestAnimationFrame(() => {
+        checkoutFitFrame = null;
+        fitCheckoutLayout();
+      });
+    }
+
+    window.addEventListener("resize", scheduleCheckoutLayout, { passive: true });
+    window.visualViewport?.addEventListener("resize", scheduleCheckoutLayout, { passive: true });
+    if (typeof ResizeObserver !== "undefined") {
+      const checkoutObserver = new ResizeObserver(scheduleCheckoutLayout);
+      [document.querySelector("header"), document.getElementById("step2ScrollArea"), document.getElementById("checkoutFooter")]
+        .filter(Boolean).forEach(el => checkoutObserver.observe(el));
+    }
+    document.fonts?.ready.then(scheduleCheckoutLayout);
+
     function renderFiles() {
       const container = document.getElementById("fileCardsContainer");
-
+      const count = document.getElementById("checkoutFileCount");
+      if (count) count.textContent = String(filesList.length);
+      const savedScroll = container.scrollTop;
       container.innerHTML = "";
 
       filesList.forEach((item, index) => {
-        let fileName = item.file.name;
-
-        if (fileName.length > 20) {
-          const extIndex = fileName.lastIndexOf(".");
-
-          const ext = extIndex !== -1 ? fileName.substring(extIndex) : "";
-
-          const name =
-            extIndex !== -1 ? fileName.substring(0, extIndex) : fileName;
-
-          fileName =
-            name.substring(0, 11) +
-            "..." +
-            name.substring(Math.max(0, name.length - 3)) +
-            ext;
-        }
-
-        const pageText = item.pages === 1 ? "1 page" : `${item.pages} pages`;
-
-        container.insertAdjacentHTML(
-          "beforeend",
-          `
-            <div class="manga-shadow p-2 mb-2 bg-white rounded-xl">
-
-              <div class="flex items-start justify-between mb-1.5">
-
-                <div class="flex items-center gap-2 overflow-hidden flex-1">
-
-                  <div
-                    class="bg-[#EEF2FF] text-[#211B8F] p-1.5 rounded-lg shrink-0 flex items-center justify-center"
-                  >
-                    <svg
-                      class="w-3.5 h-3.5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2.5"
-                        d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
-                      />
-                    </svg>
-                  </div>
-
-                  <div class="flex flex-col overflow-hidden">
-
-                    <span
-                      class="font-heading font-bold text-xs text-ink truncate"
-                    >
-                      ${escapeHtml(fileName)}
-                    </span>
-
-                    <span
-                      class="text-[9px] font-semibold bg-gray-100 text-gray-500 px-1 py-0.5 rounded w-max mt-0.5"
-                    >
-                      ${pageText}${item.removedPages?.length ? ` • ${item.removedPages.length} removed` : ""}
-                    </span>
-
-                  </div>
-
-                </div>
-
-
-                ${isPdfFile(item.file)
-            ? `
-                <button
-                  type="button"
-                  onclick="openPdfEditor(${index})"
-                  class="px-2 py-1 text-[10px] font-bold text-[#211B8F] bg-[#EEF2FF] hover:bg-[#D9DDFF] rounded-lg transition-colors shrink-0 ml-1.5"
-                  title="Remove pages from this PDF"
-                >
-                  Edit PDF
-                </button>`
-            : ""
-          }
-
-                <button
-                  type="button"
-                  onclick="removeFile(${index})"
-                  class="p-1 text-gray-400 hover:text-red-600 bg-gray-50 hover:bg-red-50 rounded-lg transition-colors shrink-0 ml-1.5"
-                  title="Remove file"
-                >
-                  <svg
-                    class="w-3 h-3"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="3"
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
-                </button>
-
+        const pdf = isPdfFile(item.file);
+        const ext = pdf ? "PDF" : (/\.png$/i.test(item.file.name) ? "PNG" : "JPG");
+        const pageText = item.passportPhoto
+          ? `${item.passportPhoto.quantity} photos · ${paperSizeForItem(item) === "4x6" ? "4 × 6 inch" : "A4"} · 1 sheet`
+          : item.pages === 1 ? "1 page · A4" : `${item.pages} pages · A4`;
+        const removedText = item.removedPages?.length ? ` · ${item.removedPages.length} removed` : "";
+        container.insertAdjacentHTML("beforeend", `
+          <article class="q2p-print-file">
+            <div class="q2p-file-top">
+              <span class="q2p-file-kind ${pdf ? "pdf" : "photo"}" aria-hidden="true">${ext}</span>
+              <div class="q2p-file-main">
+                <div class="q2p-file-name" title="${escapeHtml(item.file.name)}">${escapeHtml(item.file.name)}</div>
+                <div class="q2p-file-meta">${escapeHtml(pageText + removedText)}</div>
               </div>
-
-
-              <div
-                class="border-b-2 border-dashed border-gray-100 mb-1.5"
-              ></div>
-
-
-              <div
-                class="flex items-center justify-between"
-              >
-
-                <label
-                  class="text-[9px] font-bold text-gray-400 uppercase tracking-widest block"
-                >
-                  Kitni Copy?
-                </label>
-
-
-                <div
-                  class="flex items-center bg-white rounded-lg p-0.5 border border-gray-200"
-                >
-
-                  <button
-                    type="button"
-                    onclick="updateFileCopies(${index}, -1)"
-                    class="w-5 h-5 flex items-center justify-center hover:bg-gray-50 rounded text-sm font-bold text-gray-500"
-                  >
-                    -
-                  </button>
-
-
-                  <span
-                    class="w-5 text-center text-xs font-bold text-ink"
-                  >
-                    ${item.copies}
-                  </span>
-
-
-                  <button
-                    type="button"
-                    onclick="updateFileCopies(${index}, 1)"
-                    class="w-5 h-5 flex items-center justify-center hover:bg-gray-50 rounded text-sm font-bold text-gray-500"
-                  >
-                    +
-                  </button>
-
-                </div>
-
-              </div>
-
+              <button type="button" class="q2p-file-remove" onclick="removeFile(${index})" title="Remove file" aria-label="Remove ${escapeHtml(item.file.name)}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
             </div>
-            `,
-        );
+            <div class="q2p-file-bottom">
+              ${pdf ? `<button type="button" class="q2p-file-edit" onclick="openPdfEditor(${index})" aria-label="Edit PDF ${index + 1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20H4v-8L15 1l8 8-11 11ZM13 3l8 8"/></svg>Edit PDF</button>` : "<span></span>"}
+              <div class="q2p-copy-controls">
+                <span>Copies</span>
+                <div class="q2p-copy-stepper">
+                  <button type="button" onclick="updateFileCopies(${index}, -1)" aria-label="Decrease copies of file ${index + 1}" ${item.copies <= 1 ? "disabled" : ""}>−</button>
+                  <output aria-label="Copies">${item.copies}</output>
+                  <button type="button" onclick="updateFileCopies(${index}, 1)" aria-label="Increase copies of file ${index + 1}" ${item.copies >= 50 ? "disabled" : ""}>+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `);
       });
+      container.scrollTop = savedScroll;
+      scheduleCheckoutLayout();
     }
 
     // ============================================================
@@ -5545,6 +6453,7 @@
       }
 
       filesList.splice(index, 1);
+      syncOrderPaperSize();
 
       if (filesList.length === 0) {
         document.getElementById("step2").classList.add("hidden");
@@ -5596,41 +6505,45 @@
     }
 
     function calculateTotals() {
-      let totalPages = 0;
-
-      filesList.forEach((item) => {
-        totalPages +=
-          Math.max(1, Number(item.pages || 1)) *
-          Math.max(1, Number(item.copies || 1));
-      });
-
-      if (window.q2pPassportOrder && Number.isFinite(Number(window.q2pPassportOrder.price))) {
-        const passportPrice = Number(window.q2pPassportOrder.price);
-        return { totalPages: 1, pricePerPage: passportPrice, total: passportPrice };
+      let totalPages = 0, normalPages = 0, passportPages = 0, normalTotal = 0, passportTotal = 0;
+      const normalRate = Number(getSelectedPrintPrice());
+      const passportRates = new Set();
+      for (const item of filesList) {
+        const pages = Math.max(1, Number(item.pages || 1)) * Math.max(1, Number(item.copies || 1));
+        totalPages += pages;
+        if (item.passportPhoto) {
+          const price = parsePassportPrice(item.passportPhoto.price);
+          if (price === null) return { totalPages, pricePerPage: NaN, total: NaN, hasPassport: true, normalPages, passportPages };
+          passportPages += pages; passportTotal += price * pages; passportRates.add(price);
+        } else { normalPages += pages; normalTotal += pages * normalRate; }
       }
-
-      const pricePerPage = Number(getSelectedPrintPrice());
-      const total = Math.round(totalPages * pricePerPage * 100) / 100;
-
-      return { totalPages, pricePerPage, total };
+      const total = Math.round((normalTotal + passportTotal) * 100) / 100;
+      const hasPassport = passportPages > 0;
+      const mixed = hasPassport && (normalPages > 0 || passportRates.size > 1);
+      const pricePerPage = hasPassport ? (mixed ? total / Math.max(1, totalPages) : [...passportRates][0]) : normalRate;
+      return { totalPages, pricePerPage, total, hasPassport, mixed, normalPages, passportPages };
     }
 
     const formatMoney = (n) =>
       Number.isInteger(n) ? String(n) : Number(n).toFixed(2);
 
     function updateTotal() {
-      const { pricePerPage, total } = calculateTotals();
+      syncOrderPaperSize();
+      const { totalPages, pricePerPage, total, hasPassport, mixed } = calculateTotals();
+      const summary = document.getElementById("checkoutPrintCount");
+      if (summary) summary.textContent = totalPages + (totalPages === 1 ? " print" : " prints");
       const colorType = getSelectedColorType();
 
       document.getElementById("totalDisplay").textContent =
         formatMoney(total);
 
       document.getElementById("rateDisplay").textContent =
-        window.q2pPassportOrder
-          ? `₹${formatMoney(pricePerPage)} / passport photo sheet`
+        hasPassport
+          ? (mixed ? "Quantity-wise sheet rates" : `₹${formatMoney(pricePerPage)} / passport photo sheet`)
           : `₹${formatMoney(pricePerPage)} / page (${colorType === "Color" ? "Color" : "B&W"})`;
 
       updatePayableTheme();
+      scheduleCheckoutLayout();
     }
 
     // ============================================================
@@ -5917,28 +6830,21 @@
           return;
         }
 
-        const paperSize = document.getElementById("paperSizeSelect").value;
-
-        // B&W uses shops.print_price; Color uses shops.color_price.
-        const pricePerPage = Number(
-          colorType === "Color" ? colorPrice : printPrice,
-        );
-
-        if (!Number.isFinite(pricePerPage) || pricePerPage <= 0) {
-          throw new Error(
-            colorType === "Color"
-              ? "Color print price is not configured for this shop."
-              : "B&W print price is not configured for this shop.",
-          );
+        const sizes = orderPaperSizes();
+        // The existing payment API has a single top-level paperSize. Do not
+        // send mixed sizes as one UPI order until its backend supports them.
+        if (mode === "UPI" && sizes.length > 1) {
+          throw new Error("A4 aur 4 × 6 inch ke liye alag UPI orders banayein, ya Cash chunein.");
         }
+        const paperSize = sizes[0] || "A4";
 
-        let totalPages = 0;
-
-        filesList.forEach((item) => {
-          totalPages += Number(item.pages || 1) * Number(item.copies || 1);
-        });
-
-        const total = Math.round(pricePerPage * totalPages * 100) / 100;
+        // Use the same totals for display, cash order and UPI request.
+        const { totalPages, pricePerPage, total, hasPassport, normalPages } = calculateTotals();
+        const normalRate = Number(getSelectedPrintPrice());
+        if (!Number.isFinite(total) || total < 0 || !Number.isFinite(pricePerPage) || (normalPages > 0 && (!Number.isFinite(normalRate) || normalRate <= 0))) {
+          throw new Error("Print price is not configured correctly for this shop.");
+        }
+        if (mode === "UPI" && total <= 0) throw new Error("Zero amount order ke liye shop counter se Cash option use karein.");
 
         document.getElementById("processingText").textContent =
           mode === "UPI" ? "PREPARING PAYMENT..." : "INITIALIZING...";
@@ -5991,7 +6897,7 @@
             page_count: item.pages,
             copies: item.copies,
             color_type: colorType,
-            paper_size: paperSize,
+            paper_size: paperSizeForItem(item),
             status: "pending",
           }));
 
@@ -6058,6 +6964,7 @@
                 totalPages: totalPages,
                 amountCharged: total,
                 pricePerPage: pricePerPage,
+                ...(hasPassport ? { pricingMode: "passport_quantity" } : {}),
                 customerName: "Quick2Print Customer",
                 customerPhone: "",
                 files: filesList.map((item) => ({
@@ -6067,6 +6974,8 @@
                   file_size: item.file.size,
                   page_count: item.pages,
                   copies: item.copies,
+                  ...(hasPassport ? { paper_size: paperSizeForItem(item) } : {}),
+                  ...(item.passportPhoto ? { passportPhoto: { sheet: item.passportPhoto.sheet, quantity: item.passportPhoto.quantity } } : {}),
                 })),
               }),
             },
@@ -6080,6 +6989,16 @@
             );
           }
 
+          // Legacy UPI servers recompute only the ordinary page rate.
+          // Never open checkout for a passport order until the server confirms
+          // that it fetched the quantity-wise rates and computed the same total.
+          if (hasPassport) {
+            const rawConfirmed = createData.amount_charged ?? createData.amountCharged ?? createData.payment_amount ?? createData.order_amount;
+            const confirmed = parsePassportPrice(rawConfirmed);
+            if (createData.passportPricingValidated !== true || confirmed === null || Math.abs(confirmed - total) > .005) {
+              throw new Error("Passport photo UPI pricing server par update/verify nahi hui. Sahi amount ke liye shop counter se contact karein.");
+            }
+          }
           const paymentSessionId = createData.payment_session_id;
 
           if (!createData.order_id || !paymentSessionId) {
@@ -7137,7 +8056,7 @@
       function syncControls() {
         const busy = state.aiBusy || state.loading || state.exporting;
         $("q2pPassportNext").disabled = busy || !state.image;
-        $("q2pPassportContinue").disabled = busy || !state.image || !selectedOption();
+        $("q2pPassportContinue").disabled = busy || !state.image || cost(selectedOption()) === null;
         $("q2pPassportCloseBtn").disabled = state.exporting;
         $("q2pPassportBack").disabled = state.exporting;
         $("q2pPassportInput").disabled = state.loading || state.exporting;
@@ -7160,29 +8079,31 @@
         $("q2pPassportZoomValue").textContent = Math.round(state.zoom * 100) + "%";
       }
       function selectedOption() { return (window.q2pPassportConfig?.options || []).find(o => o.key === state.selected); }
-      const baseQuantity = opt => opt.key === "4x6" ? 3 : 6;
-      const cost = opt => Math.round((opt.price * state.quantity / baseQuantity(opt)) * 100) / 100;
+      const firstQuantity = opt => opt?.quantities?.[0] ?? null;
+      const cost = opt => parsePassportPrice(opt?.prices?.[state.quantity]);
       function renderOptions() {
         const host = $("q2pPassportSheetChoices"); host.replaceChildren();
         for (const opt of window.q2pPassportConfig?.options || []) {
           const b = document.createElement("button"); b.type = "button"; b.className = "ps-choice"; b.setAttribute("aria-pressed", String(state.selected === opt.key));
-          const name = document.createElement("b"), sub = document.createElement("small"); name.textContent = opt.label; sub.textContent = "₹" + opt.price.toFixed(2) + " / " + baseQuantity(opt) + " photos"; b.append(name, sub);
-          b.addEventListener("click", () => { if (state.exporting) return; state.selected = opt.key; state.quantity = baseQuantity(opt); renderOptions(); renderQuantity(); drawSheet(); }); host.append(b);
+          const name = document.createElement("b"), sub = document.createElement("small"); name.textContent = opt.label;
+          const n = firstQuantity(opt); sub.textContent = n + " photos · ₹" + opt.prices[n].toFixed(2) + " • quantity-wise rates";
+          b.append(name, sub);
+          b.addEventListener("click", () => { if (state.exporting) return; state.selected = opt.key; state.quantity = firstQuantity(opt); renderOptions(); renderQuantity(); drawSheet(); syncControls(); }); host.append(b);
         }
       }
       function updatePrice() {
-        const opt = selectedOption(); if (!opt) return;
-        $("q2pPassportPrice").textContent = "₹" + cost(opt).toFixed(2);
-        $("q2pPassportPriceMeta").textContent = "₹" + (opt.price / baseQuantity(opt)).toFixed(2) + " per photo · " + state.quantity + " photos";
+        const opt = selectedOption(), price = cost(opt);
+        $("q2pPassportPrice").textContent = price === null ? "₹—" : "₹" + price.toFixed(2);
+        $("q2pPassportPriceMeta").textContent = price === null ? "Price set nahi hai" : state.quantity + " photos · Shop ka fixed price";
       }
       function renderQuantity() {
         const opt = selectedOption(), select = $("q2pPassportQuantity"); select.replaceChildren(); if (!opt) return;
-        const quantities = opt.key === "4x6" ? [3, 6, 9, 10] : [6, 12, 18, 24, 30];
-        if (!quantities.includes(state.quantity)) state.quantity = quantities[0];
-        for (const n of quantities) { const o = document.createElement("option"); o.value = String(n); o.textContent = n + " photos"; select.append(o); }
+        const quantities = opt.quantities;
+        if (!quantities.includes(state.quantity)) state.quantity = firstQuantity(opt);
+        for (const n of quantities) { const o = document.createElement("option"); o.value = String(n); o.textContent = n + " photos · ₹" + opt.prices[n].toFixed(2); select.append(o); }
         select.value = String(state.quantity); updatePrice();
       }
-      $("q2pPassportQuantity").onchange = e => { if (!state.exporting) { state.quantity = Number(e.target.value); updatePrice(); drawSheet(); } };
+      $("q2pPassportQuantity").onchange = e => { if (!state.exporting) { const n = Number(e.target.value); if (!selectedOption()?.quantities.includes(n)) return; state.quantity = n; updatePrice(); drawSheet(); syncControls(); } };
       function imageSource() { return state.foreground || state.image; }
       function downsample(src, max) {
         const scale = Math.min(1, max / Math.max(src.width, src.height)), c = makeCanvas(src.width * scale, src.height * scale), ctx = c.getContext("2d", { willReadFrequently: true });
@@ -7286,17 +8207,55 @@
       window.q2pPassportResetCrop = () => { fitCrop(); message("Photo position reset ho gayi."); };
       function resetEdges() { state.trim = blankTrim(); for (const key of sides) { $("q2pTrim" + key).value = 0; $("q2pTrim" + key + "Value").textContent = "0%"; } fitCrop(); }
       window.q2pPassportResetEdges = resetEdges;
-      // The expensive full print canvas is never rendered during edit gestures.
+      // Portrait output at 300 DPI: A4 and 4×6 are different physical papers.
+      // A4: six standard-size photos per row. 4×6: three per row from the top.
+      // Only the 10-photo 4×6 layout needs a uniformly smaller photo to fit.
+      function sheetLayout(key, quantity) {
+        const dims = key === "a4" ? [2480, 3508] : [1200, 1800];
+        if (key === "a4") {
+          const cols = 6, mmW = 32.2, mmH = 41.4, gapMm = 2, leftMm = (210 - cols * mmW - (cols - 1) * gapMm) / 2, topMm = 4;
+          const sx = dims[0] / 210, sy = dims[1] / 297;
+          return { dims, cols, width: mmW * sx, height: mmH * sy, stepX: (mmW + gapMm) * sx, stepY: (mmH + gapMm) * sy, left: leftMm * sx, top: topMm * sy };
+        }
+        const paperW = 101.6, paperH = 152.4, cols = 3, marginMm = 1.3, gapMm = 1.2;
+        const rows = Math.ceil(quantity / cols);
+        const maxW = (paperW - 2 * marginMm - (cols - 1) * gapMm) / cols;
+        const maxH = (paperH - 2 * marginMm - (rows - 1) * gapMm) / rows;
+        const mmW = Math.min(32.2, maxW, maxH * photoRatio), mmH = mmW / photoRatio;
+        const sx = dims[0] / paperW, sy = dims[1] / paperH;
+        const leftMm = (paperW - cols * mmW - (cols - 1) * gapMm) / 2;
+        return { dims, cols, width: mmW * sx, height: mmH * sy, stepX: (mmW + gapMm) * sx, stepY: (mmH + gapMm) * sy, left: leftMm * sx, top: marginMm * sy };
+      }
       function drawSheet() {
-        const opt = selectedOption(); if (!opt || !state.image) return;
-        const dims = opt.key === "a4" ? [2480, 3508] : [1200, 1800];
+        const opt = selectedOption(); if (!opt || !state.image || cost(opt) === null) return;
+        const layout = sheetLayout(opt.key, state.quantity), { dims, cols, width, height, stepX, stepY, left, top } = layout;
         sheetCanvas.width = dims[0]; sheetCanvas.height = dims[1];
         const ctx = sheetCanvas.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, ...dims); ctx.imageSmoothingQuality = "high";
         const crop = makeCanvas(W, H); paintPhoto(crop.getContext("2d"), false);
-        // Preserve existing sheet layout, dimensions, order, quantities and pricing.
-        const cols = opt.key === "a4" ? 5 : 3, margin = Math.round(dims[0] * .025), gap = Math.round(dims[0] * .012), cellW = (dims[0] - 2 * margin - (cols - 1) * gap) / cols, rows = Math.ceil(state.quantity / cols), maxPhotoH = (dims[1] - 2 * margin - (rows - 1) * gap) / rows, w = Math.min(cellW, maxPhotoH * photoRatio), h = w / photoRatio;
-        for (let i = 0; i < state.quantity; i++) { const row = Math.floor(i / cols), col = i % cols, x = margin + col * (cellW + gap), y = margin + row * (h + gap); ctx.drawImage(crop, x, y, w, h); ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h); }
-        $("q2pPassportPreviewNote").textContent = state.quantity + " photos · " + opt.label; resizeCanvas();
+        for (let i = 0; i < state.quantity; i++) {
+          const x = left + (i % cols) * stepX, y = top + Math.floor(i / cols) * stepY;
+          ctx.drawImage(crop, x, y, width, height);
+        }
+        $("q2pPassportPreviewNote").textContent = (opt.key === "a4" ? "A4 (210 × 297 mm) · " : "4 × 6 inch · ") + state.quantity + " photos · " + layout.cols + " per row" + (opt.key === "4x6" && state.quantity === 10 ? " · Fit-to-sheet size" : " · 3.22 × 4.14 cm");
+        resizeCanvas();
+      }
+      // Canvas encoders often label JPEG with 96 DPI. Set/insert standard
+      // JFIF density without recompressing any image pixels.
+      async function jpegAt300Dpi(blob) {
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        if (bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error("JPEG export invalid");
+        let pos = 2;
+        while (pos + 4 < bytes.length && bytes[pos] === 0xff) {
+          const marker = bytes[pos + 1]; if (marker === 0xda || marker === 0xd9) break;
+          const len = (bytes[pos + 2] << 8) | bytes[pos + 3]; if (len < 2 || pos + 2 + len > bytes.length) break;
+          if (marker === 0xe0 && len >= 16 && bytes[pos + 4] === 0x4a && bytes[pos + 5] === 0x46 && bytes[pos + 6] === 0x49 && bytes[pos + 7] === 0x46 && bytes[pos + 8] === 0) {
+            bytes[pos + 11] = 1; bytes[pos + 12] = 1; bytes[pos + 13] = 44; bytes[pos + 14] = 1; bytes[pos + 15] = 44;
+            return new Blob([bytes], { type: "image/jpeg" });
+          }
+          pos += 2 + len;
+        }
+        const jfif = new Uint8Array([0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0, 1, 1, 1, 1, 44, 1, 44, 0, 0]);
+        return new Blob([bytes.slice(0, 2), jfif, bytes.slice(2)], { type: "image/jpeg" });
       }
       function resizeCanvas() {
         if (!open()) return;
@@ -7477,7 +8436,7 @@
         if (!cfg?.enabled || !cfg.options?.length) { window.q2pToast?.("Is shop par Passport Photo service available nahi hai.", "error"); return; }
         if (typeof ensureUploadAllowed === "function" && !ensureUploadAllowed()) return;
         if (open()) return;
-        clearState(); state.selected = cfg.options.find(o => o.key === "4x6")?.key || cfg.options[0].key; state.quantity = baseQuantity(selectedOption());
+        clearState(); state.selected = cfg.options.find(o => o.key === "4x6")?.key || cfg.options[0].key; state.quantity = firstQuantity(selectedOption());
         oldOverflow = document.body.style.overflow; document.body.style.overflow = "hidden"; root.classList.add("open"); root.setAttribute("aria-hidden", "false");
         resetAppearance(); changeTab("crop"); showStep("upload"); $("q2pPassportTitle").focus();
       };
@@ -7488,14 +8447,14 @@
       document.addEventListener("keydown", e => { if (e.key === "Escape" && open()) { goBack(); } });
       // Retain the existing print integration, shop pricing and normal file processing.
       window.q2pPassportUseSheet = async () => {
-        const opt = selectedOption();
-        if (state.exporting || state.aiBusy || !state.image || !opt) return;
+        const opt = selectedOption(), price = cost(opt);
+        if (state.exporting || state.aiBusy || !state.image || !opt || price === null) return;
         if (typeof ensureUploadAllowed === "function" && !ensureUploadAllowed()) { window.q2pPassportClose(); return; }
         state.exporting = true; syncControls(); const btn = $("q2pPassportContinue"); btn.textContent = "Print sheet ready ho rahi hai...";
         try {
-          drawSheet(); const blob = await toBlob(sheetCanvas, "image/jpeg", .96);
-          const file = new File([blob], "passport-photo-" + opt.key + ".jpg", { type: "image/jpeg", lastModified: Date.now() });
-          const order = { price: cost(opt), sheet: opt.key, quantity: state.quantity, basePrice: opt.price, baseQuantity: baseQuantity(opt) };
+          drawSheet(); const blob = await jpegAt300Dpi(await toBlob(sheetCanvas, "image/jpeg", .96));
+          const file = new File([blob], "passport-photo-" + opt.key + "-" + state.quantity + ".jpg", { type: "image/jpeg", lastModified: Date.now() });
+          const order = { price, sheet: opt.key, quantity: state.quantity };
           const entry = { file, pages: 1, copies: 1, removedPages: [], uploaded: false, storagePath: null, jobId: null };
           const check = checkRequestedPrintLimit([...filesList, entry]); if (!check.allowed) { message(check.message, "error"); return; }
           // Generated sheet is already a validated JPG; bypass stale format-picker state,
